@@ -348,7 +348,15 @@ public void FilterDroppings()
         if (selectedItem == null) return;
         if (PlayerInventory.Instance != null)
         {
-            PlayerInventory.Instance.ConsumeCollectible(selectedItem.collectibleType, 1);
+            if (PlayerInventory.Instance.ConsumeCollectible(selectedItem.collectibleType, 1) &&
+                selectedItem.collectibleType == CollectibleType.Potion)
+            {
+                var pcc = FindFirstObjectByType<StealthGame.Player.PlayerCharacterController>();
+                if (pcc != null)
+                {
+                    pcc.HealFromInventory(50);
+                }
+            }
         }
     }
 }
