@@ -14,9 +14,21 @@ public class MerchantShopUI : MonoBehaviour
 
     private void OnEnable()
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         if (merchantFeedbackText != null)
             merchantFeedbackText.text = "Select a potion or buff to craft:";
         RefreshResourceDisplay();
+    }
+
+    private void Update()
+    {
+        // Keeps cursor unlocked in case PlayerController or DialogueManager tries to lock it
+        if (Cursor.lockState != CursorLockMode.None || !Cursor.visible)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
     }
 
     public void TryPurchaseItem(MerchantItemData item)

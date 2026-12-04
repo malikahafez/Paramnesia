@@ -10,6 +10,7 @@ public class DialogueManager : MonoBehaviour
 {
     public static DialogueManager Instance { get; private set; }
     [Header("UI References")]
+    public GameObject dialoguePanel;
     public TextMeshProUGUI nameText;
     public TextMeshProUGUI dialogueText;
     public Animator animator;
@@ -64,6 +65,8 @@ public class DialogueManager : MonoBehaviour
                 audioSource = gameObject.AddComponent<AudioSource>();
             }
         }
+        if (dialoguePanel != null) dialoguePanel.SetActive(false);
+
         if (choiceButtonPanel != null) choiceButtonPanel.SetActive(false);
 
         if (yesButton != null)
@@ -75,6 +78,11 @@ public class DialogueManager : MonoBehaviour
         {
             noButton.onClick.RemoveAllListeners();
             noButton.onClick.AddListener(() => HandleChoice(false));
+        }
+        if (continueButton != null)
+        {
+            continueButton.onClick.RemoveAllListeners();
+            continueButton.onClick.AddListener(DisplayNextSentence);
         }
         // button.onClick.RemoveAllListeners();
         // button.onClick.AddListener(DisplayNextSentence);
@@ -109,8 +117,8 @@ public class DialogueManager : MonoBehaviour
 
         if (choiceButtonPanel != null) choiceButtonPanel.SetActive(false);
         if (continueButton != null) continueButton.gameObject.SetActive(true);
-
-        animator.SetBool("IsOpen", true);
+        if (dialoguePanel != null) dialoguePanel.SetActive(true);
+        if (animator != null) animator.SetBool("IsOpen", true);
         nameText.text = dialogue.name;
         // Unlock and show the mouse cursor for UI interaction
         Cursor.lockState = CursorLockMode.None;
@@ -234,7 +242,8 @@ public class DialogueManager : MonoBehaviour
             audioSource.Stop();
         }
         if (choiceButtonPanel != null) choiceButtonPanel.SetActive(false);
-        animator.SetBool("IsOpen", false);
+        if (animator != null) animator.SetBool("IsOpen", false);
+        if (dialoguePanel != null) dialoguePanel.SetActive(false);
         conversationEnded = true;
         Debug.Log("End of conversation");
         characterAnimator = null;

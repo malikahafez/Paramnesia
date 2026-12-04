@@ -10,7 +10,7 @@ public class MerchantBehaviour : MonoBehaviour
     [Header("State")]
     [SerializeField] private bool isTalking = false;
     [SerializeField] private bool isShopOpen = false;
-    private static bool hasMetMerchantBefore = false;
+    // private static bool hasMetMerchantBefore = false;
 
     [Header("Player Raycasting")]
     [SerializeField] private Transform playerCameraTransform;
@@ -126,8 +126,8 @@ public class MerchantBehaviour : MonoBehaviour
         mainCam.Priority = 10;
         playerCapsule.SetActive(false);
 
-        Dialogue introToPlay = hasMetMerchantBefore ? repeatEnterDialogue : firstTimeEnterDialogue;
-        hasMetMerchantBefore = true;
+        Dialogue introToPlay = GameProgressManager.Instance.hasMetMerchant ? repeatEnterDialogue : firstTimeEnterDialogue;
+        GameProgressManager.Instance.hasMetMerchant = true;
 
         DialogueManager.Instance.StartDialogue(introToPlay, onComplete: OpenShopOverlay);
     }

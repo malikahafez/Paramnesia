@@ -5,12 +5,12 @@ using UnityEngine.InputSystem;
 
 public class ResidentBehaviour : MonoBehaviour
 {
-    public enum QuestStatus { NotStarted, InProgress, Completed }
+    // public enum QuestStatus { NotStarted, InProgress, Completed }
     [Header("Animation")]
     [SerializeField] private Animator anim;
 
     [Header("Quest State & Requirements")]
-    public static QuestStatus currentQuestStatus = QuestStatus.NotStarted;
+    // public static QuestStatus currentQuestStatus = QuestStatus.NotStarted;
     public int requiredBones = 6;
     public int requiredSlime = 4;
     public int requiredHearts = 1;
@@ -101,7 +101,7 @@ public class ResidentBehaviour : MonoBehaviour
 
         // }
         // Flowchart: Once quest is completed, Resident Ghost becomes Inactive
-        if (currentQuestStatus == QuestStatus.Completed && !isTalking)
+        if (GameProgressManager.Instance.residentQuestStatus == ResidentQuestStatus.Completed && !isTalking)
         {
             if (promptUI != null) promptUI.SetActive(false);
             return;
@@ -139,7 +139,7 @@ public class ResidentBehaviour : MonoBehaviour
         mainCam.Priority = 10;
         playerCapsule.SetActive(false);
 
-        if (currentQuestStatus == QuestStatus.NotStarted)
+        if (GameProgressManager.Instance.residentQuestStatus == ResidentQuestStatus.NotStarted)
         {
             DialogueManager.Instance.StartDialogue(
                 questOfferDialogue,
@@ -148,7 +148,7 @@ public class ResidentBehaviour : MonoBehaviour
                 onChoiceSelected: OnQuestOfferChoice
             );
         }
-        else if (currentQuestStatus == QuestStatus.InProgress)
+        else if (GameProgressManager.Instance.residentQuestStatus == ResidentQuestStatus.InProgress)
         {
             if (HasEnoughParts())
             {
@@ -164,7 +164,7 @@ public class ResidentBehaviour : MonoBehaviour
     {
         if (accepted)
         {
-            currentQuestStatus = QuestStatus.InProgress;
+            GameProgressManager.Instance.SetResidentQuestStatus(ResidentQuestStatus.InProgress);
             anim.SetBool("yes", true);
             DialogueManager.Instance.StartDialogue(questAcceptedDialogue, onComplete: StopTalking);
         }
@@ -190,11 +190,11 @@ public class ResidentBehaviour : MonoBehaviour
         inv.ConsumeCollectible(CollectibleType.Heart, requiredHearts);
 
         // Give rewards (spare key fragment + potions)
-        inv.AddCollectible(CollectibleType.Slime, rewardKeyFragments);
+        inv.AddCollectible(CollectibleType.Key, rewardKeyFragments);
         inv.AddCollectible(CollectibleType.HealthPotion, 2);
         inv.AddCollectible(CollectibleType.AttackPlusPotion, 1);
 
-        currentQuestStatus = QuestStatus.Completed;
+        GameProgressManager.Instance.SetResidentQuestStatus( ResidentQuestStatus.Completed);
         anim.SetBool("celebrate", true);
 
         DialogueManager.Instance.StartDialogue(questSuccessDialogue, onComplete: StopTalking);
