@@ -1148,6 +1148,18 @@ namespace StealthGame.Player
             }
         }
 
+        private CollectibleType MapPotionToCollectibleType(PotionBuffType potion)
+        {
+            switch (potion)
+            {
+                case PotionBuffType.Health: return CollectibleType.HealthPotion;
+                case PotionBuffType.AttackPlus: return CollectibleType.AttackPlusPotion;
+                case PotionBuffType.DefensePlus: return CollectibleType.DefensePlusPotion;
+                case PotionBuffType.Invulnerability: return CollectibleType.InvulnerabilityPotion;
+                default: return CollectibleType.HealthPotion;
+            }
+        }
+
         public void TryUseSelectedPotion()
         {
             if (potionCounts == null || potionCounts.Length < 4)
@@ -1157,10 +1169,16 @@ namespace StealthGame.Player
 
             int idx = (int)selectedPotion;
             int owned = potionCounts[idx];
-            if (selectedPotion == PotionBuffType.Health && PlayerInventory.Instance != null)
+            CollectibleType mappedType = MapPotionToCollectibleType(selectedPotion);
+
+            // Sync count with PlayerInventory for ALL 4 potion types (not just Health)
+            if (PlayerInventory.Instance != null)
             {
-                int invPotions = PlayerInventory.Instance.GetCollectibleCount(CollectibleType.Potion);
-                if (invPotions > owned) owned = invPotions;
+                int invPotions = PlayerInventory.Instance.GetCollectibleCount(mappedType);
+                if (invPotions > owned)
+                {
+                    owned = invPotions;
+                }
             }
 
             if (owned <= 0)
@@ -1177,11 +1195,11 @@ namespace StealthGame.Player
                 return;
             }
 
+            // Deduct from local array and PlayerInventory
             potionCounts[idx] = Mathf.Max(0, potionCounts[idx] - 1);
-            if (selectedPotion == PotionBuffType.Health && PlayerInventory.Instance != null &&
-                PlayerInventory.Instance.GetCollectibleCount(CollectibleType.Potion) > 0)
+            if (PlayerInventory.Instance != null && PlayerInventory.Instance.GetCollectibleCount(mappedType) > 0)
             {
-                PlayerInventory.Instance.ConsumeCollectible(CollectibleType.Potion, 1);
+                PlayerInventory.Instance.ConsumeCollectible(mappedType, 1);
             }
 
             switch (selectedPotion)
@@ -1190,14 +1208,17 @@ namespace StealthGame.Player
                     currentHealth = Mathf.Min(maxHealth, currentHealth + 50);
                     LastHitMessage = $"Used Health Potion (+50 HP -> {currentHealth}/{maxHealth} HP)!";
                     break;
+
                 case PotionBuffType.AttackPlus:
                     _attackBuffTimer = 10.0f;
                     LastHitMessage = "Used Attack+ Potion (+50% Melee Damage for 10s)!";
                     break;
+
                 case PotionBuffType.DefensePlus:
                     _defenseBuffTimer = 10.0f;
                     LastHitMessage = "Used Defense+ Potion (-50% Incoming Damage for 10s)!";
                     break;
+
                 case PotionBuffType.Invulnerability:
                     _invulnerabilityBuffTimer = 10.0f;
                     LastHitMessage = "Used Invulnerability Potion (0 Damage Taken for 10s)!";
@@ -1209,6 +1230,7 @@ namespace StealthGame.Player
             {
                 PlayerCombatAudioProfile.Play2D(PlayerCombatAudioProfile.PickRandom(audioProfile.potionDrinkClips), 0.75f, 1.0f);
             }
+
             _lastHitMessageTime = Time.time;
         }
 
