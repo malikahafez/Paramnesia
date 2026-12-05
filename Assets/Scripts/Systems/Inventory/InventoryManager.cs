@@ -369,14 +369,13 @@ public class InventoryManager : MonoBehaviour
 
     public void UseSelectedItem()
     {
-        // if (selectedItem == null) return;
         if (selectedRawItem == null || PlayerInventory.Instance == null) return;
 
-        // if (PlayerInventory.Instance != null)
+        // UsePotion() already checks IsPotion(selectedType), consumes 1 from PlayerInventory,
+        // and fires OnPotionUsedEvent.
         if (PlayerInventory.Instance.UsePotion(selectedType))
         {
-            if (PlayerInventory.Instance.ConsumeCollectible(selectedItem.collectibleType, 1) &&
-                selectedItem.collectibleType == CollectibleType.Potion)
+            if (selectedType == CollectibleType.HealthPotion)
             {
                 var pcc = FindFirstObjectByType<StealthGame.Player.PlayerCharacterController>();
                 if (pcc != null)
@@ -384,6 +383,8 @@ public class InventoryManager : MonoBehaviour
                     pcc.HealFromInventory(50);
                 }
             }
+
+            RefreshGrid();
         }
     }
 }
