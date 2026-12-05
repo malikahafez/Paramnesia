@@ -424,6 +424,39 @@ namespace StealthGame.Player
             _lastHitMessageTime = Time.time;
         }
 
+        /// <summary>
+        /// Starts a buff potion's 10 s effect without spending anything; the caller already took the potion
+        /// from PlayerInventory (e.g. the inventory screen). Same effects as TryUseSelectedPotion.
+        /// Health potions keep using HealFromInventory.
+        /// </summary>
+        public void ApplyBuffFromInventory(PotionBuffType type)
+        {
+            if (IsDead) return;
+            switch (type)
+            {
+                case PotionBuffType.AttackPlus:
+                    _attackBuffTimer = 10.0f;
+                    LastHitMessage = "Used Attack+ Potion (+50% Melee Damage for 10s)!";
+                    break;
+                case PotionBuffType.DefensePlus:
+                    _defenseBuffTimer = 10.0f;
+                    LastHitMessage = "Used Defense+ Potion (-50% Incoming Damage for 10s)!";
+                    break;
+                case PotionBuffType.Invulnerability:
+                    _invulnerabilityBuffTimer = 10.0f;
+                    LastHitMessage = "Used Invulnerability Potion (0 Damage Taken for 10s)!";
+                    break;
+                default:
+                    return;
+            }
+            var profile = PlayerCombatAudioProfile.Load();
+            if (profile != null)
+            {
+                PlayerCombatAudioProfile.Play2D(PlayerCombatAudioProfile.PickRandom(profile.potionDrinkClips), 0.75f, 1.0f);
+            }
+            _lastHitMessageTime = Time.time;
+        }
+
         public void TriggerCameraShake(float intensity, float duration = 0.2f)
         {
             if (intensity >= _shakeIntensity || _shakeTimer <= 0f)
