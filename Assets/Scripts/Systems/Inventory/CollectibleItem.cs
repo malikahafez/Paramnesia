@@ -1,4 +1,5 @@
 using UnityEngine;
+using StealthGame.Player;
 
 public class CollectibleItem : MonoBehaviour
 {
@@ -20,7 +21,16 @@ public class CollectibleItem : MonoBehaviour
                 PlayerInventory.Instance.AddCollectible(collectibleType, dropAmount);
             }
 
-            // Play pickup sound/effect here if desired
+            var profile = PlayerCombatAudioProfile.Load();
+            if (profile != null)
+            {
+                AudioClip clip = collectibleType == CollectibleType.Key
+                    ? profile.keyPickupClip
+                    : (collectibleType == CollectibleType.Potion ? profile.potionPickupClip : profile.itemPickupClip);
+                PlayerCombatAudioProfile.Play2D(clip, 0.72f, Random.Range(0.96f, 1.05f));
+            }
+
+            // Play pickup effect if assigned
             if (pickupBurst != null)
             {
                 pickupBurst.transform.SetParent(null, true);

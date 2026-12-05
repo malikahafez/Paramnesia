@@ -375,9 +375,15 @@ public class InventoryManager : MonoBehaviour
         // if (PlayerInventory.Instance != null)
         if (PlayerInventory.Instance.UsePotion(selectedType))
         {
-            // PlayerInventory.Instance.ConsumeCollectible(selectedItem.collectibleType, 1);
-            RefreshGrid();
-
+            if (PlayerInventory.Instance.ConsumeCollectible(selectedItem.collectibleType, 1) &&
+                selectedItem.collectibleType == CollectibleType.Potion)
+            {
+                var pcc = FindFirstObjectByType<StealthGame.Player.PlayerCharacterController>();
+                if (pcc != null)
+                {
+                    pcc.HealFromInventory(50);
+                }
+            }
         }
     }
 }
