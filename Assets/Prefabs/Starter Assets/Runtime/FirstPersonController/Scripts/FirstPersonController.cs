@@ -23,7 +23,7 @@ namespace StarterAssets
 
 		[Space(10)]
 		[Tooltip("The height the player can jump")]
-		public float JumpHeight = 1.2f;
+		public float JumpHeight = 1.35f;
 		[Tooltip("The character uses its own gravity value. The engine default is -9.81f")]
 		public float Gravity = -15.0f;
 
@@ -70,6 +70,15 @@ namespace StarterAssets
 
 		[HideInInspector]
 		public bool JumpTriggeredThisFrame;
+		[HideInInspector]
+		public bool DecoupleCameraYawFromBody;
+		[HideInInspector]
+		public bool RotateBodyTowardMoveInThirdPerson = true;
+		[HideInInspector]
+		public float CameraYaw;
+		[HideInInspector]
+		public Vector3 WorldMoveDirection;
+		private bool _cameraYawInitialized;
 
 #if ENABLE_INPUT_SYSTEM
 		private PlayerInput _playerInput;
@@ -145,8 +154,44 @@ namespace StarterAssets
 			           Physics.CheckSphere(spherePosition, checkRadius, GroundLayers, QueryTriggerInteraction.Ignore);
 		}
 
+		public void SyncCameraYawWithBody(bool alignBodyToCamera)
+		{
+			if (!_cameraYawInitialized)
+			{
+				CameraYaw = transform.eulerAngles.y;
+				_cameraYawInitialized = true;
+			}
+
+			if (alignBodyToCamera)
+			{
+				transform.rotation = Quaternion.Euler(0.0f, CameraYaw, 0.0f);
+			}
+			else
+			{
+				CameraYaw = transform.eulerAngles.y;
+			}
+
+			if (CinemachineCameraTarget != null)
+			{
+				if (DecoupleCameraYawFromBody)
+				{
+					CinemachineCameraTarget.transform.rotation = Quaternion.Euler(_cinemachineTargetPitch, CameraYaw, 0.0f);
+				}
+				else
+				{
+					CinemachineCameraTarget.transform.localRotation = Quaternion.Euler(_cinemachineTargetPitch, 0.0f, 0.0f);
+				}
+			}
+		}
+
 		private void CameraRotation()
 		{
+			if (!_cameraYawInitialized)
+			{
+				CameraYaw = transform.eulerAngles.y;
+				_cameraYawInitialized = true;
+			}
+
 			if (_input != null && _input.look.sqrMagnitude >= _threshold && CinemachineCameraTarget != null)
 			{
 				float deltaTimeMultiplier = IsCurrentDeviceMouse ? 1.0f : Time.deltaTime;
@@ -160,21 +205,43 @@ namespace StarterAssets
 				// Clamp camera tilt (pitch)
 				_cinemachineTargetPitch = ClampAngle(_cinemachineTargetPitch, BottomClamp, TopClamp);
 
-				// Update Cinemachine camera target pitch
-				CinemachineCameraTarget.transform.localRotation = Quaternion.Euler(_cinemachineTargetPitch, 0.0f, 0.0f);
-
-				// Rotate the player horizontally (pan)
-				transform.Rotate(Vector3.up * _rotationVelocity);
+				if (DecoupleCameraYawFromBody)
+				{
+					// In 3rd-person view, orbit the camera independently without rotating the player body
+					CameraYaw = ClampAngle(CameraYaw + _rotationVelocity, float.MinValue, float.MaxValue);
+					CinemachineCameraTarget.transform.rotation = Quaternion.Euler(_cinemachineTargetPitch, CameraYaw, 0.0f);
+				}
+				else
+				{
+					// In 1st-person view, rotate the player body horizontally and pitch the camera target locally
+					CinemachineCameraTarget.transform.localRotation = Quaternion.Euler(_cinemachineTargetPitch, 0.0f, 0.0f);
+					transform.Rotate(Vector3.up * _rotationVelocity);
+					CameraYaw = transform.eulerAngles.y;
+				}
 			}
 			else if (CinemachineCameraTarget != null)
 			{
 				_cinemachineTargetPitch = ClampAngle(_cinemachineTargetPitch, BottomClamp, TopClamp);
-				CinemachineCameraTarget.transform.localRotation = Quaternion.Euler(_cinemachineTargetPitch, 0.0f, 0.0f);
+				if (DecoupleCameraYawFromBody)
+				{
+					CinemachineCameraTarget.transform.rotation = Quaternion.Euler(_cinemachineTargetPitch, CameraYaw, 0.0f);
+				}
+				else
+				{
+					CinemachineCameraTarget.transform.localRotation = Quaternion.Euler(_cinemachineTargetPitch, 0.0f, 0.0f);
+					CameraYaw = transform.eulerAngles.y;
+				}
 			}
 		}
 
 		private void Move()
 		{
+			if (!_cameraYawInitialized)
+			{
+				CameraYaw = transform.eulerAngles.y;
+				_cameraYawInitialized = true;
+			}
+
 			float targetSpeed = _input.sprint ? SprintSpeed : MoveSpeed;
 			if (_input.move == Vector2.zero) targetSpeed = 0.0f;
 
@@ -192,13 +259,30 @@ namespace StarterAssets
 				_speed = targetSpeed;
 			}
 
-			Vector3 inputDirection = new Vector3(_input.move.x, 0.0f, _input.move.y).normalized;
+			Vector3 inputDirection = Vector3.zero;
 			if (_input.move != Vector2.zero)
 			{
-				inputDirection = transform.right * _input.move.x + transform.forward * _input.move.y;
+				if (DecoupleCameraYawFromBody)
+				{
+					Quaternion camYawRot = Quaternion.Euler(0.0f, CameraYaw, 0.0f);
+					inputDirection = (camYawRot * new Vector3(_input.move.x, 0.0f, _input.move.y)).normalized;
+					if (RotateBodyTowardMoveInThirdPerson && inputDirection.sqrMagnitude > 0.001f)
+					{
+						transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(inputDirection), Time.deltaTime * 12.0f);
+						if (CinemachineCameraTarget != null)
+						{
+							CinemachineCameraTarget.transform.rotation = Quaternion.Euler(_cinemachineTargetPitch, CameraYaw, 0.0f);
+						}
+					}
+				}
+				else
+				{
+					inputDirection = (transform.right * _input.move.x + transform.forward * _input.move.y).normalized;
+				}
 			}
 
-			_controller.Move(inputDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
+			WorldMoveDirection = inputDirection;
+			_controller.Move(inputDirection * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
 		}
 
 		private void JumpAndGravity()

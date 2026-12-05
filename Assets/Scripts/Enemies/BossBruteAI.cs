@@ -388,7 +388,7 @@ namespace StealthGame
             Vector3 fromSlam = Flat(player.position - target);
             if (Player != null && fromSlam.magnitude <= leapRadius)
             {
-                Player.OnEnemyAttackStrike(combat, leapDamage);
+                Player.OnEnemyAttackStrike(combat, leapDamage, parryable: false); // dodge it: sprint out of the ring
                 // Thrown clear, so nobody ends up standing on the boss.
                 StartCoroutine(Shove(fromSlam.sqrMagnitude > 0.01f ? fromSlam.normalized : transform.forward, Mathf.Max(1f, 3f - fromSlam.magnitude)));
             }
@@ -434,7 +434,7 @@ namespace StealthGame
                 if (!struck && Player != null && Flat(player.position - transform.position).magnitude < 1.8f)
                 {
                     struck = true;
-                    Player.OnEnemyAttackStrike(combat, chargeDamage);
+                    Player.OnEnemyAttackStrike(combat, chargeDamage, parryable: false);
                     Shake(0.8f);
                     // Knocked aside, out of its path.
                     Vector3 aside = Vector3.Cross(Vector3.up, direction);
@@ -527,7 +527,7 @@ namespace StealthGame
                 Shake(0.35f);
                 var player = detection.player;
                 if (Player != null && player != null && Flat(player.position - transform.position).magnitude <= tremorRadius)
-                    Player.OnEnemyAttackStrike(combat, tremorDamage);
+                    Player.OnEnemyAttackStrike(combat, tremorDamage, parryable: false);
             }
         }
 

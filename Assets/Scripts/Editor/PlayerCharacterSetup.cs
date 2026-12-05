@@ -15,7 +15,7 @@ namespace StealthGame.Editor
     [InitializeOnLoad]
     public static class PlayerCharacterSetup
     {
-        public const int TargetSetupVersion = 13;
+        public const int TargetSetupVersion = 17;
 
         private const string AnimFolder = "Assets/Animations/Player";
         private const string SourceAnimFolder = "Assets/Animations/Player/Source";
@@ -42,6 +42,34 @@ namespace StealthGame.Editor
         private const string MixamoSpearAttackPath = SourceAnimFolder + "/Standing_Melee_Attack_Horizontal.fbx";
         private const string MixamoAxeAttackPath = SourceAnimFolder + "/Standing_Melee_Attack_Downward.fbx";
 
+        // Newly Downloaded Mixamo Armed Locomotion, Combo & Parry/Block Paths
+        private const string MixamoGreatSwordSlashPath = SourceAnimFolder + "/Great_Sword_Slash.fbx";
+        private const string MixamoGreatSwordHighSpinPath = SourceAnimFolder + "/Great_Sword_High_Spin_Attack.fbx";
+        private const string MixamoSwordShieldAttackPath = SourceAnimFolder + "/Sword_And_Shield_Attack.fbx";
+        private const string MixamoStandingMelee360HighPath = SourceAnimFolder + "/Standing_Melee_Attack_360_High.fbx";
+        private const string MixamoStandingMeleeBackhandPath = SourceAnimFolder + "/Standing_Melee_Attack_Backhand.fbx";
+        private const string MixamoStandingBlockReactLargePath = SourceAnimFolder + "/Standing_Block_React_Large.fbx";
+        private const string MixamoSwordShieldBlockIdlePath = SourceAnimFolder + "/Sword_And_Shield_Block_Idle.fbx";
+        private const string MixamoSwordShieldCrouchBlockIdlePath = SourceAnimFolder + "/Sword_And_Shield_Crouch_Block_Idle.fbx";
+        private const string MixamoSwordShieldIdlePath = SourceAnimFolder + "/Sword_And_Shield_Idle.fbx";
+        private const string MixamoSwordShieldWalkAPath = SourceAnimFolder + "/Sword_And_Shield_Walk_A.fbx";
+        private const string MixamoSwordShieldWalkBPath = SourceAnimFolder + "/Sword_And_Shield_Walk_B.fbx";
+        private const string MixamoSwordShieldRunAPath = SourceAnimFolder + "/Sword_And_Shield_Run_A.fbx";
+        private const string MixamoSwordShieldRunBPath = SourceAnimFolder + "/Sword_And_Shield_Run_B.fbx";
+        private const string MixamoSwordShieldStrafeAPath = SourceAnimFolder + "/Sword_And_Shield_Strafe_A.fbx";
+        private const string MixamoSwordShieldStrafeBPath = SourceAnimFolder + "/Sword_And_Shield_Strafe_B.fbx";
+        private const string MixamoSwordShieldCrouchPath = SourceAnimFolder + "/Sword_And_Shield_Crouch.fbx";
+        private const string MixamoStandingTorchStabPath = SourceAnimFolder + "/Standing_Torch_Melee_Attack_Stab.fbx";
+        private const string MixamoSwordShieldCrouchIdlePath = SourceAnimFolder + "/Sword_And_Shield_Crouch_Idle.fbx";
+        private const string MixamoSwordShieldCrouchingPath = SourceAnimFolder + "/Sword_And_Shield_Crouching.fbx";
+        private const string MixamoSwordShieldJumpPath = SourceAnimFolder + "/Sword_And_Shield_Jump.fbx";
+        private const string MixamoSwordShieldImpact1Path = SourceAnimFolder + "/Sword_And_Shield_Impact_1.fbx";
+        private const string MixamoSwordShieldImpact2Path = SourceAnimFolder + "/Sword_And_Shield_Impact_2.fbx";
+        private const string MixamoSwordShieldImpact3Path = SourceAnimFolder + "/Sword_And_Shield_Impact_3.fbx";
+        private const string MixamoSwordShieldDeath1Path = SourceAnimFolder + "/Sword_And_Shield_Death_1.fbx";
+        private const string MixamoSwordShieldDeath2Path = SourceAnimFolder + "/Sword_And_Shield_Death_2.fbx";
+        private const string CombatAudioProfilePath = "Assets/Resources/PlayerCombatAudioProfile.asset";
+
         // Fallback Character Prefabs (Used until Polygon Apocalypse Woman is imported)
         private const string GanzSePrefabPath = "Assets/URP GanzSe Free Modular Character Pack/Prefabs/Modular Character/GanzSe Free Modular Character Update 1_1.prefab";
         private const string GanzSeOriginalPrefabPath = "Assets/URP GanzSe Free Modular Character Pack/Prefabs/Modular Character/GanzSe Free Modular Character Original 1_0.prefab";
@@ -50,13 +78,31 @@ namespace StealthGame.Editor
         // Fallback Kevin Iglesias Female Humanoid Clips
         private const string KiFemaleIdlePath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Idles/HumanF@Idle01.fbx";
         private const string KiFemaleWalkPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Walk/HumanF@Walk01_Forward.fbx";
+        private const string KiFemaleWalkFLPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Walk/HumanF@Walk01_ForwardLeft.fbx";
+        private const string KiFemaleWalkFRPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Walk/HumanF@Walk01_ForwardRight.fbx";
+        private const string KiFemaleWalkLPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Walk/HumanF@Walk01_Left.fbx";
+        private const string KiFemaleWalkRPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Walk/HumanF@Walk01_Right.fbx";
+        private const string KiFemaleWalkBPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Walk/HumanF@Walk01_Backward.fbx";
+        private const string KiFemaleWalkBLPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Walk/HumanF@Walk01_BackwardLeft.fbx";
+        private const string KiFemaleWalkBRPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Walk/HumanF@Walk01_BackwardRight.fbx";
+
         private const string KiFemaleRunPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Run/HumanF@Run01_Forward.fbx";
+        private const string KiFemaleRunFLPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Run/HumanF@Run01_ForwardLeft.fbx";
+        private const string KiFemaleRunFRPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Run/HumanF@Run01_ForwardRight.fbx";
+        private const string KiFemaleRunLPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Run/HumanF@Run01_Left.fbx";
+        private const string KiFemaleRunRPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Run/HumanF@Run01_Right.fbx";
+        private const string KiFemaleRunBPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Run/HumanF@Run01_Backward.fbx";
+        private const string KiFemaleRunBLPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Run/HumanF@Run01_BackwardLeft.fbx";
+        private const string KiFemaleRunBRPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Run/HumanF@Run01_BackwardRight.fbx";
+
         private const string KiFemaleJumpBeginPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Jump/HumanF@Jump01 - Begin.fbx";
         private const string KiFemaleFallPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Jump/HumanF@Fall01.fbx";
         private const string KiFemaleJumpLandPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Jump/HumanF@Jump01 - Land.fbx";
         private const string KiFemaleAttack1HPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Combat/1H/HumanF@Attack1H01_R.fbx";
+        private const string KiFemaleAttack1HLPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Combat/1H/HumanF@Attack1H01_L.fbx";
         private const string KiFemaleAttackPolearmPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Combat/Polearm/HumanF@AttackPolearm01.fbx";
         private const string KiFemaleAttack2HPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Combat/2H/HumanF@Attack2H01.fbx";
+        private const string KiFemaleParryPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Combat/Shield/HumanF@AttackShield01.fbx";
         private const string KiCombatDamagePath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Combat/HumanF@CombatDamage01.fbx";
         private const string KiDeathPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Combat/HumanF@Death01.fbx";
         private const string KiUpperBodyMaskPath = "Assets/Kevin Iglesias/Human Animations/Models/Avatar Masks/Human Body Upper Mask.mask";
@@ -64,9 +110,9 @@ namespace StealthGame.Editor
         // Weapons (1 = Sword, 2 = Spear/Polearm, 3 = Battle Axe)
         private static readonly string[] WeaponPrefabPaths = new string[]
         {
-            "Assets/BrokenVector/LowPolyDungeon/Prefabs/Clutter/Sword.prefab",
-            "Assets/BrokenVector/LowPolyDungeon/Prefabs/Clutter/Spear.prefab",
-            "Assets/Dungon Pack/Prefabs/Axe.prefab"
+            "Assets/Prefabs/BrokenVector/LowPolyDungeon/Prefabs/Clutter/Sword.prefab",
+            "Assets/Prefabs/BrokenVector/LowPolyDungeon/Prefabs/Clutter/Spear.prefab",
+            "Assets/Prefabs/Dungon Pack/Prefabs/Axe.prefab"
         };
 
         private static readonly string[] FallbackWeaponPrefabPaths = new string[]
@@ -100,7 +146,20 @@ namespace StealthGame.Editor
 
         private static void AutoInitializeIfNeeded()
         {
-            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                var existingCtrl = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
+                bool missingUpperStates = existingCtrl == null ||
+                                          existingCtrl.layers.Length <= 1 ||
+                                          !existingCtrl.layers[1].stateMachine.states.Any(s => s.state.name == "Upper Block Idle") ||
+                                          !existingCtrl.layers[1].stateMachine.states.Any(s => s.state.name == "Upper Crouch Armed Idle");
+                bool missingProfile = !File.Exists(CombatAudioProfilePath);
+                if (existingCtrl == null || !existingCtrl.parameters.Any(p => p.name == "ComboStep") || missingUpperStates || missingProfile)
+                {
+                    SetupPlayerCharacterAndAnimations();
+                }
+                return;
+            }
 
             bool controllerMissing = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath) == null;
             var activePlayer = GameObject.Find("PlayerCapsule");
@@ -292,7 +351,7 @@ namespace StealthGame.Editor
                 hitClip, deathClip);
 
             var playerObj = GameObject.Find("PlayerCapsule");
-            if (playerObj != null)
+            if (playerObj != null && !EditorApplication.isPlayingOrWillChangePlaymode)
             {
                 ConfigurePlayerGameObject(playerObj, controller);
                 EditorSceneManager.MarkSceneDirty(playerObj.scene);
@@ -303,6 +362,9 @@ namespace StealthGame.Editor
             {
                 Debug.Log("[PlayerCharacterSetup] Updated PlayerCharacter.controller with Mixamo animations.");
             }
+
+            Mesh fpArmMesh = AssetDatabase.LoadAssetAtPath<Mesh>(FpRightArmMeshAssetPath);
+            CreateOrUpdateCombatAudioProfile(controller, fpArmMesh);
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
@@ -375,7 +437,12 @@ namespace StealthGame.Editor
             EnsureParameter(controller, "Jump", AnimatorControllerParameterType.Bool);
             EnsureParameter(controller, "FreeFall", AnimatorControllerParameterType.Bool);
             EnsureParameter(controller, "IsCrouching", AnimatorControllerParameterType.Bool);
+            EnsureParameter(controller, "IsBlocking", AnimatorControllerParameterType.Bool);
             EnsureParameter(controller, "WeaponType", AnimatorControllerParameterType.Int);
+            EnsureParameter(controller, "ComboStep", AnimatorControllerParameterType.Int);
+            EnsureParameter(controller, "HitIndex", AnimatorControllerParameterType.Int);
+            EnsureParameter(controller, "DeathIndex", AnimatorControllerParameterType.Int);
+            EnsureParameter(controller, "Parry", AnimatorControllerParameterType.Trigger);
             EnsureParameter(controller, "Attack", AnimatorControllerParameterType.Trigger);
             EnsureParameter(controller, "FullBodyAttack", AnimatorControllerParameterType.Trigger);
             EnsureParameter(controller, "Hit", AnimatorControllerParameterType.Trigger);
@@ -383,24 +450,95 @@ namespace StealthGame.Editor
 
             var baseSm = controller.layers[0].stateMachine;
 
-            // 1. Standing Locomotion BlendTree (Mixamo Breathing_Idle, Walking, Running)
+            // 1. 8-Way Directional 2D Standing Locomotion BlendTree (MoveX, MoveZ)
             var locoState = baseSm.states.Select(s => s.state).FirstOrDefault(s => s.name == "Idle Walk Run Blend");
-            if (locoState != null && locoState.motion is BlendTree blendTree && idleClip != null && walkClip != null && runClip != null)
+            AnimationClip armedIdle = LoadClipAtPath(MixamoSwordShieldIdlePath);
+            ResolveDirectionalPair(MixamoSwordShieldWalkAPath, MixamoSwordShieldWalkBPath, false, out AnimationClip armedWalkF, out AnimationClip armedWalkB);
+            ResolveDirectionalPair(MixamoSwordShieldRunAPath, MixamoSwordShieldRunBPath, false, out AnimationClip armedRunF, out AnimationClip armedRunB);
+            ResolveDirectionalPair(MixamoSwordShieldStrafeAPath, MixamoSwordShieldStrafeBPath, true, out AnimationClip armedStrafeR, out AnimationClip armedStrafeL);
+
+            if (locoState != null && locoState.motion is BlendTree blendTree && armedIdle != null && armedWalkF != null)
             {
-                blendTree.blendType = BlendTreeType.Simple1D;
-                blendTree.blendParameter = "Speed";
+                AnimationClip walkF = armedWalkF;
+                AnimationClip walkB = armedWalkB ?? armedWalkF;
+                AnimationClip strafeR = armedStrafeR ?? armedWalkF;
+                AnimationClip strafeL = armedStrafeL ?? strafeR;
+                AnimationClip runF = armedRunF ?? walkF;
+                AnimationClip runB = armedRunB ?? walkB;
+
+                blendTree.blendType = BlendTreeType.FreeformCartesian2D;
+                blendTree.blendParameter = "MoveX";
+                blendTree.blendParameterY = "MoveZ";
                 blendTree.useAutomaticThresholds = false;
 
-                var children = new ChildMotion[3];
-                children[0] = new ChildMotion { motion = idleClip, threshold = 0f, timeScale = 1f };
-                children[1] = new ChildMotion { motion = walkClip, threshold = 4.0f, timeScale = 1.05f };
-                children[2] = new ChildMotion { motion = runClip, threshold = 6.0f, timeScale = 1.05f };
-                blendTree.children = children;
+                var children = new List<ChildMotion>
+                {
+                    new ChildMotion { motion = armedIdle, position = Vector2.zero, timeScale = 1.0f },
+                    new ChildMotion { motion = walkF, position = new Vector2(0f, 4.0f), timeScale = 1.0f },
+                    new ChildMotion { motion = walkB, position = new Vector2(0f, -4.0f), timeScale = 1.0f },
+                    new ChildMotion { motion = strafeL, position = new Vector2(-4.0f, 0f), timeScale = 1.0f },
+                    new ChildMotion { motion = strafeR, position = new Vector2(4.0f, 0f), timeScale = 1.0f },
+                    new ChildMotion { motion = runF, position = new Vector2(0f, 6.0f), timeScale = 1.0f },
+                    new ChildMotion { motion = runB, position = new Vector2(0f, -6.0f), timeScale = 1.0f },
+                    new ChildMotion { motion = strafeL, position = new Vector2(-6.0f, 0f), timeScale = 1.4f },
+                    new ChildMotion { motion = strafeR, position = new Vector2(6.0f, 0f), timeScale = 1.4f }
+                };
+                blendTree.children = children.ToArray();
                 EditorUtility.SetDirty(blendTree);
             }
+            else if (locoState != null && locoState.motion is BlendTree fallbackBlendTree && idleClip != null && walkClip != null && runClip != null)
+            {
+                AnimationClip walkFL = LoadClipAtPath(KiFemaleWalkFLPath) ?? walkClip;
+                AnimationClip walkFR = LoadClipAtPath(KiFemaleWalkFRPath) ?? walkClip;
+                AnimationClip walkL = LoadClipAtPath(KiFemaleWalkLPath) ?? walkClip;
+                AnimationClip walkR = LoadClipAtPath(KiFemaleWalkRPath) ?? walkClip;
+                AnimationClip walkB = LoadClipAtPath(KiFemaleWalkBPath) ?? walkClip;
+                AnimationClip walkBL = LoadClipAtPath(KiFemaleWalkBLPath) ?? walkB;
+                AnimationClip walkBR = LoadClipAtPath(KiFemaleWalkBRPath) ?? walkB;
 
-            // 2. Jump States (Mixamo Jumping — single clean jump returning directly to Idle Walk Run Blend)
-            ReplaceStateClipIfFound(baseSm, "JumpStart", jumpClip, 1.85f);
+                AnimationClip runFL = LoadClipAtPath(KiFemaleRunFLPath) ?? runClip;
+                AnimationClip runFR = LoadClipAtPath(KiFemaleRunFRPath) ?? runClip;
+                AnimationClip runL = LoadClipAtPath(KiFemaleRunLPath) ?? runClip;
+                AnimationClip runR = LoadClipAtPath(KiFemaleRunRPath) ?? runClip;
+                AnimationClip runB = LoadClipAtPath(KiFemaleRunBPath) ?? runClip;
+                AnimationClip runBL = LoadClipAtPath(KiFemaleRunBLPath) ?? runB;
+                AnimationClip runBR = LoadClipAtPath(KiFemaleRunBRPath) ?? runB;
+
+                fallbackBlendTree.blendType = BlendTreeType.FreeformCartesian2D;
+                fallbackBlendTree.blendParameter = "MoveX";
+                fallbackBlendTree.blendParameterY = "MoveZ";
+                fallbackBlendTree.useAutomaticThresholds = false;
+
+                var children = new List<ChildMotion>
+                {
+                    new ChildMotion { motion = idleClip, position = Vector2.zero, timeScale = 1f },
+                    // Walk Ring (4.0 m/s)
+                    new ChildMotion { motion = walkClip, position = new Vector2(0f, 4.0f), timeScale = 1.05f },
+                    new ChildMotion { motion = walkFL, position = new Vector2(-2.83f, 2.83f), timeScale = 1.05f },
+                    new ChildMotion { motion = walkFR, position = new Vector2(2.83f, 2.83f), timeScale = 1.05f },
+                    new ChildMotion { motion = walkL, position = new Vector2(-4.0f, 0f), timeScale = 1.05f },
+                    new ChildMotion { motion = walkR, position = new Vector2(4.0f, 0f), timeScale = 1.05f },
+                    new ChildMotion { motion = walkB, position = new Vector2(0f, -4.0f), timeScale = 1.05f },
+                    new ChildMotion { motion = walkBL, position = new Vector2(-2.83f, -2.83f), timeScale = 1.05f },
+                    new ChildMotion { motion = walkBR, position = new Vector2(2.83f, -2.83f), timeScale = 1.05f },
+                    // Run Ring (6.0 m/s)
+                    new ChildMotion { motion = runClip, position = new Vector2(0f, 6.0f), timeScale = 1.05f },
+                    new ChildMotion { motion = runFL, position = new Vector2(-4.24f, 4.24f), timeScale = 1.05f },
+                    new ChildMotion { motion = runFR, position = new Vector2(4.24f, 4.24f), timeScale = 1.05f },
+                    new ChildMotion { motion = runL, position = new Vector2(-6.0f, 0f), timeScale = 1.05f },
+                    new ChildMotion { motion = runR, position = new Vector2(6.0f, 0f), timeScale = 1.05f },
+                    new ChildMotion { motion = runB, position = new Vector2(0f, -6.0f), timeScale = 1.05f },
+                    new ChildMotion { motion = runBL, position = new Vector2(-4.24f, -4.24f), timeScale = 1.05f },
+                    new ChildMotion { motion = runBR, position = new Vector2(4.24f, -4.24f), timeScale = 1.05f }
+                };
+                fallbackBlendTree.children = children.ToArray();
+                EditorUtility.SetDirty(fallbackBlendTree);
+            }
+
+            // 2. Jump States (Mixamo Armed Jump — single clean jump returning directly to Idle Walk Run Blend)
+            AnimationClip armedJump = LoadClipAtPath(MixamoSwordShieldJumpPath) ?? jumpClip;
+            float jumpSpeed = (armedJump != null && armedJump.length > 0.01f) ? Mathf.Clamp(armedJump.length / 0.82f, 1.0f, 2.0f) : 1.85f;
+            ReplaceStateClipIfFound(baseSm, "JumpStart", armedJump, jumpSpeed);
             ReplaceStateClipIfFound(baseSm, "InAir", fallClip, 1.0f);
             ReplaceStateClipIfFound(baseSm, "JumpLand", landClip, 1.25f);
 
@@ -419,7 +557,7 @@ namespace StealthGame.Editor
                 EditorUtility.SetDirty(jumpStartState);
             }
 
-            // 3. Crouch State with Mixamo Crouch_Idle + Crouched_Walking BlendTree
+            // 3. Crouch State with Mixamo Armed Crouch Idle + Crouch Walk BlendTree
             var crouchState = baseSm.states.Select(s => s.state).FirstOrDefault(s => s.name == "Crouch Idle");
             if (crouchState == null)
             {
@@ -440,13 +578,19 @@ namespace StealthGame.Editor
                 AssetDatabase.AddObjectToAsset(crouchBlendTree, controller);
                 crouchState.motion = crouchBlendTree;
             }
+            AnimationClip armedCrouchIdle = LoadClipAtPath(MixamoSwordShieldCrouchIdlePath) ?? crouchIdleClip;
+            AnimationClip armedCrouchCandidate = LoadClipAtPath(MixamoSwordShieldCrouchingPath);
+            bool useArmedCrouchWalk = IsTrueCrouchWalkClip(armedCrouchCandidate);
+            AnimationClip chosenCrouchWalk = useArmedCrouchWalk ? armedCrouchCandidate : (crouchWalkClip ?? armedCrouchIdle);
+            float crouchWalkScale = useArmedCrouchWalk ? 1.05f : 1.2f;
+
             crouchBlendTree.blendType = BlendTreeType.Simple1D;
             crouchBlendTree.blendParameter = "Speed";
             crouchBlendTree.useAutomaticThresholds = false;
             crouchBlendTree.children = new[]
             {
-                new ChildMotion { motion = crouchIdleClip, threshold = 0f, timeScale = 1f },
-                new ChildMotion { motion = crouchWalkClip ?? crouchIdleClip, threshold = 2.2f, timeScale = 1.25f }
+                new ChildMotion { motion = armedCrouchIdle, threshold = 0f, timeScale = 1f },
+                new ChildMotion { motion = chosenCrouchWalk, threshold = 2.0f, timeScale = crouchWalkScale }
             };
             crouchState.iKOnFeet = true;
             EditorUtility.SetDirty(crouchBlendTree);
@@ -470,17 +614,64 @@ namespace StealthGame.Editor
                 }
             }
 
-            // 4. Clean up legacy attack/parry states and add Weapon-Specific Standing Full-Body Attack States (0=Sword, 1=Spear, 2=Axe)
-            RemoveStatesByName(baseSm, new[] { "Melee Slash 1", "Melee Slash 2", "Melee Heavy 3", "Melee Spear Thrust", "Shield Parry" });
+            // 4. Multi-Hit Weapon Combo States (Sword 3-Hit, Spear 3-Hit + Whirlwind, Axe 2-Hit Heavy Cleave, Crouch Attack, 3-Hit Impacts, 2 Deaths)
+            RemoveStatesByName(baseSm, new[] { "Melee Slash 1", "Melee Slash 2", "Melee Heavy 3", "Melee Spear Thrust", "Shield Parry", "Combat Hit", "Combat Death" });
 
-            AddOrUpdateWeaponAttackState(baseSm, "Melee Sword Attack", swordAttackClip, 0, 1.50f, "FullBodyAttack", true, new Vector3(520f, 320f, 0f), baseSm.defaultState);
-            AddOrUpdateWeaponAttackState(baseSm, "Melee Spear Attack", spearAttackClip, 1, 1.85f, "FullBodyAttack", true, new Vector3(520f, 390f, 0f), baseSm.defaultState);
-            AddOrUpdateWeaponAttackState(baseSm, "Melee Axe Attack", axeAttackClip, 2, 1.75f, "FullBodyAttack", true, new Vector3(520f, 460f, 0f), baseSm.defaultState);
+            AnimationClip swordHit1 = LoadClipAtPath(MixamoSwordAttackPath) ?? swordAttackClip;
+            AnimationClip swordHit2 = LoadClipAtPath(MixamoGreatSwordSlashPath) ?? LoadClipAtPath(KiFemaleAttack1HPath) ?? LoadClipAtPath(MixamoSpearAttackPath) ?? swordHit1;
+            AnimationClip swordHit3 = LoadClipAtPath(MixamoGreatSwordHighSpinPath) ?? LoadClipAtPath(MixamoAxeAttackPath) ?? swordHit1;
 
-            if (hitClip != null) AddOrUpdateTriggerState(baseSm, "Combat Hit", hitClip, "Hit", new Vector3(520f, 540f, 0f), true);
-            if (deathClip != null) AddOrUpdateTriggerState(baseSm, "Combat Death", deathClip, "Death", new Vector3(520f, 610f, 0f), false);
+            AnimationClip spearHit1 = LoadClipAtPath(MixamoStandingTorchStabPath) ?? LoadClipAtPath(MixamoSwordShieldAttackPath) ?? LoadClipAtPath(KiFemaleAttackPolearmPath) ?? spearAttackClip;
+            AnimationClip spearHit2 = LoadClipAtPath(MixamoSpearAttackPath) ?? spearHit1;
+            AnimationClip spearHit3 = LoadClipAtPath(MixamoStandingMelee360HighPath) ?? LoadClipAtPath(MixamoSpearAttackPath) ?? spearHit1;
 
-            // 5. Upper-Body Combat Mask Layer (Weapon-Specific Attacks while Moving or Crouching)
+            AnimationClip axeHit1 = LoadClipAtPath(MixamoStandingMeleeBackhandPath) ?? LoadClipAtPath(KiFemaleAttack2HPath) ?? LoadClipAtPath(MixamoSpearAttackPath) ?? axeAttackClip;
+            AnimationClip axeHit2 = LoadClipAtPath(MixamoAxeAttackPath) ?? axeHit1;
+            AnimationClip crouchAttackClip = LoadClipAtPath(MixamoSwordShieldAttackPath) ?? swordHit1;
+            AnimationClip parryClip = LoadClipAtPath(MixamoStandingBlockReactLargePath) ?? LoadClipAtPath(KiFemaleParryPath) ?? swordHit2;
+
+            AnimationClip impact1 = LoadClipAtPath(MixamoSwordShieldImpact1Path) ?? hitClip;
+            AnimationClip impact2 = LoadClipAtPath(MixamoSwordShieldImpact2Path) ?? impact1;
+            AnimationClip impact3 = LoadClipAtPath(MixamoSwordShieldImpact3Path) ?? impact1;
+            AnimationClip death1 = LoadClipAtPath(MixamoSwordShieldDeath1Path) ?? deathClip;
+            AnimationClip death2 = LoadClipAtPath(MixamoSwordShieldDeath2Path) ?? death1;
+
+            float swordSpd1 = CalcComboSpeed(swordHit1, PlayerCharacterController.WeaponType.Sword, 1);
+            float swordSpd2 = CalcComboSpeed(swordHit2, PlayerCharacterController.WeaponType.Sword, 2);
+            float swordSpd3 = CalcComboSpeed(swordHit3, PlayerCharacterController.WeaponType.Sword, 3);
+            float spearSpd1 = CalcComboSpeed(spearHit1, PlayerCharacterController.WeaponType.Spear, 1);
+            float spearSpd2 = CalcComboSpeed(spearHit2, PlayerCharacterController.WeaponType.Spear, 2);
+            float spearSpd3 = CalcComboSpeed(spearHit3, PlayerCharacterController.WeaponType.Spear, 3);
+            float axeSpd1 = CalcComboSpeed(axeHit1, PlayerCharacterController.WeaponType.Axe, 1);
+            float axeSpd2 = CalcComboSpeed(axeHit2, PlayerCharacterController.WeaponType.Axe, 2);
+            float crouchAtkSpd = (crouchAttackClip != null && crouchAttackClip.length > 0.01f) ? Mathf.Clamp(crouchAttackClip.length / 0.68f, 0.7f, 2.5f) : 1.0f;
+            float parrySpd = (parryClip != null && parryClip.length > 0.01f) ? Mathf.Clamp(parryClip.length / 0.45f, 0.8f, 3f) : 1.0f;
+
+            // Legacy fallback states + explicit per-combo-step states on Base Layer
+            AddOrUpdateWeaponAttackState(baseSm, "Melee Sword Attack", swordHit1, 0, swordSpd1, "FullBodyAttack", true, new Vector3(520f, 240f, 0f), baseSm.defaultState);
+            AddOrUpdateWeaponAttackState(baseSm, "Melee Spear Attack", spearHit1, 1, spearSpd1, "FullBodyAttack", true, new Vector3(520f, 300f, 0f), baseSm.defaultState);
+            AddOrUpdateWeaponAttackState(baseSm, "Melee Axe Attack", axeHit1, 2, axeSpd1, "FullBodyAttack", true, new Vector3(520f, 360f, 0f), baseSm.defaultState);
+
+            AddOrUpdateComboAttackState(baseSm, "Melee Sword Combo 1", swordHit1, swordSpd1, true, new Vector3(760f, 180f, 0f), baseSm.defaultState);
+            AddOrUpdateComboAttackState(baseSm, "Melee Sword Combo 2", swordHit2, swordSpd2, true, new Vector3(760f, 230f, 0f), baseSm.defaultState);
+            AddOrUpdateComboAttackState(baseSm, "Melee Sword Combo 3", swordHit3, swordSpd3, true, new Vector3(760f, 280f, 0f), baseSm.defaultState);
+
+            AddOrUpdateComboAttackState(baseSm, "Melee Spear Combo 1", spearHit1, spearSpd1, true, new Vector3(760f, 340f, 0f), baseSm.defaultState);
+            AddOrUpdateComboAttackState(baseSm, "Melee Spear Combo 2", spearHit2, spearSpd2, true, new Vector3(760f, 390f, 0f), baseSm.defaultState);
+            AddOrUpdateComboAttackState(baseSm, "Melee Spear Combo 3", spearHit3, spearSpd3, true, new Vector3(760f, 440f, 0f), baseSm.defaultState);
+
+            AddOrUpdateComboAttackState(baseSm, "Melee Axe Combo 1", axeHit1, axeSpd1, true, new Vector3(760f, 500f, 0f), baseSm.defaultState);
+            AddOrUpdateComboAttackState(baseSm, "Melee Axe Combo 2", axeHit2, axeSpd2, true, new Vector3(760f, 550f, 0f), baseSm.defaultState);
+            AddOrUpdateComboAttackState(baseSm, "Melee Crouch Attack", crouchAttackClip, crouchAtkSpd, true, new Vector3(760f, 600f, 0f), baseSm.defaultState);
+
+            AddOrUpdateIndexedTriggerState(baseSm, "Combat Hit 0", impact1, "Hit", "HitIndex", 0, new Vector3(520f, 460f, 0f), baseSm.defaultState, true);
+            AddOrUpdateIndexedTriggerState(baseSm, "Combat Hit 1", impact2, "Hit", "HitIndex", 1, new Vector3(520f, 510f, 0f), baseSm.defaultState, true);
+            AddOrUpdateIndexedTriggerState(baseSm, "Combat Hit 2", impact3, "Hit", "HitIndex", 2, new Vector3(520f, 560f, 0f), baseSm.defaultState, true);
+
+            AddOrUpdateIndexedTriggerState(baseSm, "Combat Death 0", death1, "Death", "DeathIndex", 0, new Vector3(520f, 630f, 0f), null, false);
+            AddOrUpdateIndexedTriggerState(baseSm, "Combat Death 1", death2, "Death", "DeathIndex", 1, new Vector3(520f, 680f, 0f), null, false);
+
+            // 5. Upper-Body Combat Mask Layer (Weapon-Specific Multi-Hit Combos, Hit Flinches, Crouch Pose & Easy Mode Parry/Block)
             AvatarMask upperMask = CreateOrUpdateHumanoidUpperBodyMask();
             if (upperMask != null)
             {
@@ -518,11 +709,115 @@ namespace StealthGame.Editor
                     upperSm.defaultState = emptyState;
                 }
 
-                RemoveStatesByName(upperSm, new[] { "Upper Slash 1", "Upper Slash 2", "Upper Heavy 3", "Upper Spear Thrust", "Upper Shield Parry" });
+                RemoveStatesByName(upperSm, new[] { "Upper Slash 1", "Upper Slash 2", "Upper Heavy 3", "Upper Spear Thrust" });
 
-                AddOrUpdateWeaponAttackState(upperSm, "Upper Sword Attack", swordAttackClip, 0, 1.50f, "Attack", false, new Vector3(500f, 80f, 0f), emptyState);
-                AddOrUpdateWeaponAttackState(upperSm, "Upper Spear Attack", spearAttackClip, 1, 1.85f, "Attack", false, new Vector3(500f, 160f, 0f), emptyState);
-                AddOrUpdateWeaponAttackState(upperSm, "Upper Axe Attack", axeAttackClip, 2, 1.75f, "Attack", false, new Vector3(500f, 240f, 0f), emptyState);
+                AddOrUpdateWeaponAttackState(upperSm, "Upper Sword Attack", swordHit1, 0, swordSpd1, "Attack", false, new Vector3(500f, 80f, 0f), emptyState);
+                AddOrUpdateWeaponAttackState(upperSm, "Upper Spear Attack", spearHit1, 1, spearSpd1, "Attack", false, new Vector3(500f, 160f, 0f), emptyState);
+                AddOrUpdateWeaponAttackState(upperSm, "Upper Axe Attack", axeHit1, 2, axeSpd1, "Attack", false, new Vector3(500f, 240f, 0f), emptyState);
+
+                AddOrUpdateComboAttackState(upperSm, "Upper Sword Combo 1", swordHit1, swordSpd1, false, new Vector3(740f, 40f, 0f), emptyState);
+                AddOrUpdateComboAttackState(upperSm, "Upper Sword Combo 2", swordHit2, swordSpd2, false, new Vector3(740f, 90f, 0f), emptyState);
+                AddOrUpdateComboAttackState(upperSm, "Upper Sword Combo 3", swordHit3, swordSpd3, false, new Vector3(740f, 140f, 0f), emptyState);
+
+                AddOrUpdateComboAttackState(upperSm, "Upper Spear Combo 1", spearHit1, spearSpd1, false, new Vector3(740f, 200f, 0f), emptyState);
+                AddOrUpdateComboAttackState(upperSm, "Upper Spear Combo 2", spearHit2, spearSpd2, false, new Vector3(740f, 250f, 0f), emptyState);
+                AddOrUpdateComboAttackState(upperSm, "Upper Spear Combo 3", spearHit3, spearSpd3, false, new Vector3(740f, 300f, 0f), emptyState);
+
+                AddOrUpdateComboAttackState(upperSm, "Upper Axe Combo 1", axeHit1, axeSpd1, false, new Vector3(740f, 360f, 0f), emptyState);
+                AddOrUpdateComboAttackState(upperSm, "Upper Axe Combo 2", axeHit2, axeSpd2, false, new Vector3(740f, 410f, 0f), emptyState);
+                AddOrUpdateComboAttackState(upperSm, "Upper Crouch Attack", crouchAttackClip, crouchAtkSpd, false, new Vector3(740f, 460f, 0f), emptyState);
+
+                AddOrUpdateIndexedTriggerState(upperSm, "Upper Hit 0", impact1, "Hit", "HitIndex", 0, new Vector3(200f, 320f, 0f), emptyState, false);
+                AddOrUpdateIndexedTriggerState(upperSm, "Upper Hit 1", impact2, "Hit", "HitIndex", 1, new Vector3(200f, 370f, 0f), emptyState, false);
+                AddOrUpdateIndexedTriggerState(upperSm, "Upper Hit 2", impact3, "Hit", "HitIndex", 2, new Vector3(200f, 420f, 0f), emptyState, false);
+
+                if (parryClip != null)
+                {
+                    AddOrUpdateTriggerState(upperSm, "Upper Shield Parry", parryClip, "Parry", new Vector3(500f, 320f, 0f), true);
+                    var parryState = upperSm.states.Select(s => s.state).FirstOrDefault(s => s.name == "Upper Shield Parry");
+                    if (parryState != null) parryState.speed = parrySpd;
+                }
+
+                // Upper-Body Block Hold states (Standing + Crouching) & Armed Crouch Pose
+                AnimationClip blockIdleClip = LoadClipAtPath(MixamoSwordShieldBlockIdlePath);
+                AnimationClip crouchBlockIdleClip = LoadClipAtPath(MixamoSwordShieldCrouchBlockIdlePath) ?? blockIdleClip;
+                if (blockIdleClip != null)
+                {
+                    var blockState = upperSm.states.Select(s => s.state).FirstOrDefault(s => s.name == "Upper Block Idle");
+                    if (blockState == null) blockState = upperSm.AddState("Upper Block Idle", new Vector3(500f, 390f, 0f));
+                    blockState.motion = blockIdleClip;
+                    blockState.speed = 1.0f;
+
+                    var crouchBlockState = upperSm.states.Select(s => s.state).FirstOrDefault(s => s.name == "Upper Crouch Block Idle");
+                    if (crouchBlockState == null) crouchBlockState = upperSm.AddState("Upper Crouch Block Idle", new Vector3(500f, 450f, 0f));
+                    crouchBlockState.motion = crouchBlockIdleClip;
+                    crouchBlockState.speed = 1.0f;
+
+                    var crouchArmedState = upperSm.states.Select(s => s.state).FirstOrDefault(s => s.name == "Upper Crouch Armed Idle");
+                    if (crouchArmedState == null) crouchArmedState = upperSm.AddState("Upper Crouch Armed Idle", new Vector3(500f, 510f, 0f));
+                    crouchArmedState.motion = armedCrouchIdle;
+                    crouchArmedState.speed = 1.0f;
+
+                    foreach (var oldT in emptyState.transitions.ToArray()) emptyState.RemoveTransition(oldT);
+                    foreach (var oldT in blockState.transitions.ToArray()) blockState.RemoveTransition(oldT);
+                    foreach (var oldT in crouchBlockState.transitions.ToArray()) crouchBlockState.RemoveTransition(oldT);
+                    foreach (var oldT in crouchArmedState.transitions.ToArray()) crouchArmedState.RemoveTransition(oldT);
+
+                    var toStandBlock = emptyState.AddTransition(blockState);
+                    toStandBlock.hasExitTime = false;
+                    toStandBlock.duration = 0.10f;
+                    toStandBlock.AddCondition(AnimatorConditionMode.If, 0f, "IsBlocking");
+                    toStandBlock.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsCrouching");
+
+                    var toCrouchBlock = emptyState.AddTransition(crouchBlockState);
+                    toCrouchBlock.hasExitTime = false;
+                    toCrouchBlock.duration = 0.10f;
+                    toCrouchBlock.AddCondition(AnimatorConditionMode.If, 0f, "IsBlocking");
+                    toCrouchBlock.AddCondition(AnimatorConditionMode.If, 0f, "IsCrouching");
+
+                    var toCrouchArmed = emptyState.AddTransition(crouchArmedState);
+                    toCrouchArmed.hasExitTime = false;
+                    toCrouchArmed.duration = 0.12f;
+                    toCrouchArmed.AddCondition(AnimatorConditionMode.If, 0f, "IsCrouching");
+                    toCrouchArmed.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsBlocking");
+
+                    var crouchArmedToEmpty = crouchArmedState.AddTransition(emptyState);
+                    crouchArmedToEmpty.hasExitTime = false;
+                    crouchArmedToEmpty.duration = 0.12f;
+                    crouchArmedToEmpty.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsCrouching");
+
+                    var crouchArmedToBlock = crouchArmedState.AddTransition(crouchBlockState);
+                    crouchArmedToBlock.hasExitTime = false;
+                    crouchArmedToBlock.duration = 0.08f;
+                    crouchArmedToBlock.AddCondition(AnimatorConditionMode.If, 0f, "IsBlocking");
+
+                    var standBlockBack = blockState.AddTransition(emptyState);
+                    standBlockBack.hasExitTime = false;
+                    standBlockBack.duration = 0.12f;
+                    standBlockBack.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsBlocking");
+
+                    var crouchBlockToCrouchArmed = crouchBlockState.AddTransition(crouchArmedState);
+                    crouchBlockToCrouchArmed.hasExitTime = false;
+                    crouchBlockToCrouchArmed.duration = 0.10f;
+                    crouchBlockToCrouchArmed.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsBlocking");
+                    crouchBlockToCrouchArmed.AddCondition(AnimatorConditionMode.If, 0f, "IsCrouching");
+
+                    var crouchBlockBack = crouchBlockState.AddTransition(emptyState);
+                    crouchBlockBack.hasExitTime = false;
+                    crouchBlockBack.duration = 0.12f;
+                    crouchBlockBack.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsBlocking");
+                    crouchBlockBack.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsCrouching");
+
+                    var standToCrouchBlock = blockState.AddTransition(crouchBlockState);
+                    standToCrouchBlock.hasExitTime = false;
+                    standToCrouchBlock.duration = 0.10f;
+                    standToCrouchBlock.AddCondition(AnimatorConditionMode.If, 0f, "IsCrouching");
+
+                    var crouchToStandBlock = crouchBlockState.AddTransition(blockState);
+                    crouchToStandBlock.hasExitTime = false;
+                    crouchToStandBlock.duration = 0.10f;
+                    crouchToStandBlock.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsCrouching");
+                }
             }
 
             EditorUtility.SetDirty(controller);
@@ -627,6 +922,50 @@ namespace StealthGame.Editor
                     var moveCancel = state.AddTransition(returnState);
                     moveCancel.hasExitTime = false;
                     moveCancel.duration = 0.15f;
+                    moveCancel.AddCondition(AnimatorConditionMode.Greater, 0.35f, "Speed");
+                }
+            }
+        }
+
+        private static void AddOrUpdateComboAttackState(
+            AnimatorStateMachine sm,
+            string stateName,
+            AnimationClip clip,
+            float clipSpeed,
+            bool interruptOnMovement,
+            Vector3 position,
+            AnimatorState returnState)
+        {
+            var state = sm.states.Select(s => s.state).FirstOrDefault(s => s.name == stateName);
+            if (state == null)
+            {
+                state = sm.AddState(stateName, position);
+            }
+            state.motion = clip;
+            state.speed = clipSpeed;
+
+            foreach (var t in sm.anyStateTransitions.Where(t => t.destinationState == state).ToArray())
+            {
+                sm.RemoveAnyStateTransition(t);
+            }
+
+            if (returnState != null)
+            {
+                foreach (var oldT in state.transitions.ToArray())
+                {
+                    state.RemoveTransition(oldT);
+                }
+
+                var backTransition = state.AddTransition(returnState);
+                backTransition.hasExitTime = true;
+                backTransition.exitTime = 0.88f;
+                backTransition.duration = 0.12f;
+
+                if (interruptOnMovement)
+                {
+                    var moveCancel = state.AddTransition(returnState);
+                    moveCancel.hasExitTime = false;
+                    moveCancel.duration = 0.14f;
                     moveCancel.AddCondition(AnimatorConditionMode.Greater, 0.35f, "Speed");
                 }
             }
@@ -877,6 +1216,7 @@ namespace StealthGame.Editor
             {
                 fpc.MoveSpeed = 4.0f;
                 fpc.SprintSpeed = 6.0f;
+                fpc.JumpHeight = 1.35f;
                 fpc.TopClamp = 70.0f;
                 fpc.BottomClamp = -65.0f;
                 EditorUtility.SetDirty(fpc);
@@ -903,8 +1243,17 @@ namespace StealthGame.Editor
             pcc.firstPersonWeaponPivot = null;
             pcc.thirdPersonWeapons = tpWeapons;
             pcc.firstPersonWeapons = new GameObject[0];
-            pcc.thirdPersonCameraDistance = 2.4f;
-            pcc.thirdPersonShoulderOffset = new Vector3(0.12f, 0.08f, 0f);
+            pcc.crouchMoveSpeed = 2.0f;
+            pcc.swordAttackRange = 2.2f;
+            pcc.spearAttackRange = 3.2f;
+            pcc.spearWhirlwindRadius = 2.8f;
+            pcc.axeAttackRange = 2.5f;
+            pcc.swordComboDamage = new int[] { 30, 35, 40 };
+            pcc.spearComboDamage = new int[] { 25, 25, 45 };
+            pcc.axeComboDamage = new int[] { 65, 85 };
+            pcc.perfectParryWindow = 0.30f;
+            pcc.thirdPersonCameraDistance = 2.15f;
+            pcc.thirdPersonShoulderOffset = new Vector3(0.46f, 0.14f, 0f);
             pcc.thirdPersonTopClamp = 42.0f;
             pcc.thirdPersonBottomClamp = -30.0f;
 
@@ -917,8 +1266,8 @@ namespace StealthGame.Editor
                 {
                     followCam.CameraDistance = pcc.isThirdPersonView ? pcc.thirdPersonCameraDistance : 0f;
                     followCam.ShoulderOffset = pcc.isThirdPersonView ? pcc.thirdPersonShoulderOffset : Vector3.zero;
-                    followCam.VerticalArmLength = pcc.isThirdPersonView ? 0.05f : 0f;
-                    followCam.CameraSide = 0.55f;
+                    followCam.VerticalArmLength = pcc.isThirdPersonView ? 0.08f : 0f;
+                    followCam.CameraSide = pcc.isThirdPersonView ? 0.80f : 0.50f;
                     EditorUtility.SetDirty(followCam);
                 }
 
@@ -926,8 +1275,8 @@ namespace StealthGame.Editor
                 if (vcam != null)
                 {
                     var lens = vcam.Lens;
-                    lens.FieldOfView = 55f;
-                    lens.NearClipPlane = 0.05f;
+                    lens.FieldOfView = pcc.isThirdPersonView ? 62f : 60f;
+                    lens.NearClipPlane = 0.03f;
                     vcam.Lens = lens;
                     EditorUtility.SetDirty(vcam);
                 }
@@ -1009,11 +1358,10 @@ namespace StealthGame.Editor
         private static GameObject[] InstantiateWeaponSet(Transform parentSocket, bool isFirstPerson)
         {
             GameObject[] result = new GameObject[3];
-            float[] targetWeaponLengths = new float[] { 0.88f, 1.30f, 0.80f }; // Sword, Spear, Axe length in meters
             float[] tipHeights = new float[] { 0.72f, 1.05f, 0.62f };
 
-            Material ironMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/BrokenVector/LowPolyDungeon/Materials/Metal_Iron.mat");
-            Material woodMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/BrokenVector/LowPolyDungeon/Materials/Wood_Polished.mat");
+            Material steelMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Prefabs/BrokenVector/LowPolyDungeon/Materials/Steel.mat");
+            Material woodMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Prefabs/BrokenVector/LowPolyDungeon/Materials/Wood_Polished.mat");
 
             for (int i = 0; i < 3; i++)
             {
@@ -1053,97 +1401,7 @@ namespace StealthGame.Editor
                     Object.DestroyImmediate(col);
                 }
 
-                meshObj.transform.localPosition = Vector3.zero;
-                meshObj.transform.localRotation = Quaternion.identity;
-                meshObj.transform.localScale = Vector3.one;
-
-                int bladeSubmeshIdx = 0;
-                int handleSubmeshIdx = 1;
-
-                var mf = meshObj.GetComponentInChildren<MeshFilter>();
-                if (mf != null && mf.sharedMesh != null)
-                {
-                    Mesh m = mf.sharedMesh;
-                    Bounds meshBounds = m.bounds;
-                    Vector3 size = meshBounds.size;
-                    float maxDim = Mathf.Max(size.x, size.y, size.z);
-
-                    Quaternion alignRot = Quaternion.identity;
-                    if (size.z >= size.x && size.z >= size.y)
-                    {
-                        alignRot = Quaternion.Euler(90f, 0f, 0f); // -Z -> +Y (UP)
-                    }
-                    else if (size.x >= size.y && size.x >= size.z)
-                    {
-                        alignRot = Quaternion.Euler(0f, 0f, 90f);
-                    }
-
-                    if (i == 2) // Rotate Axe blade to face forward (+Z)
-                    {
-                        alignRot = Quaternion.Euler(0f, 90f, 0f) * alignRot;
-                    }
-
-                    if (m.subMeshCount >= 2)
-                    {
-                        Vector3 avg0 = GetSubmeshVertexAverage(m, 0, alignRot, out float spanY0);
-                        Vector3 avg1 = GetSubmeshVertexAverage(m, 1, alignRot, out float spanY1);
-
-                        if (i == 0)
-                        {
-                            bladeSubmeshIdx = 0;
-                            handleSubmeshIdx = 1;
-                        }
-                        else if (i == 1)
-                        {
-                            bladeSubmeshIdx = 1;
-                            handleSubmeshIdx = 0;
-                        }
-                        else
-                        {
-                            bladeSubmeshIdx = (spanY0 <= spanY1) ? 0 : 1;
-                            handleSubmeshIdx = 1 - bladeSubmeshIdx;
-                        }
-
-                        Vector3 bladeCenter = (bladeSubmeshIdx == 0) ? avg0 : avg1;
-                        Vector3 handleCenter = (handleSubmeshIdx == 0) ? avg0 : avg1;
-
-                        if (bladeCenter.y < handleCenter.y)
-                        {
-                            alignRot = Quaternion.Euler(180f, 0f, 0f) * alignRot;
-                            avg0 = GetSubmeshVertexAverage(m, 0, alignRot, out spanY0);
-                            avg1 = GetSubmeshVertexAverage(m, 1, alignRot, out spanY1);
-                            bladeCenter = (bladeSubmeshIdx == 0) ? avg0 : avg1;
-                            handleCenter = (handleSubmeshIdx == 0) ? avg0 : avg1;
-                        }
-
-                        float uniformScale = maxDim > 0.001f ? (targetWeaponLengths[i] / maxDim) : 1f;
-                        meshObj.transform.localRotation = alignRot;
-                        meshObj.transform.localScale = Vector3.one * uniformScale;
-
-                        if (i == 0)
-                        {
-                            meshObj.transform.localPosition = -handleCenter * uniformScale;
-                        }
-                        else if (i == 1)
-                        {
-                            Vector3 rotatedCenter = (alignRot * meshBounds.center) * uniformScale;
-                            meshObj.transform.localPosition = -rotatedCenter + new Vector3(0f, targetWeaponLengths[i] * 0.16f, 0f);
-                        }
-                        else
-                        {
-                            Vector3 rotatedCenter = (alignRot * meshBounds.center) * uniformScale;
-                            meshObj.transform.localPosition = -rotatedCenter + new Vector3(0f, targetWeaponLengths[i] * 0.22f, 0f);
-                        }
-                    }
-                    else
-                    {
-                        float uniformScale = maxDim > 0.001f ? (targetWeaponLengths[i] / maxDim) : 1f;
-                        meshObj.transform.localRotation = alignRot;
-                        meshObj.transform.localScale = Vector3.one * uniformScale;
-                        Vector3 rotatedCenter = (alignRot * meshBounds.center) * uniformScale;
-                        meshObj.transform.localPosition = -rotatedCenter + new Vector3(0f, targetWeaponLengths[i] * 0.25f, 0f);
-                    }
-                }
+                PlayerCharacterController.ApplyExactWeaponMeshAlignment(meshObj.transform, i);
 
                 foreach (var renderer in holder.GetComponentsInChildren<Renderer>(true))
                 {
@@ -1152,9 +1410,14 @@ namespace StealthGame.Editor
                     {
                         if (mats[mIdx] == null || mats[mIdx].shader == null || !mats[mIdx].shader.name.StartsWith("Universal Render Pipeline"))
                         {
-                            if (ironMat != null && woodMat != null)
+                            if (steelMat != null && woodMat != null)
                             {
-                                mats[mIdx] = (mIdx == bladeSubmeshIdx) ? ironMat : woodMat;
+                                if (i == 0)
+                                    mats[mIdx] = (mIdx == 0) ? woodMat : steelMat;
+                                else if (i == 1)
+                                    mats[mIdx] = (mIdx == 0) ? steelMat : woodMat;
+                                else
+                                    mats[mIdx] = (mIdx == 0) ? woodMat : steelMat;
                             }
                             else
                             {
@@ -1265,6 +1528,336 @@ namespace StealthGame.Editor
             return newMat;
         }
 
+        private static float CalcComboSpeed(AnimationClip clip, PlayerCharacterController.WeaponType weapon, int step)
+        {
+            if (clip == null || clip.length <= 0.01f) return 1.0f;
+            return Mathf.Clamp(clip.length / PlayerCharacterController.GetComboDuration(weapon, step), 0.6f, 3.0f);
+        }
+
+        private static void ResolveDirectionalPair(string pathA, string pathB, bool lateral, out AnimationClip positive, out AnimationClip negative)
+        {
+            AnimationClip clipA = LoadClipAtPath(pathA);
+            AnimationClip clipB = LoadClipAtPath(pathB);
+
+            if (clipA == null && clipB == null)
+            {
+                positive = null;
+                negative = null;
+                return;
+            }
+            if (clipA == null || clipB == null)
+            {
+                AnimationClip single = clipA ?? clipB;
+                positive = single;
+                negative = single;
+                Debug.Log($"[PlayerCharacterSetup] Single directional clip used for both sides: {single.name}");
+                return;
+            }
+
+            float scoreA = ScoreClipDirection(clipA, lateral);
+            float scoreB = ScoreClipDirection(clipB, lateral);
+            bool sameSign = scoreA * scoreB > 0f;
+            bool bothTiny = Mathf.Abs(scoreA) < 0.01f && Mathf.Abs(scoreB) < 0.01f;
+
+            if (sameSign || bothTiny)
+            {
+                if (lateral)
+                {
+                    negative = clipA;
+                    positive = clipB;
+                }
+                else
+                {
+                    positive = clipA;
+                    negative = clipB;
+                }
+                Debug.LogWarning($"[PlayerCharacterSetup] Ambiguous direction scores for {(lateral ? "Strafe" : "Walk/Run")} ({clipA.name}={scoreA:F4}, {clipB.name}={scoreB:F4}); fallback applied (+={positive.name}, -={negative.name}).");
+                return;
+            }
+
+            if (scoreA >= scoreB)
+            {
+                positive = clipA;
+                negative = clipB;
+            }
+            else
+            {
+                positive = clipB;
+                negative = clipA;
+            }
+            Debug.Log($"[PlayerCharacterSetup] Resolved {(lateral ? "Strafe" : "Walk/Run")}: {clipA.name}={scoreA:F4}, {clipB.name}={scoreB:F4} -> +={(positive != null ? positive.name : "null")}, -={(negative != null ? negative.name : "null")}");
+        }
+
+        private static float ScoreClipDirection(AnimationClip clip, bool lateral)
+        {
+            if (clip == null || clip.length <= 0.001f) return 0f;
+
+            string axis = lateral ? "x" : "z";
+            var bindings = AnimationUtility.GetCurveBindings(clip);
+
+            AnimationCurve rootAxis = null;
+            AnimationCurve leftAxis = null;
+            AnimationCurve leftY = null;
+            AnimationCurve rightAxis = null;
+            AnimationCurve rightY = null;
+
+            foreach (var b in bindings)
+            {
+                if (b.propertyName == "RootT." + axis) rootAxis = AnimationUtility.GetEditorCurve(clip, b);
+                else if (b.propertyName == "LeftFootT." + axis) leftAxis = AnimationUtility.GetEditorCurve(clip, b);
+                else if (b.propertyName == "LeftFootT.y") leftY = AnimationUtility.GetEditorCurve(clip, b);
+                else if (b.propertyName == "RightFootT." + axis) rightAxis = AnimationUtility.GetEditorCurve(clip, b);
+                else if (b.propertyName == "RightFootT.y") rightY = AnimationUtility.GetEditorCurve(clip, b);
+            }
+
+            if (rootAxis != null)
+            {
+                float rootDelta = rootAxis.Evaluate(clip.length) - rootAxis.Evaluate(0f);
+                if (Mathf.Abs(rootDelta) > 0.25f)
+                {
+                    return rootDelta;
+                }
+            }
+
+            float sum = AccumulatePlantedFootSlide(leftAxis, leftY, clip.length)
+                      + AccumulatePlantedFootSlide(rightAxis, rightY, clip.length);
+            return -sum;
+        }
+
+        private static float AccumulatePlantedFootSlide(AnimationCurve axisCurve, AnimationCurve yCurve, float length)
+        {
+            if (axisCurve == null || yCurve == null || length <= 0.001f) return 0f;
+
+            const int steps = 120;
+            float minY = float.MaxValue;
+            for (int i = 0; i <= steps; i++)
+            {
+                float y = yCurve.Evaluate(length * (i / (float)steps));
+                if (y < minY) minY = y;
+            }
+
+            float sum = 0f;
+            float threshold = minY + 0.04f;
+            float prevT = 0f;
+            for (int i = 1; i <= steps; i++)
+            {
+                float t = length * (i / (float)steps);
+                if (yCurve.Evaluate(t) <= threshold)
+                {
+                    sum += axisCurve.Evaluate(t) - axisCurve.Evaluate(prevT);
+                }
+                prevT = t;
+            }
+            return sum;
+        }
+
+        private static void AddOrUpdateIndexedTriggerState(
+            AnimatorStateMachine sm,
+            string stateName,
+            AnimationClip clip,
+            string triggerParam,
+            string indexParam,
+            int indexValue,
+            Vector3 position,
+            AnimatorState returnState,
+            bool interruptOnMovement)
+        {
+            if (clip == null) return;
+            var state = sm.states.Select(s => s.state).FirstOrDefault(s => s.name == stateName);
+            if (state == null) state = sm.AddState(stateName, position);
+            state.motion = clip;
+            state.speed = 1.0f;
+
+            foreach (var t in sm.anyStateTransitions.Where(t => t.destinationState == state).ToArray())
+            {
+                sm.RemoveAnyStateTransition(t);
+            }
+
+            var anyTransition = sm.AddAnyStateTransition(state);
+            anyTransition.hasExitTime = false;
+            anyTransition.duration = 0.06f;
+            anyTransition.canTransitionToSelf = false;
+            anyTransition.AddCondition(AnimatorConditionMode.If, 0f, triggerParam);
+            anyTransition.AddCondition(AnimatorConditionMode.Equals, indexValue, indexParam);
+
+            foreach (var oldT in state.transitions.ToArray())
+            {
+                state.RemoveTransition(oldT);
+            }
+
+            if (returnState != null)
+            {
+                var backTransition = state.AddTransition(returnState);
+                backTransition.hasExitTime = true;
+                backTransition.exitTime = 0.85f;
+                backTransition.duration = 0.12f;
+
+                if (interruptOnMovement)
+                {
+                    var moveCancel = state.AddTransition(returnState);
+                    moveCancel.hasExitTime = false;
+                    moveCancel.duration = 0.12f;
+                    moveCancel.AddCondition(AnimatorConditionMode.Greater, 0.4f, "Speed");
+                }
+            }
+        }
+
+        private static bool IsTrueCrouchWalkClip(AnimationClip clip)
+        {
+            if (clip == null || clip.length <= 0.05f) return false;
+            var bindings = AnimationUtility.GetCurveBindings(clip);
+            AnimationCurve rootY = null;
+            AnimationCurve rootZ = null;
+            AnimationCurve leftZ = null;
+            AnimationCurve rightZ = null;
+
+            foreach (var b in bindings)
+            {
+                if (b.propertyName == "RootT.y") rootY = AnimationUtility.GetEditorCurve(clip, b);
+                else if (b.propertyName == "RootT.z") rootZ = AnimationUtility.GetEditorCurve(clip, b);
+                else if (b.propertyName == "LeftFootT.z") leftZ = AnimationUtility.GetEditorCurve(clip, b);
+                else if (b.propertyName == "RightFootT.z") rightZ = AnimationUtility.GetEditorCurve(clip, b);
+            }
+
+            float dy = rootY != null ? Mathf.Abs(rootY.Evaluate(clip.length) - rootY.Evaluate(0f)) : 0f;
+            if (dy >= 0.12f) return false;
+
+            float dz = rootZ != null ? Mathf.Abs(rootZ.Evaluate(clip.length) - rootZ.Evaluate(0f)) : 0f;
+            if (dz > 0.25f) return true;
+
+            float footSpan = Mathf.Max(CurveSpan(leftZ, clip.length), CurveSpan(rightZ, clip.length));
+            return footSpan > 0.18f;
+        }
+
+        private static float CurveSpan(AnimationCurve c, float len)
+        {
+            if (c == null || len <= 0.01f) return 0f;
+            float minV = float.MaxValue, maxV = float.MinValue;
+            for (int i = 0; i <= 40; i++)
+            {
+                float v = c.Evaluate(len * (i / 40f));
+                if (v < minV) minV = v;
+                if (v > maxV) maxV = v;
+            }
+            return maxV - minV;
+        }
+
+        private static void CreateOrUpdateCombatAudioProfile(AnimatorController controller, Mesh fpArmMesh)
+        {
+            Directory.CreateDirectory("Assets/Resources");
+            var profile = AssetDatabase.LoadAssetAtPath<PlayerCombatAudioProfile>(CombatAudioProfilePath);
+            bool isNew = profile == null;
+            if (isNew)
+            {
+                profile = ScriptableObject.CreateInstance<PlayerCombatAudioProfile>();
+            }
+
+            profile.animatorController = controller;
+            profile.fpRightArmMesh = fpArmMesh;
+            profile.weaponPrefabs = new GameObject[3];
+            for (int i = 0; i < 3; i++)
+            {
+                profile.weaponPrefabs[i] = AssetDatabase.LoadAssetAtPath<GameObject>(WeaponPrefabPaths[i])
+                                            ?? AssetDatabase.LoadAssetAtPath<GameObject>(FallbackWeaponPrefabPaths[i]);
+            }
+            profile.steelMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/Prefabs/BrokenVector/LowPolyDungeon/Materials/Steel.mat");
+            profile.woodMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/Prefabs/BrokenVector/LowPolyDungeon/Materials/Wood_Polished.mat");
+
+            profile.swingWhooshClips = LoadAudioArray(
+                "Assets/Epic Game Hits SFX/Organice Ice Next Page Slide Transition 1.wav",
+                "Assets/Epic Game Hits SFX/Organice Ice Next Page Slide Transition 2.wav");
+            profile.weaponSwitchClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Epic Game Hits SFX/Change Weapon.wav");
+            profile.lightMeleeHitClips = LoadAudioArray(
+                "Assets/Epic Game Hits SFX/Mech Game Item hit 11.wav",
+                "Assets/Epic Game Hits SFX/Mech Game Item hit 14.wav",
+                "Assets/Epic Game Hits SFX/Mech Game Item hit 15.wav");
+            profile.heavyMeleeHitClips = LoadAudioArray(
+                "Assets/Epic Game Hits SFX/Play Game Mech Hit 4.wav",
+                "Assets/Epic Game Hits SFX/Mech Game Item hit 3.wav");
+            profile.stealthCritHitClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Epic Game Hits SFX/Simulate TrophyOnWinner Impact.wav");
+            profile.surfaceHitClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Epic Game Hits SFX/Wooden Game Item Hit.wav");
+
+            profile.blockRaiseClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-20.wav");
+            profile.blockImpactClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Epic Game Hits SFX/Animation Block impact2.wav");
+            profile.perfectParryClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Epic Game Hits SFX/Play Game Mech Hit 3.wav");
+            profile.playerHurtClips = LoadAudioArray(
+                "Assets/Epic Game Hits SFX/Mech Game Item hit 10.wav",
+                "Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-35.wav");
+            profile.playerDeathClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/SFXLose.wav");
+            profile.victoryClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/SFXWin.wav");
+
+            profile.jumpClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-07.wav");
+            profile.landClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Starter Assets/Runtime/ThirdPersonController/Character/Sfx/Player_Land.wav")
+                               ?? AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Prefabs/Starter Assets/Runtime/ThirdPersonController/Character/Sfx/Player_Land.wav");
+
+            List<AudioClip> steps = new List<AudioClip>();
+            for (int i = 1; i <= 10; i++)
+            {
+                var step = AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/Starter Assets/Runtime/ThirdPersonController/Character/Sfx/Player_Footstep_{i:00}.wav")
+                           ?? AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/Prefabs/Starter Assets/Runtime/ThirdPersonController/Character/Sfx/Player_Footstep_{i:00}.wav");
+                if (step != null) steps.Add(step);
+            }
+            profile.footstepClips = steps.ToArray();
+
+            profile.potionDrinkClips = LoadAudioArray(
+                "Assets/Epic Game Hits SFX/Recharge Energy1.wav",
+                "Assets/Epic Game Hits SFX/Recharge Energy2.wav",
+                "Assets/Epic Game Hits SFX/Recharge Energy3.wav");
+            profile.uiTickClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-01.wav");
+            profile.itemPickupClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Epic Game Hits SFX/Quick Game Item Pick Up.wav");
+            profile.keyPickupClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Epic Game Hits SFX/Quick Magic Game Item Pick Up.wav");
+            profile.potionPickupClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Epic Game Hits SFX/Sweet Tech Game Item Pick Up Sound.wav");
+            profile.weaponUnlockFanfareClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Epic Game Hits SFX/Recharge Energy or Skill UI Sound 7.wav");
+            profile.creatureHitPopClips = LoadAudioArray(
+                "Assets/Epic Game Hits SFX/Arcade Creature Hit Pop 3.wav",
+                "Assets/Epic Game Hits SFX/Arcade Creature Hit Pop 4.wav");
+
+            if (isNew)
+            {
+                AssetDatabase.CreateAsset(profile, CombatAudioProfilePath);
+            }
+            else
+            {
+                EditorUtility.SetDirty(profile);
+            }
+        }
+
+        private static AudioClip[] LoadAudioArray(params string[] paths)
+        {
+            List<AudioClip> list = new List<AudioClip>();
+            foreach (string p in paths)
+            {
+                var c = AssetDatabase.LoadAssetAtPath<AudioClip>(p);
+                if (c != null) list.Add(c);
+            }
+            return list.ToArray();
+        }
+
+        [MenuItem("Tools/Paramnesia/Spawn Weapon Pickup In Scene (Sword, Spear, Axe)")]
+        public static void SpawnWeaponPickupsMenu()
+        {
+            var cam = SceneView.lastActiveSceneView != null ? SceneView.lastActiveSceneView.camera : Camera.main;
+            Vector3 basePos = cam != null ? cam.transform.position + cam.transform.forward * 3.0f : Vector3.up;
+            basePos.y = Mathf.Max(0.9f, basePos.y);
+
+            for (int i = 0; i < 3; i++)
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(WeaponPrefabPaths[i])
+                             ?? AssetDatabase.LoadAssetAtPath<GameObject>(FallbackWeaponPrefabPaths[i]);
+                var go = new GameObject($"Pickup_{(PlayerCharacterController.WeaponType)i}");
+                go.transform.position = basePos + Vector3.right * ((i - 1) * 1.5f);
+                if (prefab != null)
+                {
+                    var vis = (GameObject)PrefabUtility.InstantiatePrefab(prefab, go.transform);
+                    vis.transform.localPosition = Vector3.zero;
+                    foreach (var c in vis.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(c);
+                }
+                var pickup = go.AddComponent<WeaponPickup>();
+                pickup.weaponType = (PlayerCharacterController.WeaponType)i;
+                Undo.RegisterCreatedObjectUndo(go, "Spawn Weapon Pickup");
+            }
+        }
+
         private static void ImportMixamoHumanoidFbxFolder()
         {
             if (!Directory.Exists(SourceAnimFolder)) return;
@@ -1275,7 +1868,13 @@ namespace StealthGame.Editor
                 "Walking",
                 "Running",
                 "Crouch_Idle",
-                "Crouched_Walking"
+                "Crouched_Walking",
+                "Sword_And_Shield_Idle",
+                "Sword_And_Shield_Walk",
+                "Sword_And_Shield_Run",
+                "Sword_And_Shield_Strafe",
+                "Sword_And_Shield_Crouch_Idle",
+                "Block_Idle"
             };
 
             foreach (string fbxPath in Directory.GetFiles(SourceAnimFolder, "*.fbx"))
@@ -1293,6 +1892,12 @@ namespace StealthGame.Editor
                     importer.animationType = ModelImporterAnimationType.Human;
                     importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
                     importer.SaveAndReimport();
+                }
+
+                if (baseName.Equals("Sword_And_Shield_Crouching", System.StringComparison.OrdinalIgnoreCase))
+                {
+                    var probeClip = LoadClipAtPath(assetPath);
+                    shouldLoop = IsTrueCrouchWalkClip(probeClip);
                 }
 
                 var clips = importer.clipAnimations;

@@ -7,7 +7,7 @@ public class PauseMenuManager : MonoBehaviour
     [SerializeField] private GameObject pauseMenuCanvas;
 
     [Header("Scene Names")]
-    [SerializeField] private string firstGameSceneName = "Level1"; // <-- Put your true starting scene name here!
+    [SerializeField] private string firstGameSceneName = "Level 1 Base"; // Match Build Settings scene name
     [SerializeField] private string mainMenuSceneName = "MainMenuScene";
 
     private bool isPaused = false;
