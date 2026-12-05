@@ -10,17 +10,43 @@ public class MainMenuManager : MonoBehaviour
 
     public void SelectEasyMode()
     {
+        // 1. Update PlayerCharacterController static state
         PlayerCharacterController.CurrentDifficulty = PlayerCharacterController.DifficultyMode.Easy;
+
+        // 2. Sync with GameProgressManager persistent state
+        if (GameProgressManager.Instance != null)
+        {
+            GameProgressManager.Instance.SetDifficulty(DifficultyMode.Easy);
+        }
+
+        // 3. Play UI feedback sound
         var profile = PlayerCombatAudioProfile.Load();
-        if (profile != null) PlayerCombatAudioProfile.Play2D(profile.uiTickClip, 0.55f, 1.0f);
+        if (profile != null)
+        {
+            PlayerCombatAudioProfile.Play2D(profile.uiTickClip, 0.55f, 1.0f);
+        }
+
         Debug.Log("[MainMenuManager] Difficulty set to EASY MODE (0.6x Enemy Dmg, RMB Parry/Block, Crouch Stealth Backstab).");
     }
 
     public void SelectHardMode()
     {
+        // 1. Update PlayerCharacterController static state
         PlayerCharacterController.CurrentDifficulty = PlayerCharacterController.DifficultyMode.Hard;
+
+        // 2. Sync with GameProgressManager persistent state
+        if (GameProgressManager.Instance != null)
+        {
+            GameProgressManager.Instance.SetDifficulty(DifficultyMode.Hard);
+        }
+
+        // 3. Play UI feedback sound
         var profile = PlayerCombatAudioProfile.Load();
-        if (profile != null) PlayerCombatAudioProfile.Play2D(profile.uiTickClip, 0.55f, 0.88f);
+        if (profile != null)
+        {
+            PlayerCombatAudioProfile.Play2D(profile.uiTickClip, 0.55f, 0.88f);
+        }
+
         Debug.Log("[MainMenuManager] Difficulty set to HARD MODE (1.0x Enemy Dmg, No Parry/Block, No Stealth One-Shot).");
     }
 
@@ -36,12 +62,18 @@ public class MainMenuManager : MonoBehaviour
         StartGame();
     }
 
-    public void SelectEasyMode() => GameProgressManager.Instance?.SetDifficulty(DifficultyMode.Easy);
-    public void SelectHardMode() => GameProgressManager.Instance?.SetDifficulty(DifficultyMode.Hard);
-
     public void StartGame()
     {
-        GameProgressManager.Instance?.ResetAllProgress();
+        if (GameProgressManager.Instance != null)
+        {
+            GameProgressManager.Instance.ResetAllProgress();
+            // Re-apply the chosen difficulty after reset so it isn't overwritten
+            DifficultyMode syncedMode = PlayerCharacterController.CurrentDifficulty == PlayerCharacterController.DifficultyMode.Hard
+                ? DifficultyMode.Hard
+                : DifficultyMode.Easy;
+            GameProgressManager.Instance.SetDifficulty(syncedMode);
+        }
+
         SceneManager.LoadScene(firstGameSceneName);
     }
 
@@ -91,6 +123,7 @@ public class MainMenuManager : MonoBehaviour
         GUI.backgroundColor = currentDiff == PlayerCharacterController.DifficultyMode.Easy
             ? new Color(0.25f, 0.85f, 0.45f, 1f)
             : new Color(0.4f, 0.4f, 0.4f, 0.9f);
+
         if (GUI.Button(new Rect(panelX + 24f, panelY + 54f, 195f, 40f), "EASY MODE (Parry + Stealth)", btnStyle))
         {
             SelectEasyMode();
@@ -99,6 +132,7 @@ public class MainMenuManager : MonoBehaviour
         GUI.backgroundColor = currentDiff == PlayerCharacterController.DifficultyMode.Hard
             ? new Color(0.92f, 0.30f, 0.25f, 1f)
             : new Color(0.4f, 0.4f, 0.4f, 0.9f);
+
         if (GUI.Button(new Rect(panelX + 241f, panelY + 54f, 195f, 40f), "HARD MODE (Full Challenge)", btnStyle))
         {
             SelectHardMode();
