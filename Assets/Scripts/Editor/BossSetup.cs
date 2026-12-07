@@ -7,6 +7,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 using Unity.AI.Navigation;
 using Weapon = StealthGame.Player.PlayerCharacterController.WeaponType;
 
@@ -76,7 +77,9 @@ namespace StealthGame.Editor
                 var capsule = root.GetComponent<CapsuleCollider>();
                 capsule.radius = 0.8f; // Build caps it at 0.35 m, far thinner than this body
                 var agent = root.GetComponent<NavMeshAgent>();
-                agent.radius = 0.8f;
+                // Its own agent type and NavMesh, eroded to its body's width, so it never sinks into walls and tombs.
+                agent.agentTypeID = EnemyNavigationSetup.BossAgentType();
+                agent.radius = EnemyNavigationSetup.BossRadius;
                 agent.height = capsule.height;
                 var detection = root.GetComponent<EnemyDetection>();
                 detection.viewRange = 20f; // leap and charge work from across the arena
@@ -223,25 +226,106 @@ namespace StealthGame.Editor
                 return point;
             }).ToArray();
 
-            var surface = new GameObject("Boss Navigation").AddComponent<NavMeshSurface>();
-            surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
-            surface.collectObjects = CollectObjects.Volume;
-            surface.center = new Vector3(0f, 2f, 0f);
-            surface.size = new Vector3(40f, 12f, 40f);
-            surface.BuildNavMesh();
-            if (surface.navMeshData == null) throw new InvalidOperationException("Boss arena navigation bake failed.");
-            AssetDatabase.DeleteAsset(NavigationPath);
-            AssetDatabase.CreateAsset(surface.navMeshData, NavigationPath);
+            AssetDatabase.DeleteAsset(NavigationPath); // the old single NavMesh; the boss now has its own wider one
 
             var bossObject = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath), scene);
             bossObject.transform.SetPositionAndRotation(new Vector3(0f, 0f, 6f), Quaternion.Euler(0f, 180f, 0f));
             var boss = bossObject.GetComponent<BossBruteAI>();
             boss.addSpawnPoints = spawns;
             PrefabUtility.RecordPrefabInstancePropertyModifications(boss);
+            // The zombies' NavMesh for the adds and the boss's wider one, both from the arena's colliders.
+            EnemyNavigationSetup.Bake(scene, out _);
             player.transform.SetPositionAndRotation(new Vector3(0f, 0.05f, -14f), Quaternion.identity);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             Debug.Log("Boss_Dev ready: walk forward to start the fight. Rerun this menu to rebuild the arena; tune the boss on its prefab.");
+        }
+
+        public const string ArenaPath = "Assets/Scenes/BossArena.unity";
+        const string Placeholder = "Bossplaceholder";
+
+        /// <summary>
+        /// Puts the boss into Level 2's real arena: it takes the pose of the level's "Bossplaceholder" (or of the boss
+        /// already there), gets two reinforcement spawn points for its bellow on open ground nearby, and the arena's
+        /// zombie NavMesh is rebaked. Safe to rerun after moving the boss or reshaping the arena.
+        /// </summary>
+        [MenuItem("Tools/Paramnesia/Place Boss In Boss Arena")]
+        public static void PlaceInArenaMenu()
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            Debug.Log(PlaceInArena());
+        }
+
+        public static string PlaceInArena()
+        {
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath) == null) Setup();
+            var scene = EditorSceneManager.OpenScene(ArenaPath, OpenSceneMode.Single);
+            var all = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Transform>(true)).ToList();
+            var boss = all.Select(t => t.GetComponent<BossBruteAI>()).FirstOrDefault(b => b != null);
+            var placeholder = all.FirstOrDefault(t => t.name == Placeholder);
+            if (boss == null)
+            {
+                if (placeholder == null) throw new InvalidOperationException("BossArena has no \"" + Placeholder + "\" to mark where the boss stands.");
+                var bossObject = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath), scene);
+                bossObject.transform.SetParent(placeholder.parent, false);
+                bossObject.transform.SetPositionAndRotation(placeholder.position, placeholder.rotation);
+                boss = bossObject.GetComponent<BossBruteAI>();
+            }
+            // The placeholder is a regular zombie: left in, it would fight alongside the boss.
+            if (placeholder != null) UnityEngine.Object.DestroyImmediate(placeholder.gameObject);
+            boss.name = "Boss";
+
+            string report = EnemyNavigationSetup.Bake(scene, out int problems);
+            var bossAgent = boss.GetComponent<NavMeshAgent>();
+            var bossFilter = new NavMeshQueryFilter { agentTypeID = bossAgent.agentTypeID, areaMask = NavMesh.AllAreas };
+            if (!NavMesh.SamplePosition(boss.transform.position, out var stand, 2f, bossFilter))
+                throw new InvalidOperationException("The boss stands off its NavMesh at " + boss.transform.position + ".");
+            boss.transform.position = stand.position;
+            // The reinforcements are ordinary zombies: their spawns go on the ordinary zombie NavMesh.
+            var addFilter = new NavMeshQueryFilter { agentTypeID = NavMesh.GetSettingsByIndex(0).agentTypeID, areaMask = NavMesh.AllAreas };
+            if (!NavMesh.SamplePosition(stand.position, out var addStand, 1f, addFilter))
+                throw new InvalidOperationException("No zombie NavMesh under the boss at " + stand.position + ".");
+
+            // Bellow reinforcements: open ground 8-12 m out on either side of the boss, reachable from where it stands.
+            var spawnRoot = all.FirstOrDefault(t => t != null && t.name == "Boss Add Spawns")?.gameObject;
+            if (spawnRoot == null)
+            {
+                spawnRoot = new GameObject("Boss Add Spawns");
+                SceneManager.MoveGameObjectToScene(spawnRoot, scene);
+            }
+            spawnRoot.transform.SetParent(boss.transform.parent, false);
+            spawnRoot.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+            for (int i = spawnRoot.transform.childCount - 1; i >= 0; i--) UnityEngine.Object.DestroyImmediate(spawnRoot.transform.GetChild(i).gameObject);
+            var spawns = new System.Collections.Generic.List<Transform>();
+            var path = new NavMeshPath();
+            foreach (float side in new[] { -1f, 1f })
+            {
+                Vector3 best = Vector3.zero;
+                float bestScore = float.MinValue;
+                for (int angle = 0; angle < 180; angle += 10)
+                for (float distance = 8f; distance <= 12f; distance += 1f)
+                {
+                    var offset = Quaternion.Euler(0f, side * (30f + angle * 0.66f), 0f) * boss.transform.forward * distance;
+                    if (!NavMesh.SamplePosition(stand.position + offset, out var hit, 1f, addFilter)) continue;
+                    if (!NavMesh.FindClosestEdge(hit.position, out var edge, addFilter) || edge.distance < 1.2f) continue;
+                    if (!NavMesh.CalculatePath(addStand.position, hit.position, addFilter, path) || path.status != NavMeshPathStatus.PathComplete) continue;
+                    float score = edge.distance - Mathf.Abs(distance - 10f) * 0.5f; // roomy, and about 10 m out
+                    if (spawns.Count > 0 && Vector3.Distance(hit.position, spawns[0].position) < 8f) continue;
+                    if (score > bestScore) { bestScore = score; best = hit.position; }
+                }
+                if (bestScore == float.MinValue) continue;
+                var point = new GameObject("Boss Add Spawn " + (spawns.Count + 1)).transform;
+                point.SetParent(spawnRoot.transform, false);
+                point.SetPositionAndRotation(best, Quaternion.LookRotation(Vector3.ProjectOnPlane(stand.position - best, Vector3.up)));
+                spawns.Add(point);
+            }
+            if (spawns.Count == 0) throw new InvalidOperationException("No open ground near the boss for its reinforcements to arrive on.");
+            boss.addSpawnPoints = spawns.ToArray();
+            PrefabUtility.RecordPrefabInstancePropertyModifications(boss);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(boss.transform);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            return "Boss placed in BossArena at " + boss.transform.position + " with " + spawns.Count + " reinforcement spawn(s).\n" + report;
         }
 
         [MenuItem("Tools/Paramnesia/Check Boss")]

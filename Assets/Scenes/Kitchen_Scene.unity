@@ -1917,6 +1917,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ee5b157caac2df46936fd4ca64e38ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StealthGame.Player.PlayerCharacterController
+  difficultyMode: 0
   setupVersion: 13
   firstPersonController: {fileID: 541415501}
   characterController: {fileID: 541415500}
@@ -1930,6 +1931,8 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 100
   equippedWeapon: 0
+  progressiveWeaponUnlocks: 0
+  unlockedWeapons: 010101
   rightHandWeaponSocket: {fileID: 1051033336}
   thirdPersonWeapons:
   - {fileID: 503107366}
@@ -1952,16 +1955,24 @@ MonoBehaviour:
   crouchingDetectionOffset: {x: 0, y: 0.45, z: 0}
   swordAttackRange: 2.6
   spearAttackRange: 3.5
+  spearWhirlwindRadius: 2.8
   axeAttackRange: 2.7
   attackRadius: 0.8
+  swordComboDamage: 1e0000002300000028000000
+  spearComboDamage: 19000000190000002d000000
+  axeComboDamage: 4100000055000000
   swordDamage: 25
   spearDamage: 32
   axeDamage: 45
+  comboResetWindow: 1.4
+  perfectParryWindow: 0.3
   attackCooldownBuffer: 0.35
   attackInputBufferWindow: 0.22
   enemyHitLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  selectedPotion: 0
+  potionCounts: 02000000010000000100000001000000
   isThirdPersonView: 1
   thirdPersonCameraDistance: 2.4
   thirdPersonShoulderOffset: {x: 0.12, y: 0.08, z: 0}
@@ -2049,6 +2060,10 @@ MonoBehaviour:
   MaxPanDeltaPerFrame: 14
   MaxTiltDeltaPerFrame: 10
   JumpTriggeredThisFrame: 0
+  DecoupleCameraYawFromBody: 0
+  RotateBodyTowardMoveInThirdPerson: 1
+  CameraYaw: 0
+  WorldMoveDirection: {x: 0, y: 0, z: 0}
 --- !u!114 &541415502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4068,12 +4083,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
   m_SerializedVersion: 0
   m_AgentTypeID: 0
-  m_CollectObjects: 1
+  m_CollectObjects: 0
   m_Size: {x: 60, y: 12, z: 60}
   m_Center: {x: 0, y: 2, z: 0}
   m_LayerMask:
     serializedVersion: 2
-    m_Bits: 23
+    m_Bits: 4294966879
   m_UseGeometry: 1
   m_DefaultArea: 0
   m_GenerateLinks: 0
@@ -6450,9 +6465,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomDoorTransition
   targetSceneName: DiningRoom_Scene
+  setsLevelNumber: 0
+  requiredKeyFragments: 0
+  targetRoomID: 
+  markRoomIDClearedOnExit: 
   doorAnimator: {fileID: 0}
   delayBeforeLoading: 1
   promptUI: {fileID: 609585149}
+  promptText: {fileID: 0}
 --- !u!65 &1227789249
 BoxCollider:
   m_ObjectHideFlags: 0

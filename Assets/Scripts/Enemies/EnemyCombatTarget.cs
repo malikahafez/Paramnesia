@@ -231,7 +231,8 @@ namespace StealthGame
             if (_ai == null) { transform.position += displacement; return; }
             var agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
             if (agent != null && agent.enabled && agent.isOnNavMesh &&
-                UnityEngine.AI.NavMesh.SamplePosition(transform.position + displacement, out var hit, 0.5f, agent.areaMask))
+                UnityEngine.AI.NavMesh.SamplePosition(agent.nextPosition + displacement, out var hit, 0.5f, // from the NavMesh, not the body on the ground
+                    new UnityEngine.AI.NavMeshQueryFilter { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask }))
                 agent.Warp(hit.position);
         }
 

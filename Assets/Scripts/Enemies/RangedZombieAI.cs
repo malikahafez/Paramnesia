@@ -98,11 +98,12 @@ namespace StealthGame
             var away = transform.position - threat;
             away.y = 0f;
             away = away.sqrMagnitude > 0.01f ? away.normalized : -transform.forward;
+            var from = agent.nextPosition; // on the NavMesh; the body itself stands on the real ground a little above or below
             foreach (float angle in RetreatAngles)
             {
-                var target = transform.position + Quaternion.Euler(0f, angle, 0f) * away * 3f;
-                if (NavMesh.Raycast(transform.position, target, out var edge, agent.areaMask)) target = edge.position;
-                if ((target - transform.position).sqrMagnitude < 2.25f) continue; // under 1.5 m of room that way
+                var target = from + Quaternion.Euler(0f, angle, 0f) * away * 3f;
+                if (NavMesh.Raycast(from, target, out var edge, NavFilter)) target = edge.position;
+                if ((target - from).sqrMagnitude < 2.25f) continue; // under 1.5 m of room that way
                 agent.stoppingDistance = 0.2f;
                 return agent.SetDestination(target);
             }

@@ -2929,6 +2929,70 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 520919205}
   m_CullTransparentMesh: 1
+--- !u!1 &536067624
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 536067626}
+  - component: {fileID: 536067625}
+  m_Layer: 0
+  m_Name: Zombie Navigation
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &536067625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 536067624}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 0
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294966879
+  m_UseGeometry: 1
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: 538b8a57fe8602344b20660a88d70393, type: 2}
+  m_BuildHeightMesh: 0
+--- !u!4 &536067626
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 536067624}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &538833121
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10307,15 +10371,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1871056294923221231, guid: c91fce1b8b2d26640a093454e947d7fa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.45
+      value: -3.5500002
       objectReference: {fileID: 0}
     - target: {fileID: 1871056294923221231, guid: c91fce1b8b2d26640a093454e947d7fa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.174999
+      value: 0.614597
       objectReference: {fileID: 0}
     - target: {fileID: 1871056294923221231, guid: c91fce1b8b2d26640a093454e947d7fa, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5.73
+      value: -2.6050007
       objectReference: {fileID: 0}
     - target: {fileID: 1871056294923221231, guid: c91fce1b8b2d26640a093454e947d7fa, type: 3}
       propertyPath: m_LocalRotation.w
@@ -14523,3 +14587,4 @@ SceneRoots:
   - {fileID: 1971759205}
   - {fileID: 1260918741}
   - {fileID: 638537487}
+  - {fileID: 536067626}

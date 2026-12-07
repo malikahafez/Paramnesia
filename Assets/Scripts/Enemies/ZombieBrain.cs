@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -56,10 +57,16 @@ namespace StealthGame
             animator = GetComponentInChildren<Animator>();
             home = transform.position;
             agent.updatePosition = false;
+            var body = GetComponent<CapsuleCollider>();
+            bodyRadius = body != null ? body.radius * Mathf.Max(transform.lossyScale.x, transform.lossyScale.z) : agent.radius;
             LookPosition = lookTarget = transform.position + transform.forward * 3f + Vector3.up * 1.6f;
         }
 
-        void OnEnable() { waitUntil = Time.time + Pause(); }
+        void OnEnable()
+        {
+            waitUntil = Time.time + Pause();
+            if (!Active.Contains(this)) Active.Add(this);
+        }
 
         void Update()
         {
@@ -72,7 +79,13 @@ namespace StealthGame
                 return;
             }
             if (!agent.isOnNavMesh) return;
-            agent.nextPosition = transform.position;
+            // Knockback and the boss's leap move the body directly: carry the agent along sideways, but keep it at its own
+            // NavMesh height. The body stands on the real ground a little above or below the NavMesh, and pinning the agent
+            // there can unhook it from the NavMesh altogether (the boss froze mid-roar that way).
+            var body = transform.position;
+            var on = agent.nextPosition;
+            if ((body.x - on.x) * (body.x - on.x) + (body.z - on.z) * (body.z - on.z) > 0.0001f)
+                agent.nextPosition = new Vector3(body.x, on.y, body.z);
             var player = detection.player;
             bool visible = detection.IsPlayerDetected && player != null;
             bool busy = combat.IsStaggered || combat.IsWindingUpAttack || combat.IsFlinching;
@@ -175,7 +188,7 @@ namespace StealthGame
             State = "Searching";
             searchArrived = false;
             searchUntil = Time.time + 10f; // give up if the trip itself drags on
-            if (!NavMesh.SamplePosition(target, out var hit, 2f, agent.areaMask) || !agent.SetDestination(hit.position))
+            if (!NavMesh.SamplePosition(target, out var hit, 2f, NavFilter) || !agent.SetDestination(hit.position))
             {
                 searchArrived = true;
                 searchUntil = Time.time + lostSightWait;
@@ -197,7 +210,7 @@ namespace StealthGame
                 for (int i = 0; i < 8; i++)
                 {
                     var offset = Random.insideUnitCircle * roamRadius;
-                    if (!NavMesh.SamplePosition(center + new Vector3(offset.x, 0f, offset.y), out var hit, 1f, agent.areaMask)) continue;
+                    if (!NavMesh.SamplePosition(center + new Vector3(offset.x, 0f, offset.y), out var hit, 1f, NavFilter)) continue;
                     if (Vector3.Distance(hit.position, center) > roamRadius) continue;
                     var path = new NavMeshPath();
                     if (!agent.CalculatePath(hit.position, path) || path.status != NavMeshPathStatus.PathComplete) continue;
@@ -237,22 +250,96 @@ namespace StealthGame
                 transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(to), 1f - Mathf.Exp(-rate * Time.deltaTime));
         }
 
-        void OnDisable() { if (agent != null && agent.enabled && agent.isOnNavMesh) agent.ResetPath(); }
+        void OnDisable()
+        {
+            Active.Remove(this);
+            if (agent != null && agent.enabled && agent.isOnNavMesh) agent.ResetPath();
+        }
+
+        /// <summary>NavMesh queries on this zombie's own agent type: the boss walks a wider NavMesh than everyone else.</summary>
+        protected NavMeshQueryFilter NavFilter => new NavMeshQueryFilter { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask };
+
+        float stepReach = -1f;
+        float StepReach => stepReach >= 0f ? stepReach : stepReach = NavMesh.GetSettingsByID(agent.agentTypeID).agentClimb + 0.1f;
 
         public virtual void ApplyRootMotion(Vector3 displacement)
         {
             // Animation owns movement, including momentum carried into stops and attacks; only death and hit reactions freeze it.
             if (agent == null || !agent.enabled || !agent.isOnNavMesh || combat.IsDead || combat.IsStaggered || combat.IsFlinching) return;
             displacement.y = 0f;
-            var destination = transform.position + displacement;
+            // Step from where the agent stands on the NavMesh, not from the transform: a zombie placed a little above or
+            // below uneven ground (the graveyards' mud and slabs) would otherwise never find ground within reach and freeze.
+            var from = agent.nextPosition;
+            var destination = from + displacement + Separation(from);
             // Animation supplies distance; navigation only constrains it to walkable ground.
-            if (NavMesh.Raycast(transform.position, destination, out var edge, agent.areaMask)) destination = edge.position;
-            if (NavMesh.SamplePosition(destination, out var ground, 0.3f, agent.areaMask))
+            if (NavMesh.Raycast(from, destination, out var edge, NavFilter)) destination = edge.position;
+            // Reach as far up or down as the NavMesh lets an agent step, so kerbs and slab edges don't stop it dead.
+            if (NavMesh.SamplePosition(destination, out var ground, StepReach, NavFilter))
             {
-                transform.position = ground.position;
                 agent.nextPosition = ground.position;
+                transform.position = OnGround(ground.position);
             }
         }
+
+        static readonly List<ZombieBrain> Active = new List<ZombieBrain>();
+        static readonly RaycastHit[] GroundHits = new RaycastHit[8];
+        float bodyRadius;
+
+        /// <summary>
+        /// Bodies don't pass through each other: when another enemy stands inside this one's footprint, step out of it.
+        /// The lighter body gives way more, so zombies make room for the boss rather than shoving it.
+        /// </summary>
+        Vector3 Separation(Vector3 at)
+        {
+            var push = Vector3.zero;
+            float mass = bodyRadius * bodyRadius;
+            foreach (var other in Active)
+            {
+                if (other == null || other == this || other.combat == null || other.combat.IsDead) continue;
+                var away = at - other.transform.position;
+                if (Mathf.Abs(away.y) > 1.5f) continue; // on another floor
+                away.y = 0f;
+                float reach = bodyRadius + other.bodyRadius, distance = away.magnitude;
+                if (distance >= reach) continue;
+                away = distance > 0.001f ? away / distance : transform.right; // stacked exactly: step aside
+                float otherMass = other.bodyRadius * other.bodyRadius;
+                push += away * ((reach - distance) * otherMass / (mass + otherMass));
+            }
+            return Vector3.ClampMagnitude(push, 4f * Time.deltaTime);
+        }
+
+        /// <summary>
+        /// The NavMesh only approximates bumpy ground (mud, slabs, rubble, floor tiles) and floats up to half a metre over it
+        /// in places; stand the body on the colliders the player walks on instead, within a step of the NavMesh so a branch or
+        /// rail never lifts it, easing between heights so kerbs don't pop.
+        /// </summary>
+        Vector3 OnGround(Vector3 nav)
+        {
+            float target = nav.y, best = float.MinValue, probe = GroundProbe.x, step = GroundProbe.y;
+            int hits = Physics.SphereCastNonAlloc(nav + Vector3.up * (step + probe + 0.1f), probe, Vector3.down,
+                GroundHits, step + probe + 0.9f, GroundMask, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < hits; i++)
+            {
+                var hit = GroundHits[i];
+                // Already inside it at the start (a table over the head), or a body (zombies) or loose prop: not ground.
+                if (hit.distance <= 0f || hit.collider.attachedRigidbody != null) continue;
+                if (hit.point.y > nav.y + step || hit.point.y < nav.y - 0.8f) continue;
+                best = Mathf.Max(best, hit.point.y);
+            }
+            if (best > float.MinValue) target = best;
+            float y = transform.position.y;
+            y = Mathf.Abs(y - target) > 1f ? target : Mathf.Lerp(y, target, 1f - Mathf.Exp(-12f * Time.deltaTime));
+            return new Vector3(nav.x, y, nav.z);
+        }
+
+        /// <summary>
+        /// How the body finds the ground under it: x is the radius of its footprint (a narrow probe keeps a zombie's feet on
+        /// the ground right under it rather than on the lip of a slab beside it), y the highest step it stands up onto.
+        /// </summary>
+        protected virtual Vector2 GroundProbe => new Vector2(0.05f, 0.45f);
+
+        static int groundMask;
+        static int GroundMask => groundMask != 0 ? groundMask : groundMask = ~LayerMask.GetMask("UI", "NPC", "Merchant", "Ignore Raycast");
 
         void OnDrawGizmosSelected()
         {

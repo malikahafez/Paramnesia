@@ -204,7 +204,7 @@ namespace StealthGame
             }
             else if (ready && Time.time >= nextLeap && distance >= leapRange.x && distance <= leapRange.y) Run(Leap(player, scale));
             else if (ready && Time.time >= nextCharge && distance >= chargeMinRange &&
-                     !NavMesh.Raycast(transform.position, player.position, out _, agent.areaMask)) Run(Charge(player, scale));
+                     !NavMesh.Raycast(transform.position, player.position, out _, NavFilter)) Run(Charge(player, scale));
             else Chase(player, distance);
         }
 
@@ -367,7 +367,7 @@ namespace StealthGame
         IEnumerator Leap(Transform player, float scale)
         {
             nextLeap = Time.time + leapCooldown * scale;
-            if (!NavMesh.SamplePosition(player.position, out var landing, 2f, agent.areaMask)) yield break;
+            if (!NavMesh.SamplePosition(player.position, out var landing, 2f, NavFilter)) yield break;
             Vector3 start = transform.position, target = landing.position;
             Face(target);
             Show(leapRing, target, new Vector3(leapRadius * 2f, 0.01f, leapRadius * 2f), Quaternion.identity);
@@ -403,7 +403,7 @@ namespace StealthGame
             for (float t = 0f; t < chargeWindup; t += Time.deltaTime)
             {
                 if (t < chargeWindup * 0.7f) TurnTowards(player.position, 8f); // the line locks just before it goes
-                float length = NavMesh.Raycast(transform.position, transform.position + transform.forward * reach, out var end, agent.areaMask) ? end.distance : reach;
+                float length = NavMesh.Raycast(transform.position, transform.position + transform.forward * reach, out var end, NavFilter) ? end.distance : reach;
                 Show(chargeLine, transform.position + transform.forward * (length * 0.5f), new Vector3(1.6f, 0.02f, length), transform.rotation);
                 yield return null;
             }
@@ -419,7 +419,7 @@ namespace StealthGame
                 float effort = Mathf.Lerp(0.5f, 1f, t / 0.5f);
                 anim.SetFloat(PaceId, chargePace * effort);
                 Vector3 next = transform.position + direction * (chargeSpeed * effort * Time.deltaTime);
-                if (NavMesh.Raycast(transform.position, next, out var wall, agent.areaMask))
+                if (NavMesh.Raycast(transform.position, next, out var wall, NavFilter))
                 {
                     Place(wall.position);
                     Vector3 impact = wall.position + direction * 0.8f + Vector3.up * 1.5f;
@@ -449,7 +449,7 @@ namespace StealthGame
             for (float t = 0f; t < 0.9f; t += Time.deltaTime)
             {
                 Vector3 next = transform.position + direction * (chargeSpeed * (1f - t / 0.9f) * (1f - t / 0.9f) * Time.deltaTime);
-                if (NavMesh.Raycast(transform.position, next, out _, agent.areaMask)) break;
+                if (NavMesh.Raycast(transform.position, next, out _, NavFilter)) break;
                 Place(next);
                 if (Time.time >= nextDust) { Dust(transform.position, 4, 0.6f, 2f); nextDust = Time.time + 0.08f; }
                 yield return null;
@@ -497,14 +497,53 @@ namespace StealthGame
             armor = maxArmor;
             exposedUntil = 0f;
             regrowAt = float.MaxValue;
-            for (int i = 0; addPrefabs != null && addPrefabs.Length > 0 && addSpawnPoints != null && i < addSpawnPoints.Length; i++)
+            int count = addSpawnPoints != null && addSpawnPoints.Length > 0 ? addSpawnPoints.Length : 2;
+            for (int i = 0; addPrefabs != null && addPrefabs.Length > 0 && i < count; i++)
             {
                 var prefab = addPrefabs[i % addPrefabs.Length];
-                if (prefab == null || addSpawnPoints[i] == null) continue;
-                var add = Instantiate(prefab, addSpawnPoints[i].position, addSpawnPoints[i].rotation).GetComponent<ZombieBrain>();
+                if (prefab == null || !AddSpawn(i, player.position, out var at)) continue;
+                var add = Instantiate(prefab, at, Quaternion.LookRotation(Flat(player.position - at).sqrMagnitude > 0.01f ? Flat(player.position - at) : transform.forward)).GetComponent<ZombieBrain>();
                 if (add != null) add.OnDamaged(player.position); // arrives already hunting the player
             }
             yield return Settle(); // the roar winds down on its own
+        }
+
+        /// <summary>
+        /// Where reinforcement i comes in: its spawn point while that is a short walk from the player, otherwise open
+        /// ground 7-10 m from the player with a short walk to them. In a large, cluttered arena the fight drifts far from
+        /// where it began, and zombies called in from across the map (or behind a row of tombs) give up before they arrive.
+        /// </summary>
+        bool AddSpawn(int i, Vector3 player, out Vector3 at)
+        {
+            var point = addSpawnPoints != null && i < addSpawnPoints.Length ? addSpawnPoints[i] : null;
+            // Placed on the add's own NavMesh, not the boss's wider one.
+            var addAgent = addPrefabs[i % addPrefabs.Length].GetComponent<NavMeshAgent>();
+            var filter = new NavMeshQueryFilter { agentTypeID = addAgent != null ? addAgent.agentTypeID : 0, areaMask = NavMesh.AllAreas };
+            var path = new NavMeshPath();
+            bool ShortWalk(Vector3 from)
+            {
+                if (!NavMesh.CalculatePath(from, player, filter, path) || path.status != NavMeshPathStatus.PathComplete) return false;
+                float length = 0f;
+                for (int c = 1; c < path.corners.Length; c++) length += Vector3.Distance(path.corners[c - 1], path.corners[c]);
+                return length <= 14f;
+            }
+            if (point != null && NavMesh.SamplePosition(point.position, out var own, 1f, filter) && ShortWalk(own.position))
+            {
+                at = own.position;
+                return true;
+            }
+            for (int attempt = 0; attempt < 16; attempt++)
+            {
+                // Each add from its own side of the player, never on top of the boss.
+                float angle = (i % 2 == 0 ? 0f : 180f) + Random.Range(-90f, 90f);
+                var probe = player + Quaternion.Euler(0f, angle, 0f) * Vector3.forward * Random.Range(7f, 10f);
+                if (!NavMesh.SamplePosition(probe, out var hit, 1.5f, filter)) continue;
+                if (Flat(hit.position - transform.position).magnitude < 4f || !ShortWalk(hit.position)) continue;
+                at = hit.position;
+                return true;
+            }
+            at = point != null ? point.position : transform.position;
+            return point != null; // nowhere better: fall back to its own spawn point
         }
 
         IEnumerator Tremors()
@@ -530,6 +569,10 @@ namespace StealthGame
                     Player.OnEnemyAttackStrike(combat, tremorDamage, parryable: false);
             }
         }
+
+        // Its feet are most of a metre apart: it stands on the highest ground under its stance, so its shins don't sink into a
+        // low rock it is walking over (a wider probe leaves it standing on air beside rocks instead).
+        protected override Vector2 GroundProbe => new Vector2(0.35f, 0.5f);
 
         public override void ApplyRootMotion(Vector3 displacement)
         {
@@ -639,7 +682,7 @@ namespace StealthGame
 
         void Place(Vector3 point)
         {
-            if (NavMesh.SamplePosition(point, out var ground, 1f, agent.areaMask)) point = ground.position;
+            if (NavMesh.SamplePosition(point, out var ground, 1f, NavFilter)) point = ground.position;
             transform.position = point;
             if (agent.enabled) agent.nextPosition = point;
         }

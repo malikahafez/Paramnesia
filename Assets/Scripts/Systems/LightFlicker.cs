@@ -34,6 +34,8 @@ namespace StealthGame
 
         void Start()
         {
+            if (flickeringLight == null) flickeringLight = GetComponentInChildren<Light>();
+            if (flickeringRenderer == null) return; // a bare light: flicker it without an emissive bulb
             m_FlickeringMaterial = flickeringRenderer.material;
             m_FlickeringMaterial.EnableKeyword(k_EmissionName);
             m_EmissionColor = m_FlickeringMaterial.GetColor(k_EmissionColorID);
@@ -55,8 +57,9 @@ namespace StealthGame
                 ChangeAnimatedFlickerLightIntensity ();
             }
             
-            flickeringLight.intensity = m_FlickerLightIntensity;
-            m_FlickeringMaterial.SetColor (k_EmissionColorID, m_EmissionColor * m_FlickerLightIntensity * k_LightIntensityToEmission);
+            if (flickeringLight != null) flickeringLight.intensity = m_FlickerLightIntensity;
+            if (m_FlickeringMaterial != null)
+                m_FlickeringMaterial.SetColor (k_EmissionColorID, m_EmissionColor * m_FlickerLightIntensity * k_LightIntensityToEmission);
         }
 
         void ChangeRandomFlickerLightIntensity ()
