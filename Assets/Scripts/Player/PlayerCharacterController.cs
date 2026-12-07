@@ -1845,12 +1845,21 @@ namespace StealthGame.Player
                                    (equippedWeapon == WeaponType.Axe ? axeAttackRange : swordAttackRange);
             int baseDamage = GetBaseComboDamage(equippedWeapon, _currentComboStep);
 
-            Vector3 hitCenter = isSpearWhirlwind
-                ? transform.position + Vector3.up * 1.0f
-                : transform.position + Vector3.up * 1.0f + transform.forward * (effectiveRange * 0.55f);
-            float hitRadius = isSpearWhirlwind ? spearWhirlwindRadius : attackRadius;
-
-            Collider[] hits = Physics.OverlapSphere(hitCenter, hitRadius, enemyHitLayers, QueryTriggerInteraction.Ignore);
+            Vector3 chest = transform.position + Vector3.up * 1.0f;
+            Vector3 hitCenter;
+            Collider[] hits;
+            if (isSpearWhirlwind)
+            {
+                // Spear combo 3: 360° whirlwind around the player.
+                hitCenter = chest;
+                hits = Physics.OverlapSphere(hitCenter, spearWhirlwindRadius, enemyHitLayers, QueryTriggerInteraction.Ignore);
+            }
+            else
+            {
+                // A capsule along the swing out to the weapon's stated range, so the spear's extra reach is real (it used to stop ~2.9 m out).
+                hitCenter = chest + transform.forward * Mathf.Max(0.5f, effectiveRange - attackRadius);
+                hits = Physics.OverlapCapsule(chest + transform.forward * 0.5f, hitCenter, attackRadius, enemyHitLayers, QueryTriggerInteraction.Ignore);
+            }
 
             bool hitEnemy = false;
             bool hitSurface = false;
@@ -1892,8 +1901,9 @@ namespace StealthGame.Player
                         }
                         else
                         {
-                            // Heavy Axe deals 1.25x bonus damage & stagger vs. Giant Brute / Boss
-                            if (equippedWeapon == WeaponType.Axe && isBruteOrBoss)
+                            // Heavy Axe deals 1.25x bonus damage & stagger vs. Giant Brute. Not the boss: its
+                            // armor already rewards the axe (BossBruteAI) and its super armor must not be pushed around.
+                            if (equippedWeapon == WeaponType.Axe && isBruteOrBoss && !combatTarget.isBoss)
                             {
                                 finalDamage = Mathf.RoundToInt(finalDamage * 1.25f);
                                 combatTarget.ApplyParryStagger(0.75f);
@@ -1981,6 +1991,13 @@ namespace StealthGame.Player
 
         public void OnEnemyAttackStrike(EnemyCombatTarget attacker, int incomingDamage)
         {
+            OnEnemyAttackStrike(attacker, incomingDamage, true);
+        }
+
+        /// <param name="parryable">False for attacks that must be dodged (the boss's leap, charge and tremor):
+        /// Easy-mode parry and block don't apply to them.</param>
+        public void OnEnemyAttackStrike(EnemyCombatTarget attacker, int incomingDamage, bool parryable)
+        {
             if (IsDead) return;
             if (attacker != null && attacker.IsDead) return;
             if (incomingDamage <= 0) return;
@@ -1999,7 +2016,7 @@ namespace StealthGame.Player
             }
 
             // 2. Easy Mode Perfect Parry (0.30s window from RMB press -> 0 damage + 1.8s enemy stagger)
-            if (difficultyMode == DifficultyMode.Easy && _parryWindowTimer > 0f)
+            if (parryable && difficultyMode == DifficultyMode.Easy && _parryWindowTimer > 0f)
             {
                 _parryWindowTimer = 0f;
                 if (attacker != null)
@@ -2022,9 +2039,16 @@ namespace StealthGame.Player
             bool isBrute = attacker != null && attacker.maxHealth >= 250 && attacker.maxHealth < 500;
 
             int scaledDamage;
-            bool blockedHit = difficultyMode == DifficultyMode.Easy && IsBlocking;
+            bool blockedHit = parryable && difficultyMode == DifficultyMode.Easy && IsBlocking;
 
-            if (blockedHit)
+            if (attacker != null && attacker.isBoss)
+            {
+                // The boss sizes each move itself (punch < swipe < leap < charge); difficulty only scales it.
+                // Same 0.6x Easy / 1.0x Hard rule as the table below; a block takes a further 75% off.
+                float scale = (difficultyMode == DifficultyMode.Easy ? 0.6f : 1.0f) * (blockedHit ? 0.25f : 1f);
+                scaledDamage = Mathf.Max(1, Mathf.RoundToInt(incomingDamage * scale));
+            }
+            else if (blockedHit)
             {
                 scaledDamage = isBoss ? 5 : (isBrute ? 4 : 2);
             }
