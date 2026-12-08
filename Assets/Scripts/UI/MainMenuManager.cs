@@ -7,7 +7,8 @@ public class MainMenuManager : MonoBehaviour
     [Header("Scene Transition")]
     [SerializeField] private string firstGameSceneName = "Level 1 Base"; // Match your gameplay scene name
     [SerializeField] private bool showDifficultySelectorOverlay = true;
-
+    [Header("Options Menu")]
+    [SerializeField] private OptionsMenuUI optionsMenuUI;
     public void SelectEasyMode()
     {
         // 1. Update PlayerCharacterController static state
@@ -79,6 +80,10 @@ public class MainMenuManager : MonoBehaviour
 
     public void OpenOptions()
     {
+        if (optionsMenuUI != null)
+        {
+            optionsMenuUI.OpenOptionsMenu();
+        }
         Debug.Log("Options menu clicked.");
     }
 
