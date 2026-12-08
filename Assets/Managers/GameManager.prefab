@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7116725527020405025}
   - component: {fileID: 6811718072550323813}
+  - component: {fileID: 2408276730287918820}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -44,3 +45,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09f8c011f2a984241803d87a4ed6de37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+--- !u!114 &2408276730287918820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 224894599517656629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61f1dec927a66b44f97898a5fd6d8596, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameProgressManager
+  currentDifficulty: 0
+  currentLevel: 1
+  grandDoorUnlocked: 0
+  grandGateUnlocked: 0
+  bossDefeated: 0
+  hasMetMerchant: 0
+  residentQuestStatus: 0
+  playerHealth: -1
+  equippedWeapon: -1
+  unlockedWeapons: 

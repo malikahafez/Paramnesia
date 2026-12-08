@@ -7,7 +7,7 @@ public class PauseMenuManager : MonoBehaviour
     [SerializeField] private GameObject pauseMenuCanvas;
 
     [Header("Scene Names")]
-    [SerializeField] private string firstGameSceneName = "Level 1 Base"; // Match Build Settings scene name
+    [SerializeField] private string firstGameSceneName = "Level 1 Hub"; // Match Build Settings scene name
     [SerializeField] private string mainMenuSceneName = "MainMenuScene";
 
     private bool isPaused = false;
@@ -49,6 +49,8 @@ public class PauseMenuManager : MonoBehaviour
     public void StartNewGame()
     {
         Time.timeScale = 1f;
+        // Wipe story, rooms, inventory and carried player state; the chosen difficulty is kept.
+        if (GameProgressManager.Instance != null) GameProgressManager.Instance.ResetAllProgress();
         SceneManager.LoadScene(firstGameSceneName);
     }
 
