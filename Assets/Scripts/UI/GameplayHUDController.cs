@@ -44,6 +44,14 @@ public class GameplayHUDController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI slimeCountText;
     [SerializeField] private TextMeshProUGUI heartCountText;
 
+    [Header("Death Screen UI")]
+    [SerializeField] private GameObject deathScreenPanel;
+    [SerializeField] private CanvasGroup deathScreenCanvasGroup; // Optional: smooth fade-in
+    [SerializeField] private Button respawnCheckpointButton;
+    [SerializeField] private Button restartRoomButton;
+    [SerializeField] private Button mainMenuButton;
+    [SerializeField] private string mainMenuSceneName = "MainMenuScene";
+
     private const float MaxBuffDuration = 10.0f;
     private float _attackBuffRemaining;
     private float _defenseBuffRemaining;
@@ -71,6 +79,37 @@ public class GameplayHUDController : MonoBehaviour
             PlayerInventory.Instance.OnCollectibleChangedEvent += OnCollectibleChanged;
             CacheInitialPotionCounts();
             RefreshCollectibleCounts();
+        }
+        if (deathScreenPanel != null)
+        {
+            deathScreenPanel.SetActive(false);
+        }
+
+        if (respawnCheckpointButton != null)
+        {
+            respawnCheckpointButton.onClick.AddListener(() =>
+            {
+                AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiTickClip, 0.75f);
+                player?.RespawnAtCheckpoint();
+            });
+        }
+
+        if (restartRoomButton != null)
+        {
+            restartRoomButton.onClick.AddListener(() =>
+            {
+                AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiTickClip, 0.75f);
+                player?.RestartCurrentRoom();
+            });
+        }
+
+        if (mainMenuButton != null)
+        {
+            mainMenuButton.onClick.AddListener(() =>
+            {
+                AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiTickClip, 0.75f);
+                player?.ReturnToMainMenu(mainMenuSceneName);
+            });
         }
     }
 
@@ -105,6 +144,19 @@ public class GameplayHUDController : MonoBehaviour
         if (activeBuffText != null)
         {
             activeBuffText.text = player.ActiveBuffStatusText;
+        }
+        if (deathScreenPanel != null)
+        {
+            bool shouldShow = player.ShowDeathMenu;
+            if (deathScreenPanel.activeSelf != shouldShow)
+            {
+                deathScreenPanel.SetActive(shouldShow);
+            }
+
+            if (shouldShow && deathScreenCanvasGroup != null)
+            {
+                deathScreenCanvasGroup.alpha = player.DeathFadeRatio;
+            }
         }
 
         // 3. Update Active Weapon UI (Sprite & Locked Icon)
