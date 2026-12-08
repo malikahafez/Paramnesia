@@ -43,6 +43,7 @@ public class AudioManager : MonoBehaviour
 
     [Header("Potions, Pickups & UI SFX")]
     public AudioClip[] potionDrinkClips;       // Recharge Energy1, 2, 3
+    public AudioClip potionCraftClip; // Assign potion crafting/bubbling SFX in Inspector
     public AudioClip uiTickClip;               // DM-CGS-01.wav
     public AudioClip itemPickupClip;           // Quick Game Item Pick Up.wav
     public AudioClip keyPickupClip;            // Quick Magic Game Item Pick Up.wav
