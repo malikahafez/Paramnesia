@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
 {
@@ -85,13 +86,56 @@ public class AudioManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+    private void Start()
+    {
+        // Play initial BGM for whichever scene you start Play Mode in
+        PlayBGMForScene(SceneManager.GetActiveScene().name);
+    }
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        PlayBGMForScene(scene.name);
+    }
+    public void PlayBGMForScene(string sceneName)
+    {
+        string lower = sceneName.ToLowerInvariant();
 
+        if (lower.Contains("menu"))
+        {
+            PlayBGM(mainMenuBGM);
+        }
+        else if (lower.Contains("level2") || lower.Contains("cemetery"))
+        {
+            PlayBGM(level2CemeteryBGM);
+        }
+        else if (lower.Contains("boss"))
+        {
+            PlayBGM(bossBattleBGM);
+        }
+        else if (lower.Contains("level1") || lower.Contains("hub") || lower.Contains("haunted") || lower.Contains("room"))
+        {
+            PlayBGM(level1HauntedHouseBGM);
+        }
+    }
     public void PlayBGM(AudioClip clip)
     {
-        if (bgmSource == null || clip == null || bgmSource.clip == clip) return;
+        if (bgmSource == null || clip == null) return;
+        if (bgmSource.clip == clip && bgmSource.isPlaying) return;
+
         bgmSource.clip = clip;
         bgmSource.loop = true;
         bgmSource.Play();
+    }
+    public void PlayUIClick()
+    {
+        PlaySFX(uiTickClip, 0.75f);
     }
 
     public void PlaySFX(AudioClip clip, float volumeScale = 1f, bool randomizePitch = false)
