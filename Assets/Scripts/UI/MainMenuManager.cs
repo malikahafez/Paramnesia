@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using TMPro;
 using StealthGame.Player;
@@ -15,10 +16,47 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI difficultyDescriptionText;
     [SerializeField] private OptionsMenuUI optionsMenuUI;
 
+    private const string EasyDescription = "EASY MODE — 0.6x Enemy Damage | RMB Parry & Block | Crouch Stealth Backstab";
+    private const string HardDescription = "HARD MODE — 1.0x Enemy Damage | No Parry/Block | No Stealth One-Shot";
+
     private void Start()
     {
         AudioManager.Instance?.PlayBGM(AudioManager.Instance.mainMenuBGM);
+        RegisterHoverEvents();
         UpdateDifficultyUI();
+    }
+
+    private void RegisterHoverEvents()
+    {
+        AddHoverListeners(easyModeButton, EasyDescription);
+        AddHoverListeners(hardModeButton, HardDescription);
+    }
+
+    private void AddHoverListeners(Button button, string hoverDescription)
+    {
+        if (button == null) return;
+
+        EventTrigger trigger = button.GetComponent<EventTrigger>();
+        if (trigger == null)
+        {
+            trigger = button.gameObject.AddComponent<EventTrigger>();
+        }
+
+        // Preview difficulty description on hover
+        EventTrigger.Entry enterEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
+        enterEntry.callback.AddListener(_ =>
+        {
+            if (difficultyDescriptionText != null)
+            {
+                difficultyDescriptionText.text = hoverDescription;
+            }
+        });
+        trigger.triggers.Add(enterEntry);
+
+        // Revert back to the currently selected difficulty when pointer exits
+        EventTrigger.Entry exitEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
+        exitEntry.callback.AddListener(_ => UpdateDifficultyUI());
+        trigger.triggers.Add(exitEntry);
     }
 
     public void SelectEasyMode()
@@ -43,14 +81,8 @@ public class MainMenuManager : MonoBehaviour
 
         if (difficultyDescriptionText != null)
         {
-            difficultyDescriptionText.text = isEasy
-                ? "EASY MODE — 0.6x Enemy Damage | RMB Parry & Block | Crouch Stealth Backstab"
-                : "HARD MODE — 1.0x Enemy Damage | No Parry/Block | No Stealth One-Shot";
+            difficultyDescriptionText.text = isEasy ? EasyDescription : HardDescription;
         }
-
-        // Optional visual highlight on the active difficulty button
-        if (easyModeButton != null) easyModeButton.interactable = !isEasy;
-        if (hardModeButton != null) hardModeButton.interactable = isEasy;
     }
 
     public void StartGame()
@@ -77,6 +109,11 @@ public class MainMenuManager : MonoBehaviour
 
     public void QuitGame()
     {
+        AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiClickClip);
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
+#endif
     }
 }

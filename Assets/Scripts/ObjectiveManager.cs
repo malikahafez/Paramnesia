@@ -49,17 +49,17 @@ public class ObjectiveManager : MonoBehaviour
         {
             if (progress.bossDefeated)
             {
-                mainObjectiveText.text = "OBJECTIVE: You escaped the haunted estate!";
+                mainObjectiveText.text = "You escaped the haunted estate!";
             }
             else if (progress.currentLevel == 1)
             {
                 if (keysOwned < level1KeysNeeded)
                 {
-                    mainObjectiveText.text = $"OBJECTIVE: Search the Haunted House rooms for Key Fragments ({keysOwned}/{level1KeysNeeded})";
+                    mainObjectiveText.text = $"Search the Haunted House rooms for Key Fragments ({keysOwned}/{level1KeysNeeded})";
                 }
                 else
                 {
-                    mainObjectiveText.text = $"OBJECTIVE: Unlock the Grand Door to the Cemetery ({keysOwned}/{level1KeysNeeded} Keys Ready!)";
+                    mainObjectiveText.text = $"Unlock the Grand Door to the Cemetery ({keysOwned}/{level1KeysNeeded} Keys Ready!)";
                 }
             }
             else // Level 2: Cemetery
@@ -68,11 +68,11 @@ public class ObjectiveManager : MonoBehaviour
                 {
                     int lvl2Found = Mathf.Max(0, keysOwned - level1KeysNeeded);
                     int lvl2Target = level2KeysNeeded - level1KeysNeeded;
-                    mainObjectiveText.text = $"OBJECTIVE: Explore Cemetery plots for Key Fragments ({lvl2Found}/{lvl2Target})";
+                    mainObjectiveText.text = $"Explore Cemetery plots for Key Fragments ({lvl2Found}/{lvl2Target})";
                 }
                 else
                 {
-                    mainObjectiveText.text = "OBJECTIVE: Open the Grand Gate and defeat the Cemetery Boss!";
+                    mainObjectiveText.text = "Open the Grand Gate and defeat the Cemetery Boss!";
                 }
             }
         }
@@ -83,7 +83,7 @@ public class ObjectiveManager : MonoBehaviour
             switch (progress.residentQuestStatus)
             {
                 case ResidentQuestStatus.NotStarted:
-                    sideQuestObjectiveText.text = "SIDE QUEST: Speak with the Resident Ghost in the Main Hub.";
+                    sideQuestObjectiveText.text = "Speak with the Resident Ghost in the Main Hub.";
                     break;
 
                 case ResidentQuestStatus.InProgress:
@@ -91,11 +91,11 @@ public class ObjectiveManager : MonoBehaviour
                     int slime = inv.GetCollectibleCount(CollectibleType.Slime);
                     int hearts = inv.GetCollectibleCount(CollectibleType.Heart);
                     sideQuestObjectiveText.text =
-                        $"SIDE QUEST (Ghost Rebirth): Bones {bones}/6 | Slime {slime}/4 | Hearts {hearts}/1";
+                        $"Bones {bones}/6 | Slime {slime}/4 | Hearts {hearts}/1";
                     break;
 
                 case ResidentQuestStatus.Completed:
-                    sideQuestObjectiveText.text = "SIDE QUEST: Completed (Memory Restored!)";
+                    sideQuestObjectiveText.text = "Completed (Memory Restored!)";
                     break;
             }
         }

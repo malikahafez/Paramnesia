@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 6072338304326024975}
   - component: {fileID: 9176011086224168410}
   - component: {fileID: 2267350379307620878}
-  - component: {fileID: 3896479460804269450}
   - component: {fileID: 117901249488577687}
   m_Layer: 0
   m_Name: GameManager
@@ -69,22 +68,6 @@ MonoBehaviour:
   playerHealth: -1
   equippedWeapon: -1
   unlockedWeapons: 
---- !u!114 &3896479460804269450
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 658341785953322569}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67637f501ff20d04a8e11577db5a45f4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectiveManager
-  mainObjectiveText: {fileID: 0}
-  sideQuestObjectiveText: {fileID: 0}
-  level1KeysNeeded: 3
-  level2KeysNeeded: 5
 --- !u!114 &117901249488577687
 MonoBehaviour:
   m_ObjectHideFlags: 0

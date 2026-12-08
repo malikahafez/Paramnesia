@@ -1,18 +1,19 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
-[RequireComponent(typeof(Button))]
-public class UIButtonClickSound : MonoBehaviour
+[RequireComponent(typeof(Selectable))]
+public class UIButtonClickSound : MonoBehaviour, IPointerDownHandler
 {
-    [Range(0f, 1f)] public float volume = 1.0f;
+    [Range(0f, 1f)] public float volume = 0.75f;
 
-    private void Awake()
+    public void OnPointerDown(PointerEventData eventData)
     {
-        GetComponent<Button>().onClick.AddListener(PlayClick);
-    }
+        if (eventData.button != PointerEventData.InputButton.Left) return;
 
-    private void PlayClick()
-    {
+        var selectable = GetComponent<Selectable>();
+        if (selectable != null && !selectable.IsInteractable()) return;
+
         if (AudioManager.Instance != null)
         {
             AudioManager.Instance.PlaySFX(AudioManager.Instance.uiTickClip, volume);
