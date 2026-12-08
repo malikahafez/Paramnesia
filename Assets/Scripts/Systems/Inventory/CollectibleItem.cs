@@ -19,24 +19,15 @@ public class CollectibleItem : MonoBehaviour
                 PlayerInventory.Instance.AddCollectible(collectibleType, dropAmount);
             }
 
-            var profile = PlayerCombatAudioProfile.Load();
-            if (profile != null)
+            if (AudioManager.Instance != null)
             {
-                AudioClip clip;
-                if (collectibleType == CollectibleType.Key)
-                {
-                    clip = profile.keyPickupClip;
-                }
-                else if (IsPotionType(collectibleType))
-                {
-                    clip = profile.potionPickupClip;
-                }
-                else
-                {
-                    clip = profile.itemPickupClip;
-                }
+                AudioClip clip = collectibleType == CollectibleType.Key
+                    ? AudioManager.Instance.keyPickupClip
+                    : (IsPotionType(collectibleType)
+                        ? AudioManager.Instance.potionPickupClip
+                        : AudioManager.Instance.itemPickupClip);
 
-                PlayerCombatAudioProfile.Play2D(clip, 0.72f, Random.Range(0.96f, 1.05f));
+                AudioManager.Instance.PlaySFX(clip, 0.8f, randomizePitch: true);
             }
 
             if (pickupBurst != null)

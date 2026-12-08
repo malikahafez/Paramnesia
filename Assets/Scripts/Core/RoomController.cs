@@ -134,8 +134,7 @@ public class RoomController : MonoBehaviour
         {
             if (playClearSound)
             {
-                var profile = PlayerCombatAudioProfile.Load();
-                if (profile != null) PlayerCombatAudioProfile.Play2D(profile.victoryClip, 0.7f, 1.0f);
+                AudioManager.Instance?.PlaySFX(AudioManager.Instance.victoryClip, 0.85f);
             }
             onRoomCleared?.Invoke();
             Debug.Log($"[RoomController] Room cleared: {RoomID}");

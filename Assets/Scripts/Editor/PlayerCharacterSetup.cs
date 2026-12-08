@@ -22,8 +22,8 @@ namespace StealthGame.Editor
         private const string ControllerPath = AnimFolder + "/PlayerCharacter.controller";
         private const string UpperBodyMaskPath = AnimFolder + "/PlayerUpperBody.mask";
         private const string FpRightArmMeshAssetPath = "Assets/Prefabs/Player/PlayerFPRightArmMesh.asset";
-        private const string SourceControllerPath = "Assets/Starter Assets/Runtime/ThirdPersonController/Character/Animations/StarterAssetsThirdPerson.controller";
-        private const string ZombieControllerPath = "Assets/Animations/Zombies/ZombieIdle.controller";
+        private const string SourceControllerPath = "Assets/Prefabs/Starter Assets/Runtime/ThirdPersonController/Character/Animations/StarterAssetsThirdPerson.controller";
+         private const string ZombieControllerPath = "Assets/Animations/Zombies/ZombieIdle.controller";
 
         // Polygon Apocalypse Female Character Model & Rig
         private const string PolygonCharactersModelPath = "Assets/PolygonApocalypse/Models/Characters.fbx";
@@ -73,8 +73,7 @@ namespace StealthGame.Editor
         // Fallback Character Prefabs (Used until Polygon Apocalypse Woman is imported)
         private const string GanzSePrefabPath = "Assets/URP GanzSe Free Modular Character Pack/Prefabs/Modular Character/GanzSe Free Modular Character Update 1_1.prefab";
         private const string GanzSeOriginalPrefabPath = "Assets/URP GanzSe Free Modular Character Pack/Prefabs/Modular Character/GanzSe Free Modular Character Original 1_0.prefab";
-        private const string ArmatureModelPath = "Assets/Starter Assets/Runtime/ThirdPersonController/Character/Models/Armature.fbx";
-
+        private const string ArmatureModelPath = "Assets/Prefabs/Starter Assets/Runtime/ThirdPersonController/Character/Models/Armature.fbx";
         // Fallback Kevin Iglesias Female Humanoid Clips
         private const string KiFemaleIdlePath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Idles/HumanF@Idle01.fbx";
         private const string KiFemaleWalkPath = "Assets/Kevin Iglesias/Human Animations/Animations/Female/Movement/Walk/HumanF@Walk01_Forward.fbx";
@@ -1038,10 +1037,10 @@ namespace StealthGame.Editor
             }
 
             GameObject polygonWomanPrefab = FindPolygonApocalypseWomanPrefab();
-            var charPrefab = polygonWomanPrefab
-                             ?? AssetDatabase.LoadAssetAtPath<GameObject>(GanzSePrefabPath)
-                             ?? AssetDatabase.LoadAssetAtPath<GameObject>(GanzSeOriginalPrefabPath)
-                             ?? AssetDatabase.LoadAssetAtPath<GameObject>(ArmatureModelPath);
+            var charPrefab = polygonWomanPrefab ??
+                             AssetDatabase.LoadAssetAtPath<GameObject>(GanzSePrefabPath) ??
+                             AssetDatabase.LoadAssetAtPath<GameObject>(GanzSeOriginalPrefabPath) ??
+                             AssetDatabase.LoadAssetAtPath<GameObject>(ArmatureModelPath);
 
             GameObject visualModelObj;
             if (charPrefab != null)
@@ -1079,6 +1078,7 @@ namespace StealthGame.Editor
             // Configure modular parts only if using GanzSe fallback; if using Polygon Apocalypse Woman, clean inactive meshes & repair hair/backpack attachments
             ModularHeroController modularController = null;
             SkinnedMeshRenderer activeBodySmr = null;
+
             if (polygonWomanPrefab == null)
             {
                 modularController = ConfigureGanzSeModularParts(visualModelObj);
@@ -1114,6 +1114,7 @@ namespace StealthGame.Editor
                             mf.sharedMesh = loadedMesh;
                         }
                     }
+
                     var mr = mf.GetComponent<MeshRenderer>();
                     if (mr != null) mr.enabled = true;
                 }
@@ -1124,21 +1125,23 @@ namespace StealthGame.Editor
                 var mats = renderer.sharedMaterials;
                 for (int i = 0; i < mats.Length; i++) mats[i] = EnsureUrpMaterial(mats[i]);
                 renderer.sharedMaterials = mats;
+
                 if (renderer is SkinnedMeshRenderer smr)
                 {
                     smr.updateWhenOffscreen = true;
-                    if (activeBodySmr == null && smr.gameObject.activeInHierarchy)
-                        activeBodySmr = smr;
+                    if (activeBodySmr == null && smr.gameObject.activeInHierarchy) activeBodySmr = smr;
                 }
             }
 
             var animator = visualModelObj.GetComponentInChildren<Animator>();
             if (animator == null) animator = visualModelObj.AddComponent<Animator>();
+
             if (polygonWomanPrefab != null && File.Exists(PolygonCharactersModelPath))
             {
                 Avatar charAvatar = AssetDatabase.LoadAssetAtPath<Avatar>(PolygonCharactersModelPath);
                 if (charAvatar != null) animator.avatar = charAvatar;
             }
+
             animator.runtimeAnimatorController = controller;
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
@@ -1147,11 +1150,13 @@ namespace StealthGame.Editor
             if (eventReceiver == null) eventReceiver = animator.gameObject.AddComponent<PlayerAnimationEventReceiver>();
 
             // Build & save First-Person Right-Arm-Only Mesh asset so 1st-person view has zero torso/shoulder/neck clipping or polygon stretching
-            Transform rightLowerArm = (animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.RightLowerArm) : null)
-                                      ?? FindChildRecursive(visualModelObj.transform, "Elbow_R")
-                                      ?? FindChildRecursive(visualModelObj.transform, "LowerArm_R");
+            Transform rightLowerArm = (animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.RightLowerArm) : null) ??
+                                      FindChildRecursive(visualModelObj.transform, "Elbow_R") ??
+                                      FindChildRecursive(visualModelObj.transform, "LowerArm_R");
+
             Mesh fullBodyMesh = activeBodySmr != null ? activeBodySmr.sharedMesh : null;
             Mesh fpRightArmMesh = null;
+
             if (activeBodySmr != null && fullBodyMesh != null && rightLowerArm != null)
             {
                 fpRightArmMesh = PlayerCharacterController.BuildFirstPersonRightArmMesh(activeBodySmr, fullBodyMesh, rightLowerArm);
@@ -1171,15 +1176,17 @@ namespace StealthGame.Editor
             {
                 rightHand = animator.GetBoneTransform(HumanBodyBones.RightHand);
             }
+
             if (rightHand == null)
             {
-                rightHand = FindChildRecursive(visualModelObj.transform, "Hand_R")
-                            ?? FindChildRecursive(visualModelObj.transform, "hand_r")
-                            ?? FindChildRecursive(visualModelObj.transform, "Right_Hand");
+                rightHand = FindChildRecursive(visualModelObj.transform, "Hand_R") ??
+                            FindChildRecursive(visualModelObj.transform, "hand_r") ??
+                            FindChildRecursive(visualModelObj.transform, "Right_Hand");
             }
 
             Transform weaponSocket = null;
             GameObject[] tpWeapons = new GameObject[3];
+
             if (rightHand != null)
             {
                 weaponSocket = rightHand.Find("WeaponSocket_TP");
@@ -1187,12 +1194,11 @@ namespace StealthGame.Editor
                 {
                     Object.DestroyImmediate(weaponSocket.gameObject);
                 }
+
                 var socketObj = new GameObject("WeaponSocket_TP");
                 weaponSocket = socketObj.transform;
                 weaponSocket.SetParent(rightHand, false);
-
                 PlayerCharacterController.ConfigureWeaponSocketForHandBone(weaponSocket, rightHand, animator);
-
                 tpWeapons = InstantiateWeaponSet(weaponSocket, false);
             }
 
@@ -1290,19 +1296,7 @@ namespace StealthGame.Editor
                 }
             }
 
-            List<AudioClip> footsteps = new List<AudioClip>();
-            for (int i = 1; i <= 10; i++)
-            {
-                string clipPath = $"Assets/Starter Assets/Runtime/ThirdPersonController/Character/Sfx/Player_Footstep_{i:00}.wav";
-                var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(clipPath);
-                if (clip != null) footsteps.Add(clip);
-            }
-            pcc.footstepAudioClips = footsteps.ToArray();
-            pcc.landingAudioClip = AssetDatabase.LoadAssetAtPath<AudioClip>(
-                "Assets/Starter Assets/Runtime/ThirdPersonController/Character/Sfx/Player_Land.wav");
-
             pcc.ApplyCameraViewMode();
-
             EditorUtility.SetDirty(playerObj);
             EditorUtility.SetDirty(pcc);
         }
@@ -1457,13 +1451,13 @@ namespace StealthGame.Editor
                 float minB = float.MaxValue;
                 float maxB = float.MinValue;
                 for (int sx = -1; sx <= 1; sx += 2)
-                for (int sy = -1; sy <= 1; sy += 2)
-                for (int sz = -1; sz <= 1; sz += 2)
-                {
-                    Vector3 corner = rot * (subMesh.bounds.center + new Vector3(ext.x * sx, ext.y * sy, ext.z * sz));
-                    if (corner.y < minB) minB = corner.y;
-                    if (corner.y > maxB) maxB = corner.y;
-                }
+                    for (int sy = -1; sy <= 1; sy += 2)
+                        for (int sz = -1; sz <= 1; sz += 2)
+                        {
+                            Vector3 corner = rot * (subMesh.bounds.center + new Vector3(ext.x * sx, ext.y * sy, ext.z * sz));
+                            if (corner.y < minB) minB = corner.y;
+                            if (corner.y > maxB) maxB = corner.y;
+                        }
                 spanY = maxB - minB;
                 return c;
             }

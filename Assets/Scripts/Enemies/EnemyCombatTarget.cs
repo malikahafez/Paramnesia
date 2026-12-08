@@ -167,15 +167,7 @@ namespace StealthGame
             ApplyFlashColor(true);
             SpawnHitSparkBurst(transform.position + Vector3.up * 1.15f, isCriticalBackstab ? 30 : 18);
 
-            var audioProfile = PlayerCombatAudioProfile.Load();
-            if (audioProfile != null && audioProfile.creatureHitPopClips != null && audioProfile.creatureHitPopClips.Length > 0)
-            {
-                PlayerCombatAudioProfile.Play3D(
-                    PlayerCombatAudioProfile.PickRandom(audioProfile.creatureHitPopClips),
-                    transform.position + Vector3.up * 1.1f,
-                    0.35f,
-                    Random.Range(0.85f, 1.15f));
-            }
+            AudioManager.Instance?.PlayRandom3D(AudioManager.Instance.creatureHitPopClips, transform.position + Vector3.up, 0.8f);
 
             if (currentHealth <= 0)
             {

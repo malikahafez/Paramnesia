@@ -90,12 +90,8 @@ namespace StealthGame.Player
 
             pcc.UnlockWeapon(weaponType, true);
 
-            var profile = PlayerCombatAudioProfile.Load();
-            if (profile != null)
-            {
-                PlayerCombatAudioProfile.Play2D(profile.weaponSwitchClip, 0.55f, 1.0f);
-                PlayerCombatAudioProfile.Play2D(profile.weaponUnlockFanfareClip, 0.72f, 1.0f);
-            }
+            AudioManager.Instance?.PlaySFX(AudioManager.Instance.weaponSwitchClip, 0.7f);
+            AudioManager.Instance?.PlaySFX(AudioManager.Instance.weaponUnlockFanfareClip, 0.85f);
 
             EnemyCombatTarget.SpawnHitSparkBurst(transform.position + Vector3.up * 0.3f, 24);
             Destroy(gameObject);
