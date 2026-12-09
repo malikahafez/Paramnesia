@@ -40,6 +40,30 @@ public class GameProgressManager : MonoBehaviour
     // Event fired whenever story/quest/room state changes so ObjectiveManager updates immediately
     public event Action OnProgressUpdated;
 
+    private const string SaveKey_HasSave = "Paramnesia_HasSave";
+    private const string SaveKey_SceneName = "Paramnesia_SavedScene";
+    private const string SaveKey_Level = "Paramnesia_Level";
+    private const string SaveKey_GrandDoor = "Paramnesia_GrandDoor";
+    private const string SaveKey_GrandGate = "Paramnesia_GrandGate";
+    private const string SaveKey_BossDefeated = "Paramnesia_BossDefeated";
+    private const string SaveKey_MetMerchant = "Paramnesia_MetMerchant";
+    private const string SaveKey_ResidentQuest = "Paramnesia_ResidentQuest";
+    private const string SaveKey_ClearedRooms = "Paramnesia_ClearedRooms";
+    private const string SaveKey_PlayerHealth = "Paramnesia_PlayerHealth";
+    private const string SaveKey_EquippedWeapon = "Paramnesia_EquippedWeapon";
+    private const string SaveKey_UnlockedWeapons = "Paramnesia_UnlockedWeapons";
+
+    public bool HasSavedGame =>
+        (!string.IsNullOrEmpty(CurrentSceneName)) ||
+        (PlayerPrefs.GetInt(SaveKey_HasSave, 0) == 1 && !string.IsNullOrEmpty(PlayerPrefs.GetString(SaveKey_SceneName, "")));
+
+    public string GetSavedSceneOrDefault(string fallbackScene)
+    {
+        if (!string.IsNullOrEmpty(CurrentSceneName)) return CurrentSceneName;
+        string diskScene = PlayerPrefs.GetString(SaveKey_SceneName, "");
+        return !string.IsNullOrEmpty(diskScene) ? diskScene : fallbackScene;
+    }
+
     private void Awake()
     {
         if (Instance == null)
@@ -49,6 +73,7 @@ public class GameProgressManager : MonoBehaviour
             // which would drop this manager AND the PlayerInventory on the same object at the next scene load.
             if (transform.parent != null) transform.SetParent(null, true);
             DontDestroyOnLoad(gameObject);
+            LoadProgressFromDisk();
         }
         else if (Instance != this)
         {
@@ -76,6 +101,7 @@ public class GameProgressManager : MonoBehaviour
         }
 
         NotifyProgressChanged();
+        ClearDiskSave();
         Debug.Log("[GameProgressManager] All story, quest, room, and inventory states reset.");
     }
 
@@ -102,6 +128,7 @@ public class GameProgressManager : MonoBehaviour
         {
             Debug.Log($"[GameProgressManager] Room cleared: {roomID}");
             NotifyProgressChanged();
+            SaveProgressToDisk();
         }
     }
 
@@ -115,12 +142,14 @@ public class GameProgressManager : MonoBehaviour
         residentQuestStatus = newStatus;
         Debug.Log($"[GameProgressManager] Resident Quest status: {newStatus}");
         NotifyProgressChanged();
+        SaveProgressToDisk();
     }
 
     public void SetCurrentLevel(int levelNumber)
     {
         currentLevel = levelNumber;
         NotifyProgressChanged();
+        SaveProgressToDisk();
     }
 
     public void NotifyProgressChanged()
@@ -167,6 +196,116 @@ public class GameProgressManager : MonoBehaviour
             PreviousSceneName = CurrentSceneName;
             CurrentSceneName = sceneName;
         }
+        SaveProgressToDisk();
         return PreviousSceneName;
     }
+
+    public void SaveProgressToDisk()
+{
+    if (string.IsNullOrEmpty(CurrentSceneName)) return;
+
+    PlayerPrefs.SetInt(SaveKey_HasSave, 1);
+    PlayerPrefs.SetString(SaveKey_SceneName, CurrentSceneName);
+    PlayerPrefs.SetInt(SaveKey_Level, currentLevel);
+    PlayerPrefs.SetInt(SaveKey_GrandDoor, grandDoorUnlocked ? 1 : 0);
+    PlayerPrefs.SetInt(SaveKey_GrandGate, grandGateUnlocked ? 1 : 0);
+    PlayerPrefs.SetInt(SaveKey_BossDefeated, bossDefeated ? 1 : 0);
+    PlayerPrefs.SetInt(SaveKey_MetMerchant, hasMetMerchant ? 1 : 0);
+    PlayerPrefs.SetInt(SaveKey_ResidentQuest, (int)residentQuestStatus);
+    PlayerPrefs.SetString(SaveKey_ClearedRooms, string.Join("|", clearedRooms));
+
+    if (playerHealth > 0) PlayerPrefs.SetInt(SaveKey_PlayerHealth, playerHealth);
+    if (equippedWeapon >= 0) PlayerPrefs.SetInt(SaveKey_EquippedWeapon, equippedWeapon);
+    if (unlockedWeapons != null && unlockedWeapons.Length == 3)
+    {
+        PlayerPrefs.SetString(SaveKey_UnlockedWeapons,
+            $"{(unlockedWeapons[0] ? 1 : 0)},{(unlockedWeapons[1] ? 1 : 0)},{(unlockedWeapons[2] ? 1 : 0)}");
+    }
+
+    // Save collectibles & potions if PlayerInventory is present
+    if (PlayerInventory.Instance != null)
+    {
+        foreach (CollectibleType cType in System.Enum.GetValues(typeof(CollectibleType)))
+        {
+            PlayerPrefs.SetInt($"Paramnesia_Inv_{cType}", PlayerInventory.Instance.GetCollectibleCount(cType));
+        }
+    }
+
+    PlayerPrefs.Save();
+}
+
+public void LoadProgressFromDisk()
+{
+    if (PlayerPrefs.GetInt(SaveKey_HasSave, 0) != 1) return;
+
+    CurrentSceneName = PlayerPrefs.GetString(SaveKey_SceneName, null);
+    PreviousSceneName = null; // Spawns at default room entry when continuing from Main Menu
+    currentLevel = PlayerPrefs.GetInt(SaveKey_Level, 1);
+    grandDoorUnlocked = PlayerPrefs.GetInt(SaveKey_GrandDoor, 0) == 1;
+    grandGateUnlocked = PlayerPrefs.GetInt(SaveKey_GrandGate, 0) == 1;
+    bossDefeated = PlayerPrefs.GetInt(SaveKey_BossDefeated, 0) == 1;
+    hasMetMerchant = PlayerPrefs.GetInt(SaveKey_MetMerchant, 0) == 1;
+    residentQuestStatus = (ResidentQuestStatus)PlayerPrefs.GetInt(SaveKey_ResidentQuest, 0);
+
+    clearedRooms.Clear();
+    string rawRooms = PlayerPrefs.GetString(SaveKey_ClearedRooms, "");
+    if (!string.IsNullOrEmpty(rawRooms))
+    {
+        foreach (string id in rawRooms.Split('|'))
+        {
+            if (!string.IsNullOrEmpty(id)) clearedRooms.Add(id);
+        }
+    }
+
+    playerHealth = PlayerPrefs.GetInt(SaveKey_PlayerHealth, -1);
+    equippedWeapon = PlayerPrefs.GetInt(SaveKey_EquippedWeapon, -1);
+
+    string rawWeapons = PlayerPrefs.GetString(SaveKey_UnlockedWeapons, "");
+    if (!string.IsNullOrEmpty(rawWeapons))
+    {
+        string[] parts = rawWeapons.Split(',');
+        if (parts.Length == 3)
+        {
+            unlockedWeapons = new bool[] { parts[0] == "1", parts[1] == "1", parts[2] == "1" };
+        }
+    }
+}
+
+public void RestoreSavedInventoryIfNeeded()
+{
+    if (PlayerPrefs.GetInt(SaveKey_HasSave, 0) != 1 || PlayerInventory.Instance == null) return;
+
+    PlayerInventory.Instance.ResetInventory();
+    foreach (CollectibleType cType in System.Enum.GetValues(typeof(CollectibleType)))
+    {
+        int savedCount = PlayerPrefs.GetInt($"Paramnesia_Inv_{cType}", 0);
+        if (savedCount > 0)
+        {
+            PlayerInventory.Instance.AddCollectible(cType, savedCount);
+        }
+    }
+}
+
+private void ClearDiskSave()
+{
+    PlayerPrefs.DeleteKey(SaveKey_HasSave);
+    PlayerPrefs.DeleteKey(SaveKey_SceneName);
+    PlayerPrefs.DeleteKey(SaveKey_Level);
+    PlayerPrefs.DeleteKey(SaveKey_GrandDoor);
+    PlayerPrefs.DeleteKey(SaveKey_GrandGate);
+    PlayerPrefs.DeleteKey(SaveKey_BossDefeated);
+    PlayerPrefs.DeleteKey(SaveKey_MetMerchant);
+    PlayerPrefs.DeleteKey(SaveKey_ResidentQuest);
+    PlayerPrefs.DeleteKey(SaveKey_ClearedRooms);
+    PlayerPrefs.DeleteKey(SaveKey_PlayerHealth);
+    PlayerPrefs.DeleteKey(SaveKey_EquippedWeapon);
+    PlayerPrefs.DeleteKey(SaveKey_UnlockedWeapons);
+
+    foreach (CollectibleType cType in System.Enum.GetValues(typeof(CollectibleType)))
+    {
+        PlayerPrefs.DeleteKey($"Paramnesia_Inv_{cType}");
+    }
+
+    PlayerPrefs.Save();
+}
 }

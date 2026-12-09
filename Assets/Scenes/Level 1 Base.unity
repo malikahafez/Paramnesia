@@ -2622,12 +2622,11 @@ MonoBehaviour:
   inventoryCanvasPanel: {fileID: 847198165}
   gridContainer: {fileID: 847198164}
   slotPrefab: {fileID: 814199331}
+  detailsPanelGroup: {fileID: 847198159}
   detailItemImage: {fileID: 847198163}
   detailItemName: {fileID: 847198162}
   detailItemDescription: {fileID: 847198161}
   detailItemCount: {fileID: 847198160}
-  detailsPanelGroup: {fileID: 847198159}
-  useItemButton: {fileID: 0}
   allTabButton: {fileID: 847198158}
   potionsTabButton: {fileID: 847198157}
   droppingsTabButton: {fileID: 847198156}
@@ -4400,28 +4399,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 9098439062251558283, guid: a38b7841c0227234cb885a1d5280f0cc, type: 3}
   m_PrefabInstance: {fileID: 814199330}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &814199332 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4088910946366265268, guid: a38b7841c0227234cb885a1d5280f0cc, type: 3}
-  m_PrefabInstance: {fileID: 814199330}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!114 &814199333 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2242904205630578205, guid: a38b7841c0227234cb885a1d5280f0cc, type: 3}
-  m_PrefabInstance: {fileID: 814199330}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!114 &814199334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4434,9 +4411,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ff26bfeef1d0bc4bb061d7ee48b90fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventorySlotUI
-  iconImage: {fileID: 814199333}
-  countText: {fileID: 814199332}
-  selectionHighlight: {fileID: 0}
+  itemIconImage: {fileID: 0}
+  itemNameText: {fileID: 0}
+  itemCountText: {fileID: 0}
+  selectedHighlight: {fileID: 0}
+  slotButton: {fileID: 0}
 --- !u!1 &843400494
 GameObject:
   m_ObjectHideFlags: 0
@@ -10273,7 +10252,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MerchantShopUI
   merchantFeedbackText: {fileID: 967641227}
-  resourceCounterText: {fileID: 0}
+  keyCountText: {fileID: 0}
+  boneCountText: {fileID: 0}
+  slimeCountText: {fileID: 0}
+  heartCountText: {fileID: 0}
+  bookAnimator: {fileID: 0}
+  magicTriggerName: magic
   notEnoughResourcesMessage: Sorry, but the magic recipe book says I need more ingredients
     to make this for you.
   maxCapacityMessage: You cannot carry any more of that potion!
@@ -10880,93 +10864,6 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 0
   m_ApplyActiveColorSpace: 1
---- !u!1001 &335324314141560807
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 224894599517656629, guid: 55f671d5f218e6c4fa5274d6f0296ced, type: 3}
-      propertyPath: m_Name
-      value: GameManager
-      objectReference: {fileID: 0}
-    - target: {fileID: 7116725527020405025, guid: 55f671d5f218e6c4fa5274d6f0296ced, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7116725527020405025, guid: 55f671d5f218e6c4fa5274d6f0296ced, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7116725527020405025, guid: 55f671d5f218e6c4fa5274d6f0296ced, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7116725527020405025, guid: 55f671d5f218e6c4fa5274d6f0296ced, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7116725527020405025, guid: 55f671d5f218e6c4fa5274d6f0296ced, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7116725527020405025, guid: 55f671d5f218e6c4fa5274d6f0296ced, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7116725527020405025, guid: 55f671d5f218e6c4fa5274d6f0296ced, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7116725527020405025, guid: 55f671d5f218e6c4fa5274d6f0296ced, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7116725527020405025, guid: 55f671d5f218e6c4fa5274d6f0296ced, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7116725527020405025, guid: 55f671d5f218e6c4fa5274d6f0296ced, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 224894599517656629, guid: 55f671d5f218e6c4fa5274d6f0296ced, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 335324314141560809}
-  m_SourcePrefab: {fileID: 100100000, guid: 55f671d5f218e6c4fa5274d6f0296ced, type: 3}
---- !u!1 &335324314141560808 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 224894599517656629, guid: 55f671d5f218e6c4fa5274d6f0296ced, type: 3}
-  m_PrefabInstance: {fileID: 335324314141560807}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &335324314141560809
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 335324314141560808}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61f1dec927a66b44f97898a5fd6d8596, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameProgressManager
-  currentDifficulty: 0
-  currentLevel: 1
-  grandDoorUnlocked: 0
-  grandGateUnlocked: 0
-  bossDefeated: 0
-  hasMetMerchant: 0
-  residentQuestStatus: 0
-  playerHealth: -1
-  equippedWeapon: -1
-  unlockedWeapons: 
 --- !u!114 &453084650374785170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15526,7 +15423,6 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1846083292}
-  - {fileID: 335324314141560807}
   - {fileID: 522628048}
   - {fileID: 847198155}
   - {fileID: 270001703}

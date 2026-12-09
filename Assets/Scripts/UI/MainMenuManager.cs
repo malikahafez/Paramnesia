@@ -11,6 +11,7 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] private string firstGameSceneName = "Level 1 Base";
 
     [Header("Inspector-Assigned UI Elements")]
+    [SerializeField] private Button continueGameButton;
     [SerializeField] private Button easyModeButton;
     [SerializeField] private Button hardModeButton;
     [SerializeField] private TextMeshProUGUI difficultyDescriptionText;
@@ -23,7 +24,16 @@ public class MainMenuManager : MonoBehaviour
     {
         AudioManager.Instance?.PlayBGM(AudioManager.Instance.mainMenuBGM);
         RegisterHoverEvents();
+        UpdateContinueButtonState();
         UpdateDifficultyUI();
+    }
+
+    private void UpdateContinueButtonState()
+    {
+        if (continueGameButton == null) return;
+
+        bool hasSave = GameProgressManager.Instance != null && GameProgressManager.Instance.HasSavedGame;
+        continueGameButton.gameObject.SetActive(hasSave);
     }
 
     private void RegisterHoverEvents()
@@ -42,7 +52,6 @@ public class MainMenuManager : MonoBehaviour
             trigger = button.gameObject.AddComponent<EventTrigger>();
         }
 
-        // Preview difficulty description on hover
         EventTrigger.Entry enterEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
         enterEntry.callback.AddListener(_ =>
         {
@@ -53,7 +62,6 @@ public class MainMenuManager : MonoBehaviour
         });
         trigger.triggers.Add(enterEntry);
 
-        // Revert back to the currently selected difficulty when pointer exits
         EventTrigger.Entry exitEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
         exitEntry.callback.AddListener(_ => UpdateDifficultyUI());
         trigger.triggers.Add(exitEntry);
@@ -101,6 +109,24 @@ public class MainMenuManager : MonoBehaviour
         SceneManager.LoadScene(firstGameSceneName);
     }
 
+    public void ContinueGame()
+    {
+        AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiClickClip);
+
+        string targetScene = firstGameSceneName;
+        if (GameProgressManager.Instance != null)
+        {
+            DifficultyMode syncedMode = PlayerCharacterController.CurrentDifficulty == PlayerCharacterController.DifficultyMode.Hard
+                ? DifficultyMode.Hard
+                : DifficultyMode.Easy;
+            GameProgressManager.Instance.SetDifficulty(syncedMode);
+            GameProgressManager.Instance.RestoreSavedInventoryIfNeeded();
+            targetScene = GameProgressManager.Instance.GetSavedSceneOrDefault(firstGameSceneName);
+        }
+
+        SceneManager.LoadScene(targetScene);
+    }
+
     public void OpenOptions()
     {
         AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiClickClip);
@@ -110,8 +136,9 @@ public class MainMenuManager : MonoBehaviour
     public void QuitGame()
     {
         AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiClickClip);
+
 #if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
+        UnityEditor.EditorApplication.isPlaying = false;
 #else
         Application.Quit();
 #endif
