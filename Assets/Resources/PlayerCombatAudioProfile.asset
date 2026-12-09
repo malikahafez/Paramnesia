@@ -12,36 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbe6890f71140f9498771194a94268bc, type: 3}
   m_Name: PlayerCombatAudioProfile
   m_EditorClassIdentifier: Assembly-CSharp::StealthGame.Player.PlayerCombatAudioProfile
-  animatorController: {fileID: 9100000, guid: 1232650e5b8666c48b610cd127518496, type: 2}
+  animatorController: {fileID: 9100000, guid: 92d19e5a58b720c458271cf0cc14ccc6, type: 2}
   fpRightArmMesh: {fileID: 4300000, guid: 6e7be9c839c864e40aafe153826bf131, type: 2}
   weaponPrefabs:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 4456945836124224068, guid: 3c69fa93618176a43962f23c5526778b, type: 3}
+  - {fileID: 6129283682364654641, guid: fae58f9aaf72c194cb3776beafb8b753, type: 3}
+  - {fileID: 1004764138807812660, guid: 5ee6d59c8a8a28a43a8f4e6ff233e83a, type: 3}
   steelMaterial: {fileID: 0}
   woodMaterial: {fileID: 2100000, guid: f0999b03096512247a557b9bba30ef43, type: 2}
-  swingWhooshClips:
-  - {fileID: 8300000, guid: b8ef85913fa7d43ac81d6ffc464fc738, type: 3}
-  - {fileID: 8300000, guid: e8a27091901014e3bb7a1944a03921fa, type: 3}
-  weaponSwitchClip: {fileID: 8300000, guid: 126a7914023294e2faf8108acc1e9a71, type: 3}
-  lightMeleeHitClips:
-  - {fileID: 8300000, guid: f785d4578375544c88dcc15c4aa32aa0, type: 3}
-  - {fileID: 8300000, guid: f7466e5d45fb5487f9462c10e8e0ff65, type: 3}
-  - {fileID: 8300000, guid: 341cee4e07fa9449885fc189ccdba475, type: 3}
-  heavyMeleeHitClips:
-  - {fileID: 8300000, guid: 6937cd5b5e4dc499f994890ed832259b, type: 3}
-  - {fileID: 8300000, guid: 5950a8a948fac4595b8b1750744fb22f, type: 3}
-  stealthCritHitClip: {fileID: 8300000, guid: 20cb9da9b1e674c2dadbeff749c8fc14, type: 3}
-  surfaceHitClip: {fileID: 8300000, guid: 5da85ce3a68a74105b8298eb64c11e73, type: 3}
-  blockRaiseClip: {fileID: 8300000, guid: 6e8772b49f34d402a90016ed445d8a2f, type: 3}
-  blockImpactClip: {fileID: 8300000, guid: dfca84dc04e1f48c08e3a081991483b3, type: 3}
-  perfectParryClip: {fileID: 8300000, guid: 442236ed9689a411f93aa76b690d1e71, type: 3}
-  playerHurtClips:
-  - {fileID: 8300000, guid: 79a21b90a6b4a404f86f80a514660c51, type: 3}
-  - {fileID: 8300000, guid: 89e6bc608da7b47d4914f3d9c2484e48, type: 3}
+  swingWhooshClips: []
+  weaponSwitchClip: {fileID: 0}
+  lightMeleeHitClips: []
+  heavyMeleeHitClips: []
+  stealthCritHitClip: {fileID: 0}
+  surfaceHitClip: {fileID: 0}
+  blockRaiseClip: {fileID: 0}
+  blockImpactClip: {fileID: 0}
+  perfectParryClip: {fileID: 0}
+  playerHurtClips: []
   playerDeathClip: {fileID: 8300000, guid: 3de599e12ec09bd448c5b19eee3b76d8, type: 3}
   victoryClip: {fileID: 8300000, guid: a6878c8de8a63504d82417b8eb825eef, type: 3}
-  jumpClip: {fileID: 8300000, guid: 2c5292ba5cf254919a6b9e2b18e04f49, type: 3}
+  jumpClip: {fileID: 0}
   landClip: {fileID: 8300000, guid: ff697d3070687ce4583faa0561a145a2, type: 3}
   footstepClips:
   - {fileID: 8300000, guid: 72f526a6a9890f643a88e85a61c86c8a, type: 3}
@@ -54,15 +45,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 67c8b33e424ccdc4486edf538ab91c5a, type: 3}
   - {fileID: 8300000, guid: 274649b0e221539409070ebf6c18918b, type: 3}
   - {fileID: 8300000, guid: a3194b8bbc96ef84fab1f98f4b7dae3e, type: 3}
-  potionDrinkClips:
-  - {fileID: 8300000, guid: 806b3206fbe14478a85da553f4920da2, type: 3}
-  - {fileID: 8300000, guid: 104d3de4bc4804e89a6bdeb489998ae6, type: 3}
-  - {fileID: 8300000, guid: 8ecf78a942a6442889efd53fe4b371d5, type: 3}
-  uiTickClip: {fileID: 8300000, guid: 32d4b1811dda14a6cb9e059ee8ad17d2, type: 3}
-  itemPickupClip: {fileID: 8300000, guid: ad47ef8d0f4cc4ac4b3ef60e28a527b2, type: 3}
-  keyPickupClip: {fileID: 8300000, guid: 560b59f7bba57425da9d11fb4794b676, type: 3}
-  potionPickupClip: {fileID: 8300000, guid: 19cb450886b924bb7bb0946c18df05f2, type: 3}
-  weaponUnlockFanfareClip: {fileID: 8300000, guid: 8ab1140fd9a9540e49bc349f4a53780e, type: 3}
-  creatureHitPopClips:
-  - {fileID: 8300000, guid: 19b6db7ce7a924b6493eac4bf8acf69d, type: 3}
-  - {fileID: 8300000, guid: 687950f8997e44d38848b27edf9af400, type: 3}
+  potionDrinkClips: []
+  uiTickClip: {fileID: 0}
+  itemPickupClip: {fileID: 0}
+  keyPickupClip: {fileID: 0}
+  potionPickupClip: {fileID: 0}
+  weaponUnlockFanfareClip: {fileID: 0}
+  creatureHitPopClips: []

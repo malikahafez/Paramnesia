@@ -1,71 +1,75 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.EventSystems;
 using TMPro;
 
-public class InventorySlotUI : MonoBehaviour, IPointerClickHandler
+public class InventorySlotUI : MonoBehaviour
 {
-    [Header("UI References")]
-    [SerializeField] private Image iconImage;
-    [SerializeField] private TextMeshProUGUI countText;
-    [SerializeField] private Image selectionHighlight;
+    [Header("Slot UI References (Assign in Slot Prefab)")]
+    [SerializeField] private Image itemIconImage;
+    [SerializeField] private TextMeshProUGUI itemNameText;
+    [SerializeField] private TextMeshProUGUI itemCountText;
+    [SerializeField] private GameObject selectedHighlight;
+    [SerializeField] private Button slotButton;
 
-    private ScriptableObject rawItemData;
-    private CollectibleType collectibleType;
-    private InventoryManager inventoryManager;
+    private ScriptableObject _itemData;
+    private CollectibleType _collectibleType;
+    private InventoryManager _manager;
 
-    public void SetupGeneric(ScriptableObject itemData, CollectibleType type, int count, InventoryManager manager)
+    private void Awake()
     {
-        rawItemData = itemData;
-        collectibleType = type;
-        inventoryManager = manager;
-
-        if (selectionHighlight != null) selectionHighlight.enabled = false;
-        if (countText != null){ 
-            countText.gameObject.SetActive(true);
-            countText.text = $"x{count}";
-            // countText.gameObject.SetActive(false);
-            }
-        // Safely extract sprite icon via reflection or direct check
-        Sprite icon = ExtractIcon(itemData);
-        if (iconImage != null)
+        if (slotButton == null) slotButton = GetComponent<Button>();
+        if (slotButton != null)
         {
-            if (icon != null)
-            {
-                iconImage.sprite = icon;
-                iconImage.gameObject.SetActive(true);
-            }
-            else
-            {
-                iconImage.gameObject.SetActive(false); // Prevents white box if icon is missing
-            }
+            slotButton.onClick.RemoveAllListeners();
+            slotButton.onClick.AddListener(OnSlotClicked);
         }
     }
 
-    private Sprite ExtractIcon(ScriptableObject obj)
+    public void SetupGeneric(ScriptableObject item, CollectibleType type, int count, InventoryManager manager)
     {
-        // if (obj == null) return null;
-        if (obj is MerchantItemData merchant) return merchant.itemIcon;
-        if (obj is ItemData data) return data.icon;
-        return null;
-        // Fallback reflection for world collectible asset fields (e.g., itemIcon, icon, sprite)
-        // var field = obj.GetType().GetField("itemIcon") ?? obj.GetType().GetField("icon") ?? obj.GetType().GetField("sprite");
-        // if (field != null) return field.GetValue(obj) as Sprite;
+        _itemData = item;
+        _collectibleType = type;
+        _manager = manager;
 
-        // return null;
-    }
+        string displayName = type.ToString();
+        Sprite icon = null;
 
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        Debug.Log($"[SlotClick] Clicked {name}, manager is {(inventoryManager != null ? "OK" : "NULL")}");
-        if (inventoryManager != null)
+        if (item is MerchantItemData merchant)
         {
-            inventoryManager.SelectGenericItem(rawItemData, collectibleType, this);
+            displayName = !string.IsNullOrEmpty(merchant.itemName) ? merchant.itemName : merchant.name;
+            icon = merchant.itemIcon;
         }
+        else if (item is ItemData data)
+        {
+            displayName = !string.IsNullOrEmpty(data.itemName) ? data.itemName : data.name;
+            icon = data.icon;
+        }
+
+        if (itemNameText != null) itemNameText.text = displayName;
+        if (itemCountText != null) itemCountText.text = $"x{count}";
+
+        if (itemIconImage != null)
+        {
+            itemIconImage.sprite = icon;
+            itemIconImage.enabled = (icon != null);
+        }
+
+        SetSelected(false);
     }
 
     public void SetSelected(bool isSelected)
     {
-        if (selectionHighlight != null) selectionHighlight.enabled = isSelected;
+        if (selectedHighlight != null)
+        {
+            selectedHighlight.SetActive(isSelected);
+        }
+    }
+
+    private void OnSlotClicked()
+    {
+        if (_manager != null)
+        {
+            _manager.SelectGenericItem(_itemData, _collectibleType, this);
+        }
     }
 }

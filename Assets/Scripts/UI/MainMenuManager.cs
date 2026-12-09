@@ -1,73 +1,105 @@
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using TMPro;
 using StealthGame.Player;
 
 public class MainMenuManager : MonoBehaviour
 {
     [Header("Scene Transition")]
-    [SerializeField] private string firstGameSceneName = "Level 1 Base"; // Match your gameplay scene name
-    [SerializeField] private bool showDifficultySelectorOverlay = true;
+    [SerializeField] private string firstGameSceneName = "Level 1 Base";
+
+    [Header("Inspector-Assigned UI Elements")]
+    [SerializeField] private Button continueGameButton;
+    [SerializeField] private Button easyModeButton;
+    [SerializeField] private Button hardModeButton;
+    [SerializeField] private TextMeshProUGUI difficultyDescriptionText;
+    [SerializeField] private OptionsMenuUI optionsMenuUI;
+
+    private const string EasyDescription = "EASY MODE — 0.6x Enemy Damage | RMB Parry & Block | Crouch Stealth Backstab";
+    private const string HardDescription = "HARD MODE — 1.0x Enemy Damage | No Parry/Block | No Stealth One-Shot";
+
+    private void Start()
+    {
+        AudioManager.Instance?.PlayBGM(AudioManager.Instance.mainMenuBGM);
+        RegisterHoverEvents();
+        UpdateContinueButtonState();
+        UpdateDifficultyUI();
+    }
+
+    private void UpdateContinueButtonState()
+    {
+        if (continueGameButton == null) return;
+
+        bool hasSave = GameProgressManager.Instance != null && GameProgressManager.Instance.HasSavedGame;
+        continueGameButton.gameObject.SetActive(hasSave);
+    }
+
+    private void RegisterHoverEvents()
+    {
+        AddHoverListeners(easyModeButton, EasyDescription);
+        AddHoverListeners(hardModeButton, HardDescription);
+    }
+
+    private void AddHoverListeners(Button button, string hoverDescription)
+    {
+        if (button == null) return;
+
+        EventTrigger trigger = button.GetComponent<EventTrigger>();
+        if (trigger == null)
+        {
+            trigger = button.gameObject.AddComponent<EventTrigger>();
+        }
+
+        EventTrigger.Entry enterEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
+        enterEntry.callback.AddListener(_ =>
+        {
+            if (difficultyDescriptionText != null)
+            {
+                difficultyDescriptionText.text = hoverDescription;
+            }
+        });
+        trigger.triggers.Add(enterEntry);
+
+        EventTrigger.Entry exitEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
+        exitEntry.callback.AddListener(_ => UpdateDifficultyUI());
+        trigger.triggers.Add(exitEntry);
+    }
 
     public void SelectEasyMode()
     {
-        // 1. Update PlayerCharacterController static state
         PlayerCharacterController.CurrentDifficulty = PlayerCharacterController.DifficultyMode.Easy;
-
-        // 2. Sync with GameProgressManager persistent state
-        if (GameProgressManager.Instance != null)
-        {
-            GameProgressManager.Instance.SetDifficulty(DifficultyMode.Easy);
-        }
-
-        // 3. Play UI feedback sound
-        var profile = PlayerCombatAudioProfile.Load();
-        if (profile != null)
-        {
-            PlayerCombatAudioProfile.Play2D(profile.uiTickClip, 0.55f, 1.0f);
-        }
-
-        Debug.Log("[MainMenuManager] Difficulty set to EASY MODE (0.6x Enemy Dmg, RMB Parry/Block, Crouch Stealth Backstab).");
+        GameProgressManager.Instance?.SetDifficulty(DifficultyMode.Easy);
+        AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiClickClip);
+        UpdateDifficultyUI();
     }
 
     public void SelectHardMode()
     {
-        // 1. Update PlayerCharacterController static state
         PlayerCharacterController.CurrentDifficulty = PlayerCharacterController.DifficultyMode.Hard;
-
-        // 2. Sync with GameProgressManager persistent state
-        if (GameProgressManager.Instance != null)
-        {
-            GameProgressManager.Instance.SetDifficulty(DifficultyMode.Hard);
-        }
-
-        // 3. Play UI feedback sound
-        var profile = PlayerCombatAudioProfile.Load();
-        if (profile != null)
-        {
-            PlayerCombatAudioProfile.Play2D(profile.uiTickClip, 0.55f, 0.88f);
-        }
-
-        Debug.Log("[MainMenuManager] Difficulty set to HARD MODE (1.0x Enemy Dmg, No Parry/Block, No Stealth One-Shot).");
+        GameProgressManager.Instance?.SetDifficulty(DifficultyMode.Hard);
+        AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiClickClip);
+        UpdateDifficultyUI();
     }
 
-    public void StartEasyGame()
+    private void UpdateDifficultyUI()
     {
-        SelectEasyMode();
-        StartGame();
-    }
+        bool isEasy = PlayerCharacterController.CurrentDifficulty == PlayerCharacterController.DifficultyMode.Easy;
 
-    public void StartHardGame()
-    {
-        SelectHardMode();
-        StartGame();
+        if (difficultyDescriptionText != null)
+        {
+            difficultyDescriptionText.text = isEasy ? EasyDescription : HardDescription;
+        }
     }
 
     public void StartGame()
     {
+        AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiClickClip);
+
         if (GameProgressManager.Instance != null)
         {
             GameProgressManager.Instance.ResetAllProgress();
-            // Re-apply the chosen difficulty after reset so it isn't overwritten
             DifficultyMode syncedMode = PlayerCharacterController.CurrentDifficulty == PlayerCharacterController.DifficultyMode.Hard
                 ? DifficultyMode.Hard
                 : DifficultyMode.Easy;
@@ -77,67 +109,38 @@ public class MainMenuManager : MonoBehaviour
         SceneManager.LoadScene(firstGameSceneName);
     }
 
+    public void ContinueGame()
+    {
+        AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiClickClip);
+
+        string targetScene = firstGameSceneName;
+        if (GameProgressManager.Instance != null)
+        {
+            DifficultyMode syncedMode = PlayerCharacterController.CurrentDifficulty == PlayerCharacterController.DifficultyMode.Hard
+                ? DifficultyMode.Hard
+                : DifficultyMode.Easy;
+            GameProgressManager.Instance.SetDifficulty(syncedMode);
+            GameProgressManager.Instance.RestoreSavedInventoryIfNeeded();
+            targetScene = GameProgressManager.Instance.GetSavedSceneOrDefault(firstGameSceneName);
+        }
+
+        SceneManager.LoadScene(targetScene);
+    }
+
     public void OpenOptions()
     {
-        Debug.Log("Options menu clicked.");
+        AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiClickClip);
+        optionsMenuUI?.OpenOptionsMenu();
     }
 
     public void QuitGame()
     {
-        Debug.Log("Quitting game...");
+        AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiClickClip);
+
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
-    }
-
-    private void OnGUI()
-    {
-        if (!showDifficultySelectorOverlay) return;
-
-        var currentDiff = PlayerCharacterController.CurrentDifficulty;
-        float panelW = 460f;
-        float panelH = 110f;
-        float panelX = (Screen.width - panelW) * 0.5f;
-        float panelY = Screen.height - panelH - 28f;
-
-        GUIStyle boxStyle = new GUIStyle(GUI.skin.box)
-        {
-            fontSize = 14,
-            fontStyle = FontStyle.Bold,
-            alignment = TextAnchor.UpperCenter
-        };
-        boxStyle.normal.textColor = Color.white;
-
-        string desc = currentDiff == PlayerCharacterController.DifficultyMode.Easy
-            ? "Active: EASY MODE — 0.6x Enemy Damage | RMB Parry & Block | Crouch Stealth Backstab"
-            : "Active: HARD MODE — 1.0x Enemy Damage | No Parry/Block | No Stealth One-Shot";
-
-        GUI.Box(new Rect(panelX, panelY, panelW, panelH), $"Select Difficulty Mode\n{desc}", boxStyle);
-
-        GUIStyle btnStyle = new GUIStyle(GUI.skin.button)
-        {
-            fontSize = 14,
-            fontStyle = FontStyle.Bold
-        };
-
-        Color prevColor = GUI.backgroundColor;
-
-        GUI.backgroundColor = currentDiff == PlayerCharacterController.DifficultyMode.Easy
-            ? new Color(0.25f, 0.85f, 0.45f, 1f)
-            : new Color(0.4f, 0.4f, 0.4f, 0.9f);
-
-        if (GUI.Button(new Rect(panelX + 24f, panelY + 54f, 195f, 40f), "EASY MODE (Parry + Stealth)", btnStyle))
-        {
-            SelectEasyMode();
-        }
-
-        GUI.backgroundColor = currentDiff == PlayerCharacterController.DifficultyMode.Hard
-            ? new Color(0.92f, 0.30f, 0.25f, 1f)
-            : new Color(0.4f, 0.4f, 0.4f, 0.9f);
-
-        if (GUI.Button(new Rect(panelX + 241f, panelY + 54f, 195f, 40f), "HARD MODE (Full Challenge)", btnStyle))
-        {
-            SelectHardMode();
-        }
-
-        GUI.backgroundColor = prevColor;
+#endif
     }
 }

@@ -7,9 +7,10 @@ public class PauseMenuManager : MonoBehaviour
     [SerializeField] private GameObject pauseMenuCanvas;
 
     [Header("Scene Names")]
-    [SerializeField] private string firstGameSceneName = "Level 1 Base"; // Match Build Settings scene name
+    [SerializeField] private string firstGameSceneName = "Level 1 Hub"; // Match Build Settings scene name
     [SerializeField] private string mainMenuSceneName = "MainMenuScene";
-
+    [Header("Options Menu")]
+    [SerializeField] private OptionsMenuUI optionsMenuUI;
     private bool isPaused = false;
 
     private void Start()
@@ -25,6 +26,14 @@ public class PauseMenuManager : MonoBehaviour
             if (isPaused) ResumeGame();
             else PauseGame();
         }
+    }
+    public void OpenOptions()
+    {
+        if (optionsMenuUI != null)
+        {
+            optionsMenuUI.OpenOptionsMenu();
+        }
+        Debug.Log("Options menu clicked.");
     }
 
     public void ResumeGame()
@@ -49,6 +58,8 @@ public class PauseMenuManager : MonoBehaviour
     public void StartNewGame()
     {
         Time.timeScale = 1f;
+        // Wipe story, rooms, inventory and carried player state; the chosen difficulty is kept.
+        if (GameProgressManager.Instance != null) GameProgressManager.Instance.ResetAllProgress();
         SceneManager.LoadScene(firstGameSceneName);
     }
 
