@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5476235723109866310
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6135746444778330831}
+  - component: {fileID: 4059045965067747883}
+  m_Layer: 0
+  m_Name: InventoryManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6135746444778330831
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5476235723109866310}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -407.2156, y: -209.09233, z: 13.232511}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4059045965067747883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5476235723109866310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6daa0dd9dc541da4f89cbcb0c7ab0522, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
+  allGameItems:
+  - {fileID: 11400000, guid: 705b5e9825b764d0ca390735ba484277, type: 2}
+  - {fileID: 11400000, guid: d086b3868acac18439361ca8e7658610, type: 2}
+  - {fileID: 11400000, guid: 1878c043b02c14afcb7651ecfa5cfd9a, type: 2}
+  - {fileID: 11400000, guid: f013093adfdf34695b9d4077653aac72, type: 2}
+  - {fileID: 11400000, guid: cc459059060cea34ea77864b36368358, type: 2}
+  - {fileID: 11400000, guid: 55af9716daeeb44dca210d413704b53f, type: 2}
+  - {fileID: 11400000, guid: e5dcb6ad835f5db49aa5d2440bfb5cbe, type: 2}
+  - {fileID: 11400000, guid: b45485b4c0369b141a01fda03870ccdd, type: 2}
+  inventoryCanvasPanel: {fileID: 0}
+  gridContainer: {fileID: 0}
+  slotPrefab: {fileID: 2774817807485214379, guid: a0a4768612fab8d468e50863ed302692, type: 3}
+  detailsPanelGroup: {fileID: 0}
+  detailItemImage: {fileID: 0}
+  detailItemName: {fileID: 0}
+  detailItemDescription: {fileID: 0}
+  detailItemCount: {fileID: 0}
+  allTabButton: {fileID: 0}
+  potionsTabButton: {fileID: 0}
+  droppingsTabButton: {fileID: 0}
+  cameraController: {fileID: 0}

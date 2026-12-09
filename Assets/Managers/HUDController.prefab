@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8157075251058843665
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6433543477952127623}
+  - component: {fileID: 2091643289534056292}
+  m_Layer: 0
+  m_Name: HUDController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6433543477952127623
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8157075251058843665}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2091643289534056292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8157075251058843665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bd94a0ffbbd86e40abb52003121a3aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameplayHUDController
+  player: {fileID: 0}
+  healthSlider: {fileID: 0}
+  healthText: {fileID: 0}
+  combatFeedbackText: {fileID: 0}
+  activeBuffText: {fileID: 0}
+  activeWeaponIconImage: {fileID: 0}
+  weaponLockedIconImage: {fileID: 0}
+  equippedWeaponText: {fileID: 0}
+  swordSprite: {fileID: -96638389368196805, guid: dcad8209d20c9ab4183e753bd594319c, type: 3}
+  spearSprite: {fileID: -6619134459275814643, guid: d4b67a85ac0a40f4384d1fbb5fca5589, type: 3}
+  axeSprite: {fileID: -5341052591403592434, guid: 7668f14dad0de0b4f90081764f600e3c, type: 3}
+  lockedWeaponSprite: {fileID: -7670485267309540912, guid: 42f1511aa52a8ba4098559f972f30537, type: 3}
+  activePotionIconImage: {fileID: 0}
+  activePotionNameText: {fileID: 0}
+  activePotionCountText: {fileID: 0}
+  activePotionDurationSlider: {fileID: 0}
+  activePotionDurationFillImage: {fileID: 0}
+  healthPotionSprite: {fileID: 977048037837773957, guid: 31ed668f17f41d54aba9062447f36eef, type: 3}
+  attackPotionSprite: {fileID: 8448670583156714807, guid: f6bd4f0317c2cd5499dd9d1b58c44999, type: 3}
+  defensePotionSprite: {fileID: -6004534318802683405, guid: bf4964365f534e2408af047aacb606b7, type: 3}
+  invulnerabilityPotionSprite: {fileID: 1604160520136814442, guid: 5c9997a2944e7f345b5fb56e8ed1619c, type: 3}
+  keyCountText: {fileID: 0}
+  boneCountText: {fileID: 0}
+  slimeCountText: {fileID: 0}
+  heartCountText: {fileID: 0}
+  deathScreenPanel: {fileID: 0}
+  deathScreenCanvasGroup: {fileID: 0}
+  respawnCheckpointButton: {fileID: 0}
+  restartRoomButton: {fileID: 0}
+  mainMenuButton: {fileID: 0}
+  mainMenuSceneName: MainMenuScene
