@@ -19830,8 +19830,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.3148223, y: 1.8427, z: 0.1552042}
-  m_Center: {x: 0.0036889622, y: 0.92855, z: 0.17950214}
+  m_Size: {x: 1.3148223, y: 1.8427, z: 0.36932632}
+  m_Center: {x: 0.0036889696, y: 0.92854995, z: 0.28656322}
 --- !u!114 &926949028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19852,7 +19852,7 @@ MonoBehaviour:
   doorAnimator: {fileID: 0}
   delayBeforeLoading: 1
   promptUI: {fileID: 1182400992}
-  promptText: {fileID: 0}
+  promptText: {fileID: 1182400994}
 --- !u!4 &926949029 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4669364078677402, guid: 141a3c088bae48f42a579375904a411c, type: 3}
@@ -40950,6 +40950,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2300000, guid: 16359bd0c00e50e4580e93430782bac3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e709f83e862ff314e8258b7a60c45ce2, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
