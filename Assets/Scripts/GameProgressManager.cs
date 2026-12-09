@@ -275,7 +275,7 @@ public void RestoreSavedInventoryIfNeeded()
 {
     if (PlayerPrefs.GetInt(SaveKey_HasSave, 0) != 1 || PlayerInventory.Instance == null) return;
 
-    PlayerInventory.Instance.ResetInventory();
+    // PlayerInventory.Instance.ResetInventory();
     foreach (CollectibleType cType in System.Enum.GetValues(typeof(CollectibleType)))
     {
         int savedCount = PlayerPrefs.GetInt($"Paramnesia_Inv_{cType}", 0);

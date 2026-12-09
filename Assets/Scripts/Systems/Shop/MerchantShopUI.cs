@@ -110,9 +110,9 @@ public class MerchantShopUI : MonoBehaviour
             return;
         }
 
-        inv.ConsumeCollectible(CollectibleType.Bone, item.bonesCost);
-        inv.ConsumeCollectible(CollectibleType.Slime, item.slimeCost);
-        inv.ConsumeCollectible(CollectibleType.Heart, item.heartsCost);
+        if (item.bonesCost > 0) inv.ConsumeCollectible(CollectibleType.Bone, item.bonesCost);
+        if (item.slimeCost > 0) inv.ConsumeCollectible(CollectibleType.Slime, item.slimeCost);
+        if (item.heartsCost > 0) inv.ConsumeCollectible(CollectibleType.Heart, item.heartsCost);
         inv.AddCollectible(item.collectibleType, 1);
 
         if (AudioManager.Instance != null)
@@ -162,8 +162,8 @@ public class MerchantShopUI : MonoBehaviour
         var inv = PlayerInventory.Instance;
         if (inv == null) return;
 
-        if (keyCountText != null)   keyCountText.text   = inv.GetCollectibleCount(CollectibleType.Key).ToString();
-        if (boneCountText != null)  boneCountText.text  = inv.GetCollectibleCount(CollectibleType.Bone).ToString();
+        if (keyCountText != null) keyCountText.text = inv.GetCollectibleCount(CollectibleType.Key).ToString();
+        if (boneCountText != null) boneCountText.text = inv.GetCollectibleCount(CollectibleType.Bone).ToString();
         if (slimeCountText != null) slimeCountText.text = inv.GetCollectibleCount(CollectibleType.Slime).ToString();
         if (heartCountText != null) heartCountText.text = inv.GetCollectibleCount(CollectibleType.Heart).ToString();
     }
