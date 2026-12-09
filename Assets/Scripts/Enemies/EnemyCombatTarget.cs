@@ -518,7 +518,11 @@ namespace StealthGame
         private void OnGUI()
         {
             if (isBoss) return;
-            bool isEngaged = !IsDead && (currentHealth < maxHealth || Time.time - _lastDamagedTime < 6f || _isWindingUpAttack || _staggerTimer > 0f);
+
+            // Hide enemy bars when paused (Inventory, Pause Menu, Merchant Shop)
+            if (Time.timeScale == 0f) return;
+
+            bool isEngaged = !IsDead && (currentHealth < maxHealth || Time.timeScale > 0f && (Time.time - _lastDamagedTime < 6f || _isWindingUpAttack || _staggerTimer > 0f));
             bool showBar = isEngaged || (IsDead && Time.time - _deathTime < 2.4f);
             if (!showBar) return;
 
@@ -539,17 +543,24 @@ namespace StealthGame
                 _barTex.Apply();
             }
 
-            float barWidth = 128f;
-            float barHeight = 14f;
+            // Scale cleanly for 1080x1920 (and any other resolution)
+            float uiScale = Mathf.Max(1f, Screen.height / 1080f);
+            float barWidth = 220f * uiScale;
+            float barHeight = 20f * uiScale;
+            float labelHeight = 28f * uiScale;
+            float pad = 5f * uiScale;
+
             float x = screenPos.x - barWidth * 0.5f;
-            float y = (Screen.height - screenPos.y) - 24f;
+            float y = (Screen.height - screenPos.y) - (36f * uiScale);
 
             string displayName = name.Replace("Enemy_", "").Replace("_", " ");
             GUIStyle labelStyle = new GUIStyle(GUI.skin.label)
             {
                 alignment = TextAnchor.MiddleCenter,
-                fontSize = 11,
-                fontStyle = FontStyle.Bold
+                fontSize = Mathf.RoundToInt(16f * uiScale),
+                fontStyle = FontStyle.Bold,
+                wordWrap = false,
+                clipping = TextClipping.Overflow // Prevents left/right text clipping on long warning strings
             };
 
             string statusText;
@@ -574,16 +585,29 @@ namespace StealthGame
                 statusText = $"{displayName} ({currentHealth}/{maxHealth})";
             }
 
-            GUI.color = new Color(0f, 0f, 0f, 0.78f);
-            GUI.DrawTexture(new Rect(x - 2f, y - 18f, barWidth + 4f, barHeight + 20f), _barTex);
+            // Measure actual rendered text width so the dark background plate always wraps both the text and bar
+            float textWidth = labelStyle.CalcSize(new GUIContent(statusText)).x;
+            float boxWidth = Mathf.Max(barWidth, textWidth + 16f * uiScale);
+            float boxX = screenPos.x - boxWidth * 0.5f;
 
+            // Dark backing plate behind both label and health bar
+            GUI.color = new Color(0f, 0f, 0f, 0.78f);
+            GUI.DrawTexture(new Rect(boxX - pad, y - labelHeight - pad, boxWidth + pad * 2f, barHeight + labelHeight + pad * 2f), _barTex);
+
+            // Health bar background track (dark red/grey so empty portion is clearly visible)
+            GUI.color = new Color(0.18f, 0.05f, 0.05f, 0.95f);
+            GUI.DrawTexture(new Rect(x, y, barWidth, barHeight), _barTex);
+
+            // Health fill bar
             float ratio = Mathf.Clamp01((float)currentHealth / Mathf.Max(1, maxHealth));
-            GUI.color = IsDead ? new Color(0.45f, 0.1f, 0.1f, 0.9f) :
-                        (_staggerTimer > 0f ? new Color(0.25f, 0.75f, 0.95f, 0.95f) : new Color(0.85f, 0.18f, 0.18f, 0.95f));
+            GUI.color = IsDead
+                ? new Color(0.45f, 0.1f, 0.1f, 0.9f)
+                : (_staggerTimer > 0f ? new Color(0.25f, 0.75f, 0.95f, 0.95f) : new Color(0.85f, 0.18f, 0.18f, 0.95f));
             GUI.DrawTexture(new Rect(x, y, barWidth * ratio, barHeight), _barTex);
 
+            // Status & name label
             GUI.color = Color.white;
-            GUI.Label(new Rect(x - 36f, y - 18f, barWidth + 72f, 18f), statusText, labelStyle);
+            GUI.Label(new Rect(boxX, y - labelHeight, boxWidth, labelHeight), statusText, labelStyle);
         }
     }
 }
