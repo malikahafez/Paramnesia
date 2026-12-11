@@ -1,0 +1,171 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60a7535010aeae34eab944ca2ccc2a76, type: 3}
+  m_Name: LightingMoods
+  m_EditorClassIdentifier: Assembly-CSharp::StealthGame.LightingMoods
+  scenes:
+  - sceneName: Level 1 Hub
+    fixedAmbient: 1
+    ambientColor: {r: 0.34, g: 0.3, b: 0.28, a: 1}
+    floorBounce: {r: 0.3, g: 0.2, b: 0.12, a: 1}
+    ambientScale: 1
+    ambientTint: {r: 1, g: 1, b: 1, a: 1}
+    reflectionScale: 0.35
+    lampReach: 4
+    bounceStrength: 0.35
+    bounceTint: {r: 1, g: 0.72, b: 0.5, a: 1}
+    moonScale: 1
+    moonBounce: 0
+    windowGlow: 0.25
+    shadowedLights: -1
+    fog: 0
+    fogColor: {r: 0.12, g: 0.12, b: 0.18, a: 1}
+    fogDensity: 0.02
+  - sceneName: DiningRoom_Scene
+    fixedAmbient: 1
+    ambientColor: {r: 0.35, g: 0.28, b: 0.26, a: 1}
+    floorBounce: {r: 0.31, g: 0.19, b: 0.13, a: 1}
+    ambientScale: 1
+    ambientTint: {r: 1, g: 1, b: 1, a: 1}
+    reflectionScale: 0.35
+    lampReach: 4
+    bounceStrength: 0.35
+    bounceTint: {r: 1, g: 0.72, b: 0.5, a: 1}
+    moonScale: 1
+    moonBounce: 0
+    windowGlow: 0.25
+    shadowedLights: -1
+    fog: 0
+    fogColor: {r: 0.12, g: 0.12, b: 0.18, a: 1}
+    fogDensity: 0.02
+  - sceneName: Kitchen_Scene
+    fixedAmbient: 1
+    ambientColor: {r: 0.35, g: 0.3, b: 0.26, a: 1}
+    floorBounce: {r: 0.3, g: 0.21, b: 0.12, a: 1}
+    ambientScale: 1
+    ambientTint: {r: 1, g: 1, b: 1, a: 1}
+    reflectionScale: 0.35
+    lampReach: 4
+    bounceStrength: 0.35
+    bounceTint: {r: 1, g: 0.72, b: 0.5, a: 1}
+    moonScale: 1
+    moonBounce: 0
+    windowGlow: 0.25
+    shadowedLights: -1
+    fog: 0
+    fogColor: {r: 0.12, g: 0.12, b: 0.18, a: 1}
+    fogDensity: 0.02
+  - sceneName: Ballroom_Scene
+    fixedAmbient: 1
+    ambientColor: {r: 0.28, g: 0.29, b: 0.36, a: 1}
+    floorBounce: {r: 0.3, g: 0.22, b: 0.14, a: 1}
+    ambientScale: 1
+    ambientTint: {r: 1, g: 1, b: 1, a: 1}
+    reflectionScale: 0.35
+    lampReach: 4
+    bounceStrength: 0.25
+    bounceTint: {r: 1, g: 0.72, b: 0.5, a: 1}
+    moonScale: 1.6
+    moonBounce: 1.5
+    windowGlow: 0.5
+    shadowedLights: -1
+    fog: 0
+    fogColor: {r: 0.12, g: 0.12, b: 0.18, a: 1}
+    fogDensity: 0.02
+  - sceneName: Bedroom_Scene
+    fixedAmbient: 1
+    ambientColor: {r: 0.3, g: 0.28, b: 0.36, a: 1}
+    floorBounce: {r: 0.26, g: 0.18, b: 0.12, a: 1}
+    ambientScale: 1
+    ambientTint: {r: 1, g: 1, b: 1, a: 1}
+    reflectionScale: 0.35
+    lampReach: 4
+    bounceStrength: 0.35
+    bounceTint: {r: 1, g: 0.72, b: 0.5, a: 1}
+    moonScale: 1
+    moonBounce: 0
+    windowGlow: 0.25
+    shadowedLights: -1
+    fog: 0
+    fogColor: {r: 0.12, g: 0.12, b: 0.18, a: 1}
+    fogDensity: 0.02
+  - sceneName: Level 2 Base
+    fixedAmbient: 0
+    ambientColor: {r: 0.34, g: 0.29, b: 0.27, a: 1}
+    floorBounce: {r: 0.3, g: 0.2, b: 0.12, a: 1}
+    ambientScale: 0.85
+    ambientTint: {r: 1, g: 1, b: 1, a: 1}
+    reflectionScale: 1
+    lampReach: 0
+    bounceStrength: 0
+    bounceTint: {r: 1, g: 0.72, b: 0.5, a: 1}
+    moonScale: 1
+    moonBounce: 0
+    windowGlow: 0
+    shadowedLights: 4
+    fog: 1
+    fogColor: {r: 0.1, g: 0.1, b: 0.16, a: 1}
+    fogDensity: 0.018
+  - sceneName: Graveyard_Scene
+    fixedAmbient: 0
+    ambientColor: {r: 0.34, g: 0.29, b: 0.27, a: 1}
+    floorBounce: {r: 0.3, g: 0.2, b: 0.12, a: 1}
+    ambientScale: 0.85
+    ambientTint: {r: 1, g: 1, b: 1, a: 1}
+    reflectionScale: 1
+    lampReach: 0
+    bounceStrength: 0
+    bounceTint: {r: 1, g: 0.72, b: 0.5, a: 1}
+    moonScale: 1
+    moonBounce: 0
+    windowGlow: 0
+    shadowedLights: 4
+    fog: 1
+    fogColor: {r: 0.1, g: 0.1, b: 0.16, a: 1}
+    fogDensity: 0.022
+  - sceneName: Fencedyard_Scene
+    fixedAmbient: 0
+    ambientColor: {r: 0.34, g: 0.29, b: 0.27, a: 1}
+    floorBounce: {r: 0.3, g: 0.2, b: 0.12, a: 1}
+    ambientScale: 0.85
+    ambientTint: {r: 1, g: 1, b: 1, a: 1}
+    reflectionScale: 1
+    lampReach: 0
+    bounceStrength: 0
+    bounceTint: {r: 1, g: 0.72, b: 0.5, a: 1}
+    moonScale: 1
+    moonBounce: 0
+    windowGlow: 0
+    shadowedLights: 4
+    fog: 1
+    fogColor: {r: 0.1, g: 0.1, b: 0.16, a: 1}
+    fogDensity: 0.02
+  - sceneName: BossArena
+    fixedAmbient: 0
+    ambientColor: {r: 0.34, g: 0.29, b: 0.27, a: 1}
+    floorBounce: {r: 0.3, g: 0.2, b: 0.12, a: 1}
+    ambientScale: 0.85
+    ambientTint: {r: 1, g: 1, b: 1, a: 1}
+    reflectionScale: 1
+    lampReach: 0
+    bounceStrength: 0
+    bounceTint: {r: 1, g: 0.72, b: 0.5, a: 1}
+    moonScale: 1
+    moonBounce: 0
+    windowGlow: 0
+    shadowedLights: 4
+    fog: 1
+    fogColor: {r: 0.1, g: 0.1, b: 0.16, a: 1}
+    fogDensity: 0.015
+  maxShadowedLights: 6
+  maxShadowLightRange: 40
+  fadeSeconds: 0.5
