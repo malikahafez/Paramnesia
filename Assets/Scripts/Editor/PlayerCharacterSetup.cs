@@ -15,7 +15,7 @@ namespace StealthGame.Editor
     [InitializeOnLoad]
     public static class PlayerCharacterSetup
     {
-        public const int TargetSetupVersion = 17;
+        public const int TargetSetupVersion = 19;
 
         private const string AnimFolder = "Assets/Animations/Player";
         private const string SourceAnimFolder = "Assets/Animations/Player/Source";
@@ -462,10 +462,21 @@ namespace StealthGame.Editor
                 AnimationClip walkB = armedWalkB ?? armedWalkF;
                 AnimationClip strafeR = armedStrafeR ?? armedWalkF;
                 AnimationClip strafeL = armedStrafeL ?? strafeR;
-                AnimationClip runF = armedRunF ?? walkF;
-                AnimationClip runB = armedRunB ?? walkB;
+                AnimationClip walkFL = LoadClipAtPath(KiFemaleWalkFLPath) ?? walkF;
+                AnimationClip walkFR = LoadClipAtPath(KiFemaleWalkFRPath) ?? walkF;
+                AnimationClip walkBL = LoadClipAtPath(KiFemaleWalkBLPath) ?? walkB;
+                AnimationClip walkBR = LoadClipAtPath(KiFemaleWalkBRPath) ?? walkB;
 
-                blendTree.blendType = BlendTreeType.FreeformCartesian2D;
+                AnimationClip runF = LoadClipAtPath(KiFemaleRunPath) ?? armedRunF ?? walkF;
+                AnimationClip runFL = LoadClipAtPath(KiFemaleRunFLPath) ?? runF;
+                AnimationClip runFR = LoadClipAtPath(KiFemaleRunFRPath) ?? runF;
+                AnimationClip runL = LoadClipAtPath(KiFemaleRunLPath) ?? strafeL;
+                AnimationClip runR = LoadClipAtPath(KiFemaleRunRPath) ?? strafeR;
+                AnimationClip runB = LoadClipAtPath(KiFemaleRunBPath) ?? armedRunB ?? walkB;
+                AnimationClip runBL = LoadClipAtPath(KiFemaleRunBLPath) ?? runB;
+                AnimationClip runBR = LoadClipAtPath(KiFemaleRunBRPath) ?? runB;
+
+                blendTree.blendType = BlendTreeType.FreeformDirectional2D;
                 blendTree.blendParameter = "MoveX";
                 blendTree.blendParameterY = "MoveZ";
                 blendTree.useAutomaticThresholds = false;
@@ -473,17 +484,31 @@ namespace StealthGame.Editor
                 var children = new List<ChildMotion>
                 {
                     new ChildMotion { motion = armedIdle, position = Vector2.zero, timeScale = 1.0f },
-                    new ChildMotion { motion = walkF, position = new Vector2(0f, 4.0f), timeScale = 1.0f },
-                    new ChildMotion { motion = walkB, position = new Vector2(0f, -4.0f), timeScale = 1.0f },
-                    new ChildMotion { motion = strafeL, position = new Vector2(-4.0f, 0f), timeScale = 1.0f },
-                    new ChildMotion { motion = strafeR, position = new Vector2(4.0f, 0f), timeScale = 1.0f },
-                    new ChildMotion { motion = runF, position = new Vector2(0f, 6.0f), timeScale = 1.0f },
-                    new ChildMotion { motion = runB, position = new Vector2(0f, -6.0f), timeScale = 1.0f },
-                    new ChildMotion { motion = strafeL, position = new Vector2(-6.0f, 0f), timeScale = 1.4f },
-                    new ChildMotion { motion = strafeR, position = new Vector2(6.0f, 0f), timeScale = 1.4f }
+                    // Walk Ring (4.0 m/s)
+                    new ChildMotion { motion = walkF, position = new Vector2(0f, 4.0f), timeScale = 1.15f },
+                    new ChildMotion { motion = walkFL, position = new Vector2(-2.83f, 2.83f), timeScale = 1.15f },
+                    new ChildMotion { motion = walkFR, position = new Vector2(2.83f, 2.83f), timeScale = 1.15f },
+                    new ChildMotion { motion = strafeL, position = new Vector2(-4.0f, 0f), timeScale = 1.15f },
+                    new ChildMotion { motion = strafeR, position = new Vector2(4.0f, 0f), timeScale = 1.15f },
+                    new ChildMotion { motion = walkB, position = new Vector2(0f, -4.0f), timeScale = 1.15f },
+                    new ChildMotion { motion = walkBL, position = new Vector2(-2.83f, -2.83f), timeScale = 1.15f },
+                    new ChildMotion { motion = walkBR, position = new Vector2(2.83f, -2.83f), timeScale = 1.15f },
+                    // Run Ring (6.0 m/s)
+                    new ChildMotion { motion = runF, position = new Vector2(0f, 6.0f), timeScale = 1.05f },
+                    new ChildMotion { motion = runFL, position = new Vector2(-4.24f, 4.24f), timeScale = 1.05f },
+                    new ChildMotion { motion = runFR, position = new Vector2(4.24f, 4.24f), timeScale = 1.05f },
+                    new ChildMotion { motion = runL, position = new Vector2(-6.0f, 0f), timeScale = 1.05f },
+                    new ChildMotion { motion = runR, position = new Vector2(6.0f, 0f), timeScale = 1.05f },
+                    new ChildMotion { motion = runB, position = new Vector2(0f, -6.0f), timeScale = 1.05f },
+                    new ChildMotion { motion = runBL, position = new Vector2(-4.24f, -4.24f), timeScale = 1.05f },
+                    new ChildMotion { motion = runBR, position = new Vector2(4.24f, -4.24f), timeScale = 1.05f }
                 };
                 blendTree.children = children.ToArray();
+                locoState.iKOnFeet = true;
+                locoState.speedParameterActive = true;
+                locoState.speedParameter = "MotionSpeed";
                 EditorUtility.SetDirty(blendTree);
+                EditorUtility.SetDirty(locoState);
             }
             else if (locoState != null && locoState.motion is BlendTree fallbackBlendTree && idleClip != null && walkClip != null && runClip != null)
             {
@@ -503,7 +528,7 @@ namespace StealthGame.Editor
                 AnimationClip runBL = LoadClipAtPath(KiFemaleRunBLPath) ?? runB;
                 AnimationClip runBR = LoadClipAtPath(KiFemaleRunBRPath) ?? runB;
 
-                fallbackBlendTree.blendType = BlendTreeType.FreeformCartesian2D;
+                fallbackBlendTree.blendType = BlendTreeType.FreeformDirectional2D;
                 fallbackBlendTree.blendParameter = "MoveX";
                 fallbackBlendTree.blendParameterY = "MoveZ";
                 fallbackBlendTree.useAutomaticThresholds = false;
@@ -531,7 +556,11 @@ namespace StealthGame.Editor
                     new ChildMotion { motion = runBR, position = new Vector2(4.24f, -4.24f), timeScale = 1.05f }
                 };
                 fallbackBlendTree.children = children.ToArray();
+                locoState.iKOnFeet = true;
+                locoState.speedParameterActive = true;
+                locoState.speedParameter = "MotionSpeed";
                 EditorUtility.SetDirty(fallbackBlendTree);
+                EditorUtility.SetDirty(locoState);
             }
 
             // 2. Jump States (Mixamo Armed Jump — single clean jump returning directly to Idle Walk Run Blend)
@@ -581,7 +610,7 @@ namespace StealthGame.Editor
             AnimationClip armedCrouchCandidate = LoadClipAtPath(MixamoSwordShieldCrouchingPath);
             bool useArmedCrouchWalk = IsTrueCrouchWalkClip(armedCrouchCandidate);
             AnimationClip chosenCrouchWalk = useArmedCrouchWalk ? armedCrouchCandidate : (crouchWalkClip ?? armedCrouchIdle);
-            float crouchWalkScale = useArmedCrouchWalk ? 1.05f : 1.2f;
+            float crouchWalkScale = useArmedCrouchWalk ? 1.25f : 1.30f;
 
             crouchBlendTree.blendType = BlendTreeType.Simple1D;
             crouchBlendTree.blendParameter = "Speed";
@@ -592,7 +621,10 @@ namespace StealthGame.Editor
                 new ChildMotion { motion = chosenCrouchWalk, threshold = 2.0f, timeScale = crouchWalkScale }
             };
             crouchState.iKOnFeet = true;
+            crouchState.speedParameterActive = true;
+            crouchState.speedParameter = "MotionSpeed";
             EditorUtility.SetDirty(crouchBlendTree);
+            EditorUtility.SetDirty(crouchState);
 
             // Ensure bidirectional transitions between Idle Walk Run Blend and Crouch Idle
             if (locoState != null)
@@ -1908,20 +1940,22 @@ namespace StealthGame.Editor
                         if (clips[i].loopTime != shouldLoop ||
                             clips[i].loopPose != shouldLoop ||
                             !clips[i].lockRootRotation ||
+                            !clips[i].keepOriginalOrientation ||
                             !clips[i].lockRootHeightY ||
-                            !clips[i].lockRootPositionXZ ||
-                            clips[i].keepOriginalOrientation ||
                             clips[i].keepOriginalPositionY ||
+                            !clips[i].heightFromFeet ||
+                            clips[i].lockRootPositionXZ ||
                             clips[i].keepOriginalPositionXZ)
                         {
                             clips[i].name = baseName;
                             clips[i].loopTime = shouldLoop;
                             clips[i].loopPose = shouldLoop;
                             clips[i].lockRootRotation = true;
+                            clips[i].keepOriginalOrientation = true;
                             clips[i].lockRootHeightY = true;
-                            clips[i].lockRootPositionXZ = true;
-                            clips[i].keepOriginalOrientation = false;
                             clips[i].keepOriginalPositionY = false;
+                            clips[i].heightFromFeet = true;
+                            clips[i].lockRootPositionXZ = false;
                             clips[i].keepOriginalPositionXZ = false;
                             needsReimport = true;
                         }

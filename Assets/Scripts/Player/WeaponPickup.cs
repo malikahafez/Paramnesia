@@ -19,6 +19,22 @@ namespace StealthGame.Player
 
         private void Start()
         {
+            var existingPlayer = FindFirstObjectByType<PlayerCharacterController>();
+            if (existingPlayer != null && existingPlayer.IsWeaponUnlocked(weaponType))
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            if (GameProgressManager.Instance != null &&
+                GameProgressManager.Instance.unlockedWeapons != null &&
+                GameProgressManager.Instance.unlockedWeapons.Length >= 3 &&
+                GameProgressManager.Instance.unlockedWeapons[(int)weaponType])
+            {
+                Destroy(gameObject);
+                return;
+            }
+
             _baseY = transform.position.y;
 
             var col = GetComponent<SphereCollider>();
@@ -89,12 +105,35 @@ namespace StealthGame.Player
             _collected = true;
 
             pcc.UnlockWeapon(weaponType, true);
+            pcc.ShowStatusMessage(GetUnlockBanner(weaponType));
+
+            if (GameProgressManager.Instance != null)
+            {
+                GameProgressManager.Instance.SavePlayerState(
+                    pcc.currentHealth, pcc.maxHealth, (int)pcc.equippedWeapon, pcc.unlockedWeapons);
+                GameProgressManager.Instance.SaveProgressToDisk();
+            }
 
             AudioManager.Instance?.PlaySFX(AudioManager.Instance.weaponSwitchClip, 0.7f);
             AudioManager.Instance?.PlaySFX(AudioManager.Instance.weaponUnlockFanfareClip, 0.85f);
 
             EnemyCombatTarget.SpawnHitSparkBurst(transform.position + Vector3.up * 0.3f, 24);
             Destroy(gameObject);
+        }
+
+        private static string GetUnlockBanner(PlayerCharacterController.WeaponType type)
+        {
+            switch (type)
+            {
+                case PlayerCharacterController.WeaponType.Sword:
+                    return "WEAPON UNLOCKED: SWORD [1] — Fast 3-Hit Combo & 2.5x Boss Flesh Carver!";
+                case PlayerCharacterController.WeaponType.Spear:
+                    return "WEAPON UNLOCKED: SPEAR [2] — 3.2m Reach & 360° Whirlwind Finisher!";
+                case PlayerCharacterController.WeaponType.Axe:
+                    return "WEAPON UNLOCKED: BATTLE AXE [3] — 1.25x Brute Cleave & Boss Armor Breaker!";
+                default:
+                    return $"WEAPON UNLOCKED: {type}!";
+            }
         }
 
         private void OnGUI()

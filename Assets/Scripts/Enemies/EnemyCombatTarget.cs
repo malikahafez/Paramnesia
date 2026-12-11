@@ -63,6 +63,8 @@ namespace StealthGame
         private float _lastDamagedTime = -999f;
         private bool _lastHitWasCrit;
         private Vector3 _flinchDirection;
+        private bool _difficultyScaled;
+        private float _baseCooldown = -1f;
 
         private Transform _spineBone;
         private Transform _rightUpperArmBone;
@@ -88,6 +90,7 @@ namespace StealthGame
         private void Awake()
         {
             currentHealth = maxHealth;
+            _baseCooldown = attackCooldown;
             _ai = GetComponent<ZombieBrain>();
             if (enemyDetection == null) enemyDetection = GetComponent<EnemyDetection>();
             if (enemyAnimator == null) enemyAnimator = GetComponentInChildren<Animator>();
@@ -106,6 +109,32 @@ namespace StealthGame
                 _leftUpperLegBone = enemyAnimator.GetBoneTransform(HumanBodyBones.LeftUpperLeg);
                 _rightUpperLegBone = enemyAnimator.GetBoneTransform(HumanBodyBones.RightUpperLeg);
             }
+        }
+
+        /// <summary>
+        /// Applies room/level combat progression multipliers idempotently to non-boss enemies.
+        /// Boss Brute handles its own two-phase progression via BossBruteAI.
+        /// </summary>
+        public void ApplyDifficultyScaling(float healthMult, float damageMult, float cooldownMult, float speedMult)
+        {
+            if (isBoss) return;
+            if (_baseCooldown <= 0f) _baseCooldown = attackCooldown;
+
+            if (!_difficultyScaled)
+            {
+                _difficultyScaled = true;
+                maxHealth = Mathf.Max(1, Mathf.RoundToInt(maxHealth * healthMult));
+                currentHealth = maxHealth;
+                attackDamage = Mathf.Max(1, Mathf.RoundToInt(attackDamage * damageMult));
+                chaseSpeed *= speedMult;
+
+                if (_ai != null)
+                {
+                    _ai.runSpeed *= speedMult;
+                }
+            }
+
+            attackCooldown = Mathf.Max(0.85f, _baseCooldown * cooldownMult);
         }
 
         public bool CanBeStealthBackstabbed(Transform attacker)

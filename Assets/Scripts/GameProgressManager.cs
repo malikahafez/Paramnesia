@@ -175,12 +175,17 @@ public class GameProgressManager : MonoBehaviour
         unlockedWeapons = weapons != null ? (bool[])weapons.Clone() : new bool[0];
     }
 
+    public static bool[] CreateDefaultUnlockedWeapons()
+    {
+        return new bool[] { true, false, false };
+    }
+
     public void ResetPlayerState()
     {
         RunId++;
         playerHealth = -1;
-        equippedWeapon = -1;
-        unlockedWeapons = new bool[0];
+        equippedWeapon = 0;
+        unlockedWeapons = CreateDefaultUnlockedWeapons();
         CurrentSceneName = null;
         PreviousSceneName = null;
     }

@@ -154,6 +154,23 @@ public class AudioManager : MonoBehaviour
             PlaySFX(chosen, volumeScale, randomizePitch);
         }
     }
+
+    public void PlaySFXWithPitch(AudioClip clip, float volumeScale, float basePitch, float pitchVariance = 0.05f)
+    {
+        if (sfxSource == null || clip == null) return;
+        float variance = pitchVariance > 0f ? Random.Range(-pitchVariance, pitchVariance) : 0f;
+        sfxSource.pitch = Mathf.Clamp(basePitch + variance, 0.55f, 1.5f);
+        sfxSource.PlayOneShot(clip, volumeScale);
+    }
+
+    public void PlayRandomSFXWithPitch(AudioClip[] clips, float volumeScale, float basePitch, float pitchVariance = 0.05f)
+    {
+        AudioClip chosen = PickRandom(clips);
+        if (chosen != null)
+        {
+            PlaySFXWithPitch(chosen, volumeScale, basePitch, pitchVariance);
+        }
+    }
     /// <summary>
     /// Plays both the dedicated player death SFX and the lose fanfare simultaneously.
     /// </summary>

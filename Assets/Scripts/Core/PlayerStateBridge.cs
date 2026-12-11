@@ -83,15 +83,38 @@ public class PlayerStateBridge : MonoBehaviour
         string cameFrom = progress.RegisterSceneArrival(gameObject.scene.name);
         MoveToSpawnPoint(cameFrom);
 
-        // Weapons go in before the controller's Start so it equips the saved weapon without a switch sound.
-        if (progress.unlockedWeapons != null && progress.unlockedWeapons.Length >= 3)
+        // Enable progressive Sword -> Spear -> Battle Axe unlocks in campaign scenes;
+        // keep sandbox boss test scenes unlocked when launching directly in Editor without prior state.
+        string sceneName = gameObject.scene.name;
+        bool isDirectBossTest = sceneName == "Boss_Dev" ||
+                                (sceneName == "BossArena" && !progress.HasSavedPlayerState &&
+                                 (progress.unlockedWeapons == null || progress.unlockedWeapons.Length < 3));
+        player.progressiveWeaponUnlocks = !isDirectBossTest;
+
+        if (isDirectBossTest)
+        {
+            player.unlockedWeapons = new bool[] { true, true, true };
+        }
+        else if (progress.unlockedWeapons != null && progress.unlockedWeapons.Length >= 3)
         {
             player.unlockedWeapons = (bool[])progress.unlockedWeapons.Clone();
         }
+        else
+        {
+            progress.unlockedWeapons = GameProgressManager.CreateDefaultUnlockedWeapons();
+            player.unlockedWeapons = (bool[])progress.unlockedWeapons.Clone();
+        }
+
         if (progress.equippedWeapon >= 0 && progress.equippedWeapon <= 2)
         {
             var saved = (PlayerCharacterController.WeaponType)progress.equippedWeapon;
-            if (player.IsWeaponUnlocked(saved)) player.equippedWeapon = saved;
+            player.equippedWeapon = player.IsWeaponUnlocked(saved)
+                ? saved
+                : PlayerCharacterController.WeaponType.Sword;
+        }
+        else if (!player.IsWeaponUnlocked(player.equippedWeapon))
+        {
+            player.equippedWeapon = PlayerCharacterController.WeaponType.Sword;
         }
     }
 

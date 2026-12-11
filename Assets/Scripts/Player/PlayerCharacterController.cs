@@ -256,6 +256,11 @@ namespace StealthGame.Player
         private readonly List<Transform> _leftFingerBones = new List<Transform>();
 
         private float _tpCarryPoseWeight = 1f;
+        private Vector3 _lastPlanarPosition;
+        private bool _hasLastPlanarPosition;
+        private float _hitstopRemaining;
+        private float _hitstopTargetScale = 0.08f;
+        private bool _hitstopActive;
 
         private void Awake()
         {
@@ -265,6 +270,7 @@ namespace StealthGame.Player
             if (cameraRoot == null && firstPersonController != null && firstPersonController.CinemachineCameraTarget != null)
                 cameraRoot = firstPersonController.CinemachineCameraTarget.transform;
             if (characterAnimator == null) characterAnimator = GetComponentInChildren<Animator>();
+            if (characterAnimator != null) characterAnimator.applyRootMotion = false;
             if (modularHeroController == null) modularHeroController = GetComponentInChildren<ModularHeroController>();
             if (mainCamera == null) mainCamera = Camera.main;
             if (followCameraComponent == null)
@@ -318,6 +324,8 @@ namespace StealthGame.Player
                 _parryWindowTimer = 0f;
             }
 
+            CombatDifficultyProgression.RefreshDifficultyAggression(this);
+
             LastHitMessage = mode == DifficultyMode.Easy
                 ? "Difficulty: EASY MODE (0.6x Enemy Dmg | RMB Parry/Block | Crouch Stealth Backstab)"
                 : "Difficulty: HARD MODE (1.0x Enemy Dmg | No Parry/Block | No Stealth One-Shot)";
@@ -331,6 +339,9 @@ namespace StealthGame.Player
             _currentCameraY = standingCameraY;
             _checkpointPos = transform.position;
             _checkpointRot = transform.rotation;
+            _lastPlanarPosition = transform.position;
+            _hasLastPlanarPosition = true;
+            if (characterAnimator != null) characterAnimator.applyRootMotion = false;
 
             AssignAnimatorHashes();
 
@@ -365,6 +376,13 @@ namespace StealthGame.Player
             _lastHitMessageTime = Time.time;
         }
 
+        public void ShowStatusMessage(string message)
+        {
+            if (string.IsNullOrEmpty(message)) return;
+            LastHitMessage = message;
+            _lastHitMessageTime = Time.time;
+        }
+
         public bool IsWeaponUnlocked(WeaponType w)
         {
             if (!progressiveWeaponUnlocks) return true;
@@ -376,13 +394,18 @@ namespace StealthGame.Player
         {
             if (unlockedWeapons == null || unlockedWeapons.Length < 3)
             {
-                unlockedWeapons = new bool[] { true, true, true };
+                unlockedWeapons = new bool[] { true, false, false };
             }
 
             unlockedWeapons[(int)w] = true;
             if (autoEquip)
             {
                 EquipWeapon(w);
+            }
+
+            if (GameProgressManager.Instance != null)
+            {
+                GameProgressManager.Instance.SavePlayerState(currentHealth, maxHealth, (int)equippedWeapon, unlockedWeapons);
             }
 
             LastHitMessage = $"Unlocked & Equipped {w}!";
@@ -873,8 +896,70 @@ namespace StealthGame.Player
             }
         }
 
+        private void OnDisable()
+        {
+            if (_hitstopActive)
+            {
+                if (Time.timeScale > 0f) Time.timeScale = 1f;
+                _hitstopActive = false;
+                _hitstopRemaining = 0f;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (_hitstopActive)
+            {
+                if (Time.timeScale > 0f) Time.timeScale = 1f;
+                _hitstopActive = false;
+                _hitstopRemaining = 0f;
+            }
+        }
+
+        private void TriggerHitstop(float duration, float slowScale = 0.08f)
+        {
+            if (Time.timeScale <= 0f || duration <= 0f) return;
+            _hitstopRemaining = Mathf.Max(_hitstopRemaining, duration);
+            _hitstopTargetScale = Mathf.Clamp(slowScale, 0.02f, 0.5f);
+            _hitstopActive = true;
+            Time.timeScale = _hitstopTargetScale;
+        }
+
+        private void UpdateHitstop()
+        {
+            if (!_hitstopActive) return;
+
+            if (Time.timeScale == 0f)
+            {
+                _hitstopActive = false;
+                _hitstopRemaining = 0f;
+                return;
+            }
+
+            _hitstopRemaining -= Time.unscaledDeltaTime;
+            if (_hitstopRemaining <= 0f)
+            {
+                _hitstopActive = false;
+                _hitstopRemaining = 0f;
+                Time.timeScale = 1f;
+            }
+        }
+
+        private static float GetWeaponAudioPitch(WeaponType weapon, int comboStep)
+        {
+            switch (weapon)
+            {
+                case WeaponType.Sword: return comboStep == 3 ? 1.02f : 1.12f;
+                case WeaponType.Spear: return comboStep == 3 ? 1.06f : 0.98f;
+                case WeaponType.Axe: return comboStep == 2 ? 0.70f : 0.76f;
+                default: return 1.0f;
+            }
+        }
+
         private void Update()
         {
+            UpdateHitstop();
+
             if (_animIDSpeed == 0) AssignAnimatorHashes();
             if (_hipsBone == null) CacheHumanoidBones();
 
@@ -1408,7 +1493,11 @@ namespace StealthGame.Player
         {
             if (!IsWeaponUnlocked(target))
             {
-                LastHitMessage = $"{target} is locked! Find it in the rooms first.";
+                LastHitMessage = target == WeaponType.Spear
+                    ? "Spear [2] is locked! Find it in the Dining Room or Kitchen wing."
+                    : (target == WeaponType.Axe
+                        ? "Battle Axe [3] is locked! Find it in the Ballroom wing."
+                        : $"{target} is locked! Find it in the rooms first.");
                 _lastHitMessageTime = Time.time;
                 AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiTickClip, 0.45f);
                 return;
@@ -1527,7 +1616,9 @@ namespace StealthGame.Player
         private void UpdateEnemyDetectionTargetOffset()
         {
             Vector3 offset = IsCrouching ? crouchingDetectionOffset : standingDetectionOffset;
-            float detectionRange = IsCrouching ? 5.0f : 10.0f;
+            float baseRange = IsCrouching ? 5.0f : 10.0f;
+            float bonus = CombatDifficultyProgression.CurrentVisionBonus * (IsCrouching ? 0.5f : 1.0f);
+            float detectionRange = baseRange + bonus;
             var detectors = FindObjectsByType<EnemyDetection>(FindObjectsSortMode.None);
             foreach (var detector in detectors)
             {
@@ -1659,7 +1750,12 @@ namespace StealthGame.Player
                 }
             }
 
-            AudioManager.Instance?.PlayRandomSFX(AudioManager.Instance.swingWhooshClips, 0.55f, randomizePitch: true);
+            float swingVol = equippedWeapon == WeaponType.Axe ? 0.68f : 0.55f;
+            AudioManager.Instance?.PlayRandomSFXWithPitch(
+                AudioManager.Instance.swingWhooshClips,
+                swingVol,
+                GetWeaponAudioPitch(equippedWeapon, _currentComboStep),
+                0.05f);
         }
 
         private int GetBaseComboDamage(WeaponType weapon, int comboStep)
@@ -1782,25 +1878,43 @@ namespace StealthGame.Player
 
                         if (AudioManager.Instance != null)
                         {
+                            float weaponPitch = GetWeaponAudioPitch(equippedWeapon, _currentComboStep);
                             if (isStealthBackstab && AudioManager.Instance.stealthCritHitClip != null)
                             {
-                                AudioManager.Instance.PlaySFX(AudioManager.Instance.stealthCritHitClip, 0.90f);
+                                AudioManager.Instance.PlaySFXWithPitch(AudioManager.Instance.stealthCritHitClip, 0.90f, 0.96f, 0.03f);
                             }
                             else if ((equippedWeapon == WeaponType.Axe || _currentComboStep == 3) &&
                                      AudioManager.Instance.heavyMeleeHitClips != null &&
                                      AudioManager.Instance.heavyMeleeHitClips.Length > 0)
                             {
-                                AudioManager.Instance.PlayRandomSFX(AudioManager.Instance.heavyMeleeHitClips, 0.85f, randomizePitch: true);
+                                AudioManager.Instance.PlayRandomSFXWithPitch(AudioManager.Instance.heavyMeleeHitClips, 0.85f, weaponPitch, 0.05f);
                             }
                             else
                             {
-                                AudioManager.Instance.PlayRandomSFX(AudioManager.Instance.lightMeleeHitClips, 0.80f, randomizePitch: true);
+                                AudioManager.Instance.PlayRandomSFXWithPitch(AudioManager.Instance.lightMeleeHitClips, 0.80f, weaponPitch, 0.05f);
                             }
                         }
 
-                        if (isStealthBackstab) TriggerCameraShake(0.38f, 0.20f);
-                        else if (equippedWeapon == WeaponType.Axe || _currentComboStep == 3) TriggerCameraShake(0.28f, 0.16f);
-                        else TriggerCameraShake(0.14f, 0.09f);
+                        if (isStealthBackstab)
+                        {
+                            TriggerCameraShake(0.38f, 0.20f);
+                            TriggerHitstop(0.075f, 0.06f);
+                        }
+                        else if (equippedWeapon == WeaponType.Axe)
+                        {
+                            TriggerCameraShake(0.30f, 0.17f);
+                            TriggerHitstop(0.060f, 0.08f);
+                        }
+                        else if (_currentComboStep == 3)
+                        {
+                            TriggerCameraShake(0.28f, 0.16f);
+                            TriggerHitstop(0.045f, 0.10f);
+                        }
+                        else
+                        {
+                            TriggerCameraShake(0.14f, 0.09f);
+                            TriggerHitstop(0.025f, 0.15f);
+                        }
 
                         string targetName = (enemy != null ? enemy.name : combatTarget.name).Replace("Enemy_", "");
                         string statusSuffix = combatTarget.IsDead ? " -> DEFEATED!" : $" ({combatTarget.currentHealth}/{combatTarget.maxHealth} HP)";
@@ -1872,33 +1986,25 @@ namespace StealthGame.Player
 
                 AudioManager.Instance?.PlaySFX(AudioManager.Instance.perfectParryClip, 0.90f);
                 TriggerCameraShake(0.35f, 0.18f);
+                TriggerHitstop(0.065f, 0.06f);
                 LastHitMessage = $"PERFECT PARRY on {attackerName}! 0 DMG — Enemy Staggered (1.75x Bonus DMG)!";
                 _lastHitMessageTime = Time.time;
                 return;
             }
 
-            // 3. Damage Scaling (Easy 0.6x vs Hard 1.0x & Block)
-            bool isBoss = attacker != null && attacker.maxHealth >= 500;
-            bool isBrute = attacker != null && attacker.maxHealth >= 250 && attacker.maxHealth < 500;
+            // 3. Damage Scaling (Base * Room Progression * Easy 0.6x / Hard 1.0x * Block)
             int scaledDamage;
             bool blockedHit = parryable && difficultyMode == DifficultyMode.Easy && IsBlocking;
+            float difficultyScale = difficultyMode == DifficultyMode.Easy ? 0.6f : 1.0f;
 
-            if (attacker != null && attacker.isBoss)
+            if (blockedHit)
             {
-                float scale = (difficultyMode == DifficultyMode.Easy ? 0.6f : 1.0f) * (blockedHit ? 0.25f : 1f);
-                scaledDamage = Mathf.Max(1, Mathf.RoundToInt(incomingDamage * scale));
-            }
-            else if (blockedHit)
-            {
-                scaledDamage = isBoss ? 5 : (isBrute ? 4 : 2);
-            }
-            else if (difficultyMode == DifficultyMode.Easy)
-            {
-                scaledDamage = isBoss ? 22 : (isBrute ? 18 : 11);
+                float blockFactor = (attacker != null && attacker.isBoss) ? 0.25f : 0.20f;
+                scaledDamage = Mathf.Max(1, Mathf.RoundToInt(incomingDamage * difficultyScale * blockFactor));
             }
             else
             {
-                scaledDamage = isBoss ? 36 : (isBrute ? 30 : 18);
+                scaledDamage = Mathf.Max(1, Mathf.RoundToInt(incomingDamage * difficultyScale));
             }
 
             // 4. Defense+ Potion
@@ -2055,63 +2161,80 @@ namespace StealthGame.Player
             }
 
             bool isGrounded = firstPersonController.Grounded;
-            float targetSpeed = 0f;
-            if (moveInput != Vector2.zero)
-            {
-                targetSpeed = IsCrouching ? crouchMoveSpeed : (starterInputs.sprint ? normalSprintSpeed : normalWalkSpeed);
-            }
+            float dt = Mathf.Max(0.0001f, Time.deltaTime);
 
-            float speedRate = firstPersonController.SpeedChangeRate;
-            if (targetSpeed > 0.01f)
-            {
-                _animationBlend = Mathf.Lerp(_animationBlend, targetSpeed, Time.deltaTime * speedRate);
-            }
-            else
-            {
-                _animationBlend = Mathf.MoveTowards(_animationBlend, 0f, Time.deltaTime * 28f);
-                if (_animationBlend < 0.15f) _animationBlend = 0f;
-            }
+            Vector3 displacementVel = _hasLastPlanarPosition
+                ? (transform.position - _lastPlanarPosition) / dt
+                : Vector3.zero;
+            displacementVel.y = 0f;
+            _lastPlanarPosition = transform.position;
+            _hasLastPlanarPosition = true;
 
-            float targetMoveX = 0f;
-            float targetMoveZ = 0f;
-            if (moveInput.sqrMagnitude > 0.001f)
+            Vector3 ccVel = characterController != null ? characterController.velocity : Vector3.zero;
+            ccVel.y = 0f;
+
+            Vector3 actualPlanarVel;
+            if (characterController != null)
             {
-                if (isThirdPersonView && firstPersonController.WorldMoveDirection.sqrMagnitude > 0.001f)
+                if (displacementVel.magnitude > normalSprintSpeed * 2.5f)
                 {
-                    Vector3 localMoveDir = transform.InverseTransformDirection(firstPersonController.WorldMoveDirection);
-                    localMoveDir.y = 0f;
-                    if (localMoveDir.sqrMagnitude > 0.001f) localMoveDir.Normalize();
-                    targetMoveX = localMoveDir.x * targetSpeed;
-                    targetMoveZ = localMoveDir.z * targetSpeed;
+                    actualPlanarVel = ccVel;
                 }
                 else
                 {
-                    Vector2 moveDir = moveInput.normalized;
-                    targetMoveX = moveDir.x * targetSpeed;
-                    targetMoveZ = moveDir.y * targetSpeed;
+                    actualPlanarVel = displacementVel.sqrMagnitude <= ccVel.sqrMagnitude ? displacementVel : ccVel;
                 }
-            }
-
-            if (targetSpeed > 0.01f)
-            {
-                _moveXBlend = Mathf.Lerp(_moveXBlend, targetMoveX, Time.deltaTime * speedRate);
-                _moveZBlend = Mathf.Lerp(_moveZBlend, targetMoveZ, Time.deltaTime * speedRate);
             }
             else
             {
-                _moveXBlend = Mathf.MoveTowards(_moveXBlend, 0f, Time.deltaTime * 28f);
-                _moveZBlend = Mathf.MoveTowards(_moveZBlend, 0f, Time.deltaTime * 28f);
+                actualPlanarVel = displacementVel;
             }
 
+            Vector3 localVel = transform.InverseTransformDirection(actualPlanarVel);
+            float actualSpeed = actualPlanarVel.magnitude;
+
+            float targetSpeed = 0f;
+            float targetMoveX = 0f;
+            float targetMoveZ = 0f;
+            if (actualSpeed >= 0.08f && (moveInput.sqrMagnitude >= 0.0001f || actualSpeed >= 0.15f))
+            {
+                targetSpeed = actualSpeed;
+                targetMoveX = localVel.x;
+                targetMoveZ = localVel.z;
+            }
+
+            if (targetSpeed > 0.05f)
+            {
+                float lerpStep = dt * 16f;
+                _animationBlend = Mathf.Lerp(_animationBlend, targetSpeed, lerpStep);
+                _moveXBlend = Mathf.Lerp(_moveXBlend, targetMoveX, lerpStep);
+                _moveZBlend = Mathf.Lerp(_moveZBlend, targetMoveZ, lerpStep);
+            }
+            else
+            {
+                float stopStep = dt * 32f;
+                _animationBlend = Mathf.MoveTowards(_animationBlend, 0f, stopStep);
+                _moveXBlend = Mathf.MoveTowards(_moveXBlend, 0f, stopStep);
+                _moveZBlend = Mathf.MoveTowards(_moveZBlend, 0f, stopStep);
+            }
+
+            if (_animationBlend < 0.05f) _animationBlend = 0f;
             if (Mathf.Abs(_moveXBlend) < 0.05f) _moveXBlend = 0f;
             if (Mathf.Abs(_moveZBlend) < 0.05f) _moveZBlend = 0f;
 
-            float inputMagnitude = (starterInputs.analogMovement && moveInput != Vector2.zero) ? Mathf.Max(0.5f, moveInput.magnitude) : 1f;
+            float motionSpeed = 1.0f;
+            if (_animationBlend >= 0.10f)
+            {
+                float refSpeed = IsCrouching
+                    ? crouchMoveSpeed
+                    : (starterInputs.sprint ? normalSprintSpeed : normalWalkSpeed);
+                motionSpeed = Mathf.Clamp(_animationBlend / Mathf.Max(0.1f, refSpeed), 0.85f, 1.15f);
+            }
 
             characterAnimator.SetFloat(_animIDSpeed, _animationBlend);
             characterAnimator.SetFloat(_animIDMoveX, _moveXBlend);
             characterAnimator.SetFloat(_animIDMoveZ, _moveZBlend);
-            characterAnimator.SetFloat(_animIDMotionSpeed, inputMagnitude);
+            characterAnimator.SetFloat(_animIDMotionSpeed, motionSpeed);
             characterAnimator.SetBool(_animIDGrounded, isGrounded);
             characterAnimator.SetBool(_animIDIsCrouching, IsCrouching);
             characterAnimator.SetBool(_animIDIsBlocking, IsBlocking);
@@ -2147,7 +2270,7 @@ namespace StealthGame.Player
         private void UpdateFootstepAudio()
         {
             if (firstPersonController == null || !firstPersonController.Grounded || starterInputs == null) return;
-            if (AudioManager.Instance == null || starterInputs.move == Vector2.zero ||
+            if (AudioManager.Instance == null || starterInputs.move == Vector2.zero || _animationBlend <= 0.25f ||
                 AudioManager.Instance.footstepClips == null || AudioManager.Instance.footstepClips.Length == 0)
             {
                 _stepCycleTimer = 0f;
@@ -2206,10 +2329,18 @@ namespace StealthGame.Player
                 }
 
                 Vector3 hipsLocal = characterModelRoot.InverseTransformPoint(_hipsBone.position);
-                hipsLocal.x = 0f;
-                hipsLocal.z = 0f;
-                float minHipsY = IsCrouching ? 0.52f : 0.84f;
-                hipsLocal.y = Mathf.Clamp(hipsLocal.y, minHipsY, 0.94f);
+                Vector2 hipsXZ = new Vector2(hipsLocal.x, hipsLocal.z);
+                if (hipsXZ.magnitude > 0.06f)
+                {
+                    hipsXZ = hipsXZ.normalized * 0.06f;
+                    hipsLocal.x = hipsXZ.x;
+                    hipsLocal.z = hipsXZ.y;
+                }
+                if (firstPersonController == null || firstPersonController.Grounded)
+                {
+                    float minHipsY = IsCrouching ? 0.50f : 0.82f;
+                    hipsLocal.y = Mathf.Clamp(hipsLocal.y, minHipsY, 0.98f);
+                }
                 _hipsBone.position = characterModelRoot.TransformPoint(hipsLocal);
             }
 
