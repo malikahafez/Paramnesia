@@ -326,4 +326,26 @@ public class GameProgressManager : MonoBehaviour
 
         PlayerPrefs.Save();
     }
+#if UNITY_EDITOR
+    [UnityEditor.MenuItem("Debug/Clear Saved Game Progress")]
+    private static void EditorClearSavedProgress()
+    {
+        if (Instance != null)
+        {
+            Instance.ResetAllProgress();
+        }
+        else
+        {
+            PlayerPrefs.DeleteAll();
+            PlayerPrefs.Save();
+        }
+
+        if (TutorialManager.Instance != null)
+        {
+            TutorialManager.Instance.ResetAllTutorials();
+        }
+
+        Debug.Log("[Debug] Cleared all saved game progress, tutorials, and cutscenes.");
+    }
+#endif
 }
