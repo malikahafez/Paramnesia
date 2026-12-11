@@ -53,14 +53,9 @@ public class OptionsMenuUI : MonoBehaviour
             subtitlesToggle.onValueChanged.AddListener(OnSubtitlesToggled);
         }
 
-        if (showControlsButton != null)
-            showControlsButton.onClick.AddListener(OpenControlsPanel);
-
-        if (closeControlsButton != null)
-            closeControlsButton.onClick.AddListener(CloseControlsPanel);
-
-        if (closeOptionsButton != null)
-            closeOptionsButton.onClick.AddListener(CloseOptionsMenu);
+        if (showControlsButton != null) showControlsButton.onClick.AddListener(OpenControlsPanel);
+        if (closeControlsButton != null) closeControlsButton.onClick.AddListener(CloseControlsPanel);
+        if (closeOptionsButton != null) closeOptionsButton.onClick.AddListener(CloseOptionsMenu);
 
         PopulateDefaultControlsText();
     }
@@ -133,12 +128,12 @@ public class OptionsMenuUI : MonoBehaviour
     private void OnSubtitlesToggled(bool isOn)
     {
         GameSettingsManager.Instance?.SetSubtitlesEnabled(isOn);
+        CutsceneManager.Instance?.ApplySubtitleVisibility();
     }
 
     private void UpdatePercentText(TextMeshProUGUI label, float normalizedValue)
     {
-        if (label != null)
-            label.text = Mathf.RoundToInt(normalizedValue * 100f) + "%";
+        if (label != null) label.text = Mathf.RoundToInt(normalizedValue * 100f) + "%";
     }
 
     private void PopulateDefaultControlsText()
@@ -148,13 +143,17 @@ public class OptionsMenuUI : MonoBehaviour
         controlsReminderText.text =
             "<b>MOVEMENT & CAMERA</b>\n" +
             "• <b>WASD / Arrow Keys:</b> Move\n" +
+            "• <b>Shift:</b> Sprint\n" +
             "• <b>Spacebar:</b> Jump\n" +
             "• <b>C:</b> Crouch (Stealth)\n" +
             "• <b>V:</b> Toggle 1st / 3rd Person View\n\n" +
-            "<b>COMBAT & INTERACTION</b>\n" +
-            "• <b>Left Click (LMB):</b> Melee Attack / Combo\n" +
+            "<b>COMBAT, ITEMS & INTERACTION</b>\n" +
+            "• <b>Left Click (LMB):</b> Attack\n" +
             "• <b>Right Click (RMB):</b> Parry / Block (Easy Mode)\n" +
-            "• <b>E:</b> Interact with Doors, NPCs & Use Selected Item\n" +
+            "• <b>C + LMB (Behind Enemy):</b> Stealth Kill (Easy Mode)\n" +
+            "• <b>1 / 2 / 3 or Scroll Wheel:</b> Switch Weapon\n" +
+            "• <b>Tab / R:</b> Switch Potion / Use Potion\n" +
+            "• <b>E:</b> Interact or Open Doors\n" +
             "• <b>I:</b> Open / Close Inventory\n" +
             "• <b>ESC:</b> Pause Menu";
     }

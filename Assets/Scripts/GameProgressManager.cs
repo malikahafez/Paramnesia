@@ -100,6 +100,7 @@ public class GameProgressManager : MonoBehaviour
             PlayerInventory.Instance.ResetInventory();
         }
         TutorialManager.Instance?.ResetAllTutorials();
+        CutsceneManager.ResetAllCutscenes();
         NotifyProgressChanged();
         ClearDiskSave();
         Debug.Log("[GameProgressManager] All story, quest, room, and inventory states reset.");
