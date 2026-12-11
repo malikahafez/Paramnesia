@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 namespace StealthGame
@@ -41,6 +42,9 @@ namespace StealthGame
         Light moon;
         float baseMoonIntensity;
         readonly Dictionary<Light, float> baseRanges = new Dictionary<Light, float>();
+        Volume gradeVolume;
+        ColorAdjustments gradeColor;
+        WhiteBalance gradeBalance;
         const float MinShadowLightRange = 3f; // smaller lights are candles sitting inside their holder's mesh: a shadow would black it out
         readonly List<(Light source, Light bounce, float factor)> bounces = new List<(Light, Light, float)>();
 
@@ -70,7 +74,7 @@ namespace StealthGame
 
         void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if (mode == LoadSceneMode.Single) { managed.Clear(); candidates.Clear(); bounces.Clear(); baseRanges.Clear(); bounceRoot = null; }
+            if (mode == LoadSceneMode.Single) { managed.Clear(); candidates.Clear(); bounces.Clear(); baseRanges.Clear(); bounceRoot = null; gradeVolume = null; }
             foreach (var root in scene.GetRootGameObjects())
                 foreach (var light in root.GetComponentsInChildren<Light>(true))
                     if ((light.type == LightType.Point || light.type == LightType.Spot) && light.shadows == LightShadows.None
@@ -106,8 +110,8 @@ namespace StealthGame
             if (mood != null && mood.fixedAmbient)
             {
                 ambient = new SphericalHarmonicsL2();
-                ambient.AddAmbientLight(mood.ambientColor.linear);
-                ambient.AddDirectionalLight(Vector3.down, mood.floorBounce.linear, 1f);
+                ambient.AddAmbientLight(mood.ambientColor.linear * mood.ambientIntensity);
+                ambient.AddDirectionalLight(Vector3.down, mood.floorBounce.linear * mood.ambientIntensity, 1f);
             }
             else if (mood != null)
                 for (int channel = 0; channel < 3; channel++)
@@ -120,6 +124,7 @@ namespace StealthGame
             if (mood != null && bounceRoot == null && (mood.bounceStrength > 0f || mood.moonBounce > 0f || mood.windowGlow > 0f)) CreateFakeGI(mood);
             UpdateBounces();
             RenderSettings.reflectionIntensity = mood != null ? baseReflection * mood.reflectionScale : baseReflection;
+            ApplyGrade(mood);
             bool fog = mood != null && mood.fog;
             RenderSettings.fog = fog || baseFog;
             RenderSettings.fogMode = fog ? FogMode.ExponentialSquared : baseFogMode;
@@ -300,6 +305,32 @@ namespace StealthGame
 
         // The lights whose reach comes closest to the camera get shadows. Lights already shadowed count as a little closer,
         // so two lights at similar distances don't swap back and forth.
+        // A per-room colour grade on top of the shared post-processing profile, e.g. to pull a red cast out of the Dining
+        // Room without changing the other rooms. Only the values a room sets are overridden.
+        void ApplyGrade(LightingMoods.SceneMood mood)
+        {
+            bool on = mood != null && mood.grade;
+            if (on && gradeVolume == null)
+            {
+                var go = new GameObject("Room Grade");
+                SceneManager.MoveGameObjectToScene(go, moodScene);
+                gradeVolume = go.AddComponent<Volume>();
+                gradeVolume.isGlobal = true;
+                gradeVolume.priority = 50f; // above the scene's own volumes
+                var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+                gradeColor = profile.Add<ColorAdjustments>();
+                gradeBalance = profile.Add<WhiteBalance>();
+                gradeVolume.sharedProfile = profile;
+            }
+            if (gradeVolume == null) return;
+            gradeVolume.enabled = on;
+            if (!on) return;
+            gradeColor.postExposure.Override(mood.exposure);
+            gradeColor.saturation.Override(mood.saturation);
+            gradeColor.contrast.Override(mood.contrast);
+            gradeBalance.temperature.Override(mood.temperature);
+        }
+
         void PickShadowedLights()
         {
             var cam = ActiveCamera();
@@ -342,7 +373,12 @@ namespace StealthGame
                 var light = pair.Key;
                 if (light == null) { scratch.Add(light); continue; }
                 light.shadowStrength = Mathf.MoveTowards(light.shadowStrength, pair.Value ? 1f : 0f, step);
-                if (!pair.Value && light.shadowStrength <= 0f) { light.shadows = LightShadows.None; light.shadowStrength = 1f; scratch.Add(light); }
+                if (!pair.Value && light.shadowStrength <= 0f)
+                {
+                    light.shadows = LightShadows.None;
+                    light.shadowStrength = 1f;
+                    scratch.Add(light);
+                }
             }
             foreach (var light in scratch) managed.Remove(light);
         }

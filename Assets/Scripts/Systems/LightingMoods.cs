@@ -22,6 +22,8 @@ namespace StealthGame
             public Color ambientColor = new Color(0.34f, 0.29f, 0.27f);
             [Tooltip("Extra light from below, as if bounced off the lit floor and rugs onto faces and the undersides of things (fixed ambient only).")]
             public Color floorBounce = new Color(0.30f, 0.20f, 0.12f);
+            [Tooltip("Multiplies the fixed ambient and floor bounce, so rooms keep their hue while the whole manor gets brighter or darker together.")]
+            [Range(0f, 4f)] public float ambientIntensity = 1f;
             [Tooltip("Multiplies the sky's ambient light when fixed ambient is off.")]
             [Range(0f, 1.5f)] public float ambientScale = 1f;
             [Tooltip("Tints the sky's ambient light when fixed ambient is off.")]
@@ -46,6 +48,18 @@ namespace StealthGame
             [Range(0f, 2f)] public float moonBounce;
             [Tooltip("Soft cool light just inside windows and curtains, as if the night sky glows through them. 0 = off.")]
             [Range(0f, 2f)] public float windowGlow;
+
+            [Header("Colour grade")]
+            [Tooltip("Adds a room-only grade on top of the shared post-processing profile.")]
+            public bool grade;
+            [Tooltip("Brightness in stops (0.3 = about 23% brighter).")]
+            [Range(-1f, 1f)] public float exposure;
+            [Tooltip("Absolute saturation for this room; the shared profile uses +6.")]
+            [Range(-50f, 30f)] public float saturation = 6f;
+            [Tooltip("Absolute contrast for this room; the shared profile uses +12, which crushes dark interiors to black.")]
+            [Range(-30f, 30f)] public float contrast = 12f;
+            [Tooltip("White balance: negative is cooler (cancels a warm or red cast), positive is warmer.")]
+            [Range(-30f, 30f)] public float temperature;
 
             [Header("Shadows and fog")]
             [Tooltip("Nearby lights given shadows in this room; -1 uses the default below. Rooms lit by many overlapping lights need more, or each light fills in the others' shadows.")]
@@ -86,8 +100,15 @@ namespace StealthGame
             }
             // Outdoor lights reach 15-20 m over dense props, so each shadow costs more: 4 instead of 6.
             void Outdoor(string name, float density) => moods.scenes.Add(new SceneMood { sceneName = name, ambientScale = 0.85f, reflectionScale = 1f, fog = true, fogColor = night, fogDensity = density, shadowedLights = 4 });
+            Manor("Level 1 Base", new Color(0.34f, 0.30f, 0.28f), new Color(0.30f, 0.20f, 0.12f));
             Manor("Level 1 Hub", new Color(0.34f, 0.30f, 0.28f), new Color(0.30f, 0.20f, 0.12f));
-            Manor("DiningRoom_Scene", new Color(0.35f, 0.28f, 0.26f), new Color(0.31f, 0.19f, 0.13f)); // red walls, candle-lit
+            // The red walls already make the room red; a red ambient on top turned it murky. A near-neutral, slightly stronger
+            // ambient, cool light from the windows, a cooler white balance and a touch of exposure keep the red rich but
+            // readable without lifting it to the flat look of the old sky ambient.
+            var dining = Manor("DiningRoom_Scene", new Color(0.32f, 0.31f, 0.31f), new Color(0.28f, 0.21f, 0.15f));
+            dining.windowGlow = 0.6f;
+            dining.ambientIntensity = 1.4f;
+            dining.grade = true; dining.exposure = 0.3f; dining.contrast = 10f; dining.saturation = -4f; dining.temperature = -8f;
             Manor("Kitchen_Scene", new Color(0.35f, 0.30f, 0.26f), new Color(0.30f, 0.21f, 0.12f));
             // The hall is lit by the moon through its tall windows and curtains as much as by its chandeliers.
             var ballroom = Manor("Ballroom_Scene", new Color(0.28f, 0.29f, 0.36f), new Color(0.30f, 0.22f, 0.14f));

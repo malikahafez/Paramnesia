@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: LightingMoods
   m_EditorClassIdentifier: Assembly-CSharp::StealthGame.LightingMoods
   scenes:
-  - sceneName: Level 1 Hub
+  - sceneName: Level 1 Base
     fixedAmbient: 1
     ambientColor: {r: 0.34, g: 0.3, b: 0.28, a: 1}
     floorBounce: {r: 0.3, g: 0.2, b: 0.12, a: 1}
+    ambientIntensity: 1
     ambientScale: 1
     ambientTint: {r: 1, g: 1, b: 1, a: 1}
     reflectionScale: 0.35
@@ -26,14 +27,43 @@ MonoBehaviour:
     moonScale: 1
     moonBounce: 0
     windowGlow: 0.25
+    grade: 0
+    exposure: 0
+    saturation: 6
+    contrast: 12
+    temperature: 0
+    shadowedLights: -1
+    fog: 0
+    fogColor: {r: 0.12, g: 0.12, b: 0.18, a: 1}
+    fogDensity: 0.02
+  - sceneName: Level 1 Hub
+    fixedAmbient: 1
+    ambientColor: {r: 0.34, g: 0.3, b: 0.28, a: 1}
+    floorBounce: {r: 0.3, g: 0.2, b: 0.12, a: 1}
+    ambientIntensity: 1
+    ambientScale: 1
+    ambientTint: {r: 1, g: 1, b: 1, a: 1}
+    reflectionScale: 0.35
+    lampReach: 4
+    bounceStrength: 0.35
+    bounceTint: {r: 1, g: 0.72, b: 0.5, a: 1}
+    moonScale: 1
+    moonBounce: 0
+    windowGlow: 0.25
+    grade: 0
+    exposure: 0
+    saturation: 6
+    contrast: 12
+    temperature: 0
     shadowedLights: -1
     fog: 0
     fogColor: {r: 0.12, g: 0.12, b: 0.18, a: 1}
     fogDensity: 0.02
   - sceneName: DiningRoom_Scene
     fixedAmbient: 1
-    ambientColor: {r: 0.35, g: 0.28, b: 0.26, a: 1}
-    floorBounce: {r: 0.31, g: 0.19, b: 0.13, a: 1}
+    ambientColor: {r: 0.32, g: 0.31, b: 0.31, a: 1}
+    floorBounce: {r: 0.28, g: 0.21, b: 0.15, a: 1}
+    ambientIntensity: 1.4
     ambientScale: 1
     ambientTint: {r: 1, g: 1, b: 1, a: 1}
     reflectionScale: 0.35
@@ -42,7 +72,12 @@ MonoBehaviour:
     bounceTint: {r: 1, g: 0.72, b: 0.5, a: 1}
     moonScale: 1
     moonBounce: 0
-    windowGlow: 0.25
+    windowGlow: 0.6
+    grade: 1
+    exposure: 0.3
+    saturation: -4
+    contrast: 10
+    temperature: -8
     shadowedLights: -1
     fog: 0
     fogColor: {r: 0.12, g: 0.12, b: 0.18, a: 1}
@@ -51,6 +86,7 @@ MonoBehaviour:
     fixedAmbient: 1
     ambientColor: {r: 0.35, g: 0.3, b: 0.26, a: 1}
     floorBounce: {r: 0.3, g: 0.21, b: 0.12, a: 1}
+    ambientIntensity: 1
     ambientScale: 1
     ambientTint: {r: 1, g: 1, b: 1, a: 1}
     reflectionScale: 0.35
@@ -60,6 +96,11 @@ MonoBehaviour:
     moonScale: 1
     moonBounce: 0
     windowGlow: 0.25
+    grade: 0
+    exposure: 0
+    saturation: 6
+    contrast: 12
+    temperature: 0
     shadowedLights: -1
     fog: 0
     fogColor: {r: 0.12, g: 0.12, b: 0.18, a: 1}
@@ -68,6 +109,7 @@ MonoBehaviour:
     fixedAmbient: 1
     ambientColor: {r: 0.28, g: 0.29, b: 0.36, a: 1}
     floorBounce: {r: 0.3, g: 0.22, b: 0.14, a: 1}
+    ambientIntensity: 1
     ambientScale: 1
     ambientTint: {r: 1, g: 1, b: 1, a: 1}
     reflectionScale: 0.35
@@ -77,6 +119,11 @@ MonoBehaviour:
     moonScale: 1.6
     moonBounce: 1.5
     windowGlow: 0.5
+    grade: 0
+    exposure: 0
+    saturation: 6
+    contrast: 12
+    temperature: 0
     shadowedLights: -1
     fog: 0
     fogColor: {r: 0.12, g: 0.12, b: 0.18, a: 1}
@@ -85,6 +132,7 @@ MonoBehaviour:
     fixedAmbient: 1
     ambientColor: {r: 0.3, g: 0.28, b: 0.36, a: 1}
     floorBounce: {r: 0.26, g: 0.18, b: 0.12, a: 1}
+    ambientIntensity: 1
     ambientScale: 1
     ambientTint: {r: 1, g: 1, b: 1, a: 1}
     reflectionScale: 0.35
@@ -94,6 +142,11 @@ MonoBehaviour:
     moonScale: 1
     moonBounce: 0
     windowGlow: 0.25
+    grade: 0
+    exposure: 0
+    saturation: 6
+    contrast: 12
+    temperature: 0
     shadowedLights: -1
     fog: 0
     fogColor: {r: 0.12, g: 0.12, b: 0.18, a: 1}
@@ -102,6 +155,7 @@ MonoBehaviour:
     fixedAmbient: 0
     ambientColor: {r: 0.34, g: 0.29, b: 0.27, a: 1}
     floorBounce: {r: 0.3, g: 0.2, b: 0.12, a: 1}
+    ambientIntensity: 1
     ambientScale: 0.85
     ambientTint: {r: 1, g: 1, b: 1, a: 1}
     reflectionScale: 1
@@ -111,6 +165,11 @@ MonoBehaviour:
     moonScale: 1
     moonBounce: 0
     windowGlow: 0
+    grade: 0
+    exposure: 0
+    saturation: 6
+    contrast: 12
+    temperature: 0
     shadowedLights: 4
     fog: 1
     fogColor: {r: 0.1, g: 0.1, b: 0.16, a: 1}
@@ -119,6 +178,7 @@ MonoBehaviour:
     fixedAmbient: 0
     ambientColor: {r: 0.34, g: 0.29, b: 0.27, a: 1}
     floorBounce: {r: 0.3, g: 0.2, b: 0.12, a: 1}
+    ambientIntensity: 1
     ambientScale: 0.85
     ambientTint: {r: 1, g: 1, b: 1, a: 1}
     reflectionScale: 1
@@ -128,6 +188,11 @@ MonoBehaviour:
     moonScale: 1
     moonBounce: 0
     windowGlow: 0
+    grade: 0
+    exposure: 0
+    saturation: 6
+    contrast: 12
+    temperature: 0
     shadowedLights: 4
     fog: 1
     fogColor: {r: 0.1, g: 0.1, b: 0.16, a: 1}
@@ -136,6 +201,7 @@ MonoBehaviour:
     fixedAmbient: 0
     ambientColor: {r: 0.34, g: 0.29, b: 0.27, a: 1}
     floorBounce: {r: 0.3, g: 0.2, b: 0.12, a: 1}
+    ambientIntensity: 1
     ambientScale: 0.85
     ambientTint: {r: 1, g: 1, b: 1, a: 1}
     reflectionScale: 1
@@ -145,6 +211,11 @@ MonoBehaviour:
     moonScale: 1
     moonBounce: 0
     windowGlow: 0
+    grade: 0
+    exposure: 0
+    saturation: 6
+    contrast: 12
+    temperature: 0
     shadowedLights: 4
     fog: 1
     fogColor: {r: 0.1, g: 0.1, b: 0.16, a: 1}
@@ -153,6 +224,7 @@ MonoBehaviour:
     fixedAmbient: 0
     ambientColor: {r: 0.34, g: 0.29, b: 0.27, a: 1}
     floorBounce: {r: 0.3, g: 0.2, b: 0.12, a: 1}
+    ambientIntensity: 1
     ambientScale: 0.85
     ambientTint: {r: 1, g: 1, b: 1, a: 1}
     reflectionScale: 1
@@ -162,6 +234,11 @@ MonoBehaviour:
     moonScale: 1
     moonBounce: 0
     windowGlow: 0
+    grade: 0
+    exposure: 0
+    saturation: 6
+    contrast: 12
+    temperature: 0
     shadowedLights: 4
     fog: 1
     fogColor: {r: 0.1, g: 0.1, b: 0.16, a: 1}
