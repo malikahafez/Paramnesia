@@ -1,5 +1,7 @@
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using StealthGame;
 
 public class PauseMenuManager : MonoBehaviour
 {
@@ -11,10 +13,20 @@ public class PauseMenuManager : MonoBehaviour
     [SerializeField] private string mainMenuSceneName = "MainMenuScene";
     [Header("Options Menu")]
     [SerializeField] private OptionsMenuUI optionsMenuUI;
+    // Add these fields to your PauseMenu script:
+    [Header("Return to Level Hub")]
+    [SerializeField] private Button backToHubButton;
+    [SerializeField] private string level1HubSceneName = "Level 1 Hub"; // Exact scene name for Level 1 Hub
+    [SerializeField] private string level2HubSceneName = "Level 2 Base";  // Exact scene name for Level 2 Hub
     private bool isPaused = false;
 
     private void Start()
     {
+        if (backToHubButton != null)
+        {
+            backToHubButton.onClick.RemoveAllListeners();
+            backToHubButton.onClick.AddListener(ReturnToLevelHub);
+        }
         if (pauseMenuCanvas != null) pauseMenuCanvas.SetActive(false);
         Time.timeScale = 1f;
     }
@@ -39,6 +51,7 @@ public class PauseMenuManager : MonoBehaviour
     public void ResumeGame()
     {
         if (pauseMenuCanvas != null) pauseMenuCanvas.SetActive(false);
+        EnemyCombatTarget.HideAllHealthBars = false;
         Time.timeScale = 1f;
         isPaused = false;
         Cursor.lockState = CursorLockMode.Locked;
@@ -48,6 +61,8 @@ public class PauseMenuManager : MonoBehaviour
     private void PauseGame()
     {
         if (pauseMenuCanvas != null) pauseMenuCanvas.SetActive(true);
+        UpdateBackToHubButtonVisibility();
+        EnemyCombatTarget.HideAllHealthBars = true;
         Time.timeScale = 0f;
         isPaused = true;
         Cursor.lockState = CursorLockMode.None;
@@ -74,5 +89,31 @@ public class PauseMenuManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(mainMenuSceneName);
+    }
+    private void UpdateBackToHubButtonVisibility()
+    {
+        if (backToHubButton == null) return;
+
+        // RoomController exists one-per-room scene, and is absent in Hubs and Main Menu
+        bool isInRoom = FindFirstObjectByType<RoomController>() != null;
+        backToHubButton.gameObject.SetActive(isInRoom);
+    }
+    public void ReturnToLevelHub()
+    {
+        AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiClickClip);
+
+        // Unpause time and reset cursor state before leaving the room
+        Time.timeScale = 1f;
+
+        int level = GameProgressManager.Instance != null ? GameProgressManager.Instance.currentLevel : 1;
+        string targetHubScene = (level == 2) ? level2HubSceneName : level1HubSceneName;
+
+        if (string.IsNullOrEmpty(targetHubScene))
+        {
+            Debug.LogWarning("[PauseMenu] Target Hub scene name is empty! Check Inspector fields.");
+            return;
+        }
+
+        SceneManager.LoadScene(targetHubScene);
     }
 }

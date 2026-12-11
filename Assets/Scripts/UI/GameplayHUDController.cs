@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using StealthGame.Player;
+using StealthGame;
 
 public class GameplayHUDController : MonoBehaviour
 {
@@ -57,6 +58,13 @@ public class GameplayHUDController : MonoBehaviour
     private float _defenseBuffRemaining;
     private float _invulnBuffRemaining;
     private int[] _lastKnownInventoryPotions = new int[4];
+
+    // Last values written to the HUD. Text is only rebuilt when one of these changes,
+    // so the HUD no longer allocates new strings every frame (less GC churn).
+    private int _shownHealth = int.MinValue;
+    private int _shownPotionCount = int.MinValue;
+    private int _shownWeapon = -1;
+    private int _shownWeaponUnlocked = -1;
 
     private void Start()
     {
@@ -131,19 +139,23 @@ public class GameplayHUDController : MonoBehaviour
             healthSlider.maxValue = player.MaxHealth;
             healthSlider.value = player.CurrentHealth;
         }
-        if (healthText != null)
+        int health = Mathf.CeilToInt(player.CurrentHealth);
+        if (healthText != null && health != _shownHealth)
         {
-            healthText.text = $"{Mathf.CeilToInt(player.CurrentHealth)}";
+            _shownHealth = health;
+            healthText.text = health.ToString();
         }
 
         // 2. Combat Status / Hit Message & Buff Text
+        // ActiveBuffStatusText builds a new string on every call, so read it once per frame.
+        string buffStatus = player.ActiveBuffStatusText;
         if (combatFeedbackText != null)
         {
             combatFeedbackText.text = player.LastHitMessage;
         }
         if (activeBuffText != null)
         {
-            activeBuffText.text = player.ActiveBuffStatusText;
+            activeBuffText.text = buffStatus;
         }
         if (deathScreenPanel != null)
         {
@@ -151,6 +163,7 @@ public class GameplayHUDController : MonoBehaviour
             if (deathScreenPanel.activeSelf != shouldShow)
             {
                 deathScreenPanel.SetActive(shouldShow);
+                EnemyCombatTarget.HideAllHealthBars = shouldShow;
             }
 
             if (shouldShow && deathScreenCanvasGroup != null)
@@ -163,7 +176,7 @@ public class GameplayHUDController : MonoBehaviour
         UpdateActiveWeaponUI();
 
         // 4. Tick local buff timers & Update Active Potion UI
-        TickAndSyncBuffTimers();
+        TickAndSyncBuffTimers(buffStatus);
         UpdateActivePotionUI();
     }
 
@@ -172,8 +185,11 @@ public class GameplayHUDController : MonoBehaviour
         var currentWeapon = player.equippedWeapon;
         bool isUnlocked = player.IsWeaponUnlocked(currentWeapon);
 
-        if (equippedWeaponText != null)
+        if (equippedWeaponText != null &&
+            ((int)currentWeapon != _shownWeapon || (isUnlocked ? 1 : 0) != _shownWeaponUnlocked))
         {
+            _shownWeapon = (int)currentWeapon;
+            _shownWeaponUnlocked = isUnlocked ? 1 : 0;
             equippedWeaponText.text = isUnlocked ? currentWeapon.ToString() : $"{currentWeapon} (Locked)";
         }
 
@@ -242,13 +258,12 @@ public class GameplayHUDController : MonoBehaviour
         RefreshCollectibleCounts();
     }
 
-    private void TickAndSyncBuffTimers()
+    private void TickAndSyncBuffTimers(string status)
     {
         if (_attackBuffRemaining > 0f) _attackBuffRemaining = Mathf.Max(0f, _attackBuffRemaining - Time.deltaTime);
         if (_defenseBuffRemaining > 0f) _defenseBuffRemaining = Mathf.Max(0f, _defenseBuffRemaining - Time.deltaTime);
         if (_invulnBuffRemaining > 0f) _invulnBuffRemaining = Mathf.Max(0f, _invulnBuffRemaining - Time.deltaTime);
 
-        string status = player.ActiveBuffStatusText;
         if (string.IsNullOrEmpty(status))
         {
             _attackBuffRemaining = 0f;
@@ -297,8 +312,9 @@ public class GameplayHUDController : MonoBehaviour
             if (invCount > count) count = invCount;
         }
 
-        if (activePotionCountText != null)
+        if (activePotionCountText != null && count != _shownPotionCount)
         {
+            _shownPotionCount = count;
             activePotionCountText.text = $"x{count}";
         }
 

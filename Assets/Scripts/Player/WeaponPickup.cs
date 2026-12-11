@@ -15,6 +15,7 @@ namespace StealthGame.Player
         private float _baseY;
         private bool _collected;
         private Transform _playerTransform;
+        private PlayerCharacterController _playerController;
         private bool _playerInRange;
 
         private void Start()
@@ -69,8 +70,13 @@ namespace StealthGame.Player
 
             if (_playerTransform == null)
             {
+                // Look the player up once and cache it, instead of a tag search + GetComponent every frame.
                 var pObj = GameObject.FindGameObjectWithTag("Player");
-                if (pObj != null) _playerTransform = pObj.transform;
+                if (pObj != null)
+                {
+                    _playerTransform = pObj.transform;
+                    _playerController = pObj.GetComponent<PlayerCharacterController>();
+                }
             }
 
             if (_playerTransform != null)
@@ -78,7 +84,7 @@ namespace StealthGame.Player
                 float dist = Vector3.Distance(_playerTransform.position + Vector3.up * 0.9f, transform.position);
                 _playerInRange = dist <= 2.4f;
 
-                var pcc = _playerTransform.GetComponent<PlayerCharacterController>();
+                var pcc = _playerController;
                 if (pcc != null && !pcc.IsDead)
                 {
                     if ((_playerInRange && Input.GetKeyDown(KeyCode.E)) || (autoPickupOnTouch && dist <= 1.25f))

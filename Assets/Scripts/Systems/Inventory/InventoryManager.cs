@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using StealthGame;
 
 public class InventoryManager : MonoBehaviour
 {
@@ -87,8 +88,9 @@ public class InventoryManager : MonoBehaviour
         if (inventoryCanvasPanel != null)
         {
             inventoryCanvasPanel.SetActive(isOpen);
-        }
+            EnemyCombatTarget.HideAllHealthBars = isOpen;
 
+        }
         Time.timeScale = isOpen ? 0f : 1f;
         Cursor.lockState = isOpen ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = isOpen;
