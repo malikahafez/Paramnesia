@@ -56,6 +56,19 @@ public class PlayerInventory : MonoBehaviour
 
         Debug.Log($"Collected {amount} of {type}. Total: {updated}");
         OnCollectibleChangedEvent?.Invoke(type, updated);
+        // Trigger relevant tutorials the first time the player obtains drops or a potion
+        if (TutorialManager.Instance != null)
+        {
+            if (type == CollectibleType.Bone || type == CollectibleType.Slime || type == CollectibleType.Heart)
+            {
+                TutorialManager.Instance.TriggerTutorial(TutorialID.CollectiblesAndShop);
+                TutorialManager.Instance.TriggerTutorial(TutorialID.InventoryViewer);
+            }
+            else if (IsPotion(type))
+            {
+                TutorialManager.Instance.TriggerTutorial(TutorialID.PotionsUsage);
+            }
+        }
     }
 
     // Check how many the player owns
