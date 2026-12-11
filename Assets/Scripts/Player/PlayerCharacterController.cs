@@ -1494,7 +1494,7 @@ namespace StealthGame.Player
             if (!IsWeaponUnlocked(target))
             {
                 LastHitMessage = target == WeaponType.Spear
-                    ? "Spear [2] is locked! Find it in the Dining Room or Kitchen wing."
+                    ? "Spear [2] is locked! Find it in the Dining Room wing."
                     : (target == WeaponType.Axe
                         ? "Battle Axe [3] is locked! Find it in the Ballroom wing."
                         : $"{target} is locked! Find it in the rooms first.");
