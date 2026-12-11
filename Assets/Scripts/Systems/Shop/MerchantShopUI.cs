@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using TMPro;
+using StealthGame;
 
 public class MerchantShopUI : MonoBehaviour
 {
@@ -40,6 +41,7 @@ public class MerchantShopUI : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        EnemyCombatTarget.HideAllHealthBars = true;
 
         if (merchantFeedbackText != null)
         {
@@ -56,6 +58,7 @@ public class MerchantShopUI : MonoBehaviour
 
     private void OnDisable()
     {
+        EnemyCombatTarget.HideAllHealthBars = false;
         if (PlayerInventory.Instance != null)
         {
             PlayerInventory.Instance.OnCollectibleChangedEvent -= OnCollectibleChanged;

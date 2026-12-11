@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using StealthGame.Player;
+using StealthGame;
 
 public class GameplayHUDController : MonoBehaviour
 {
@@ -162,6 +163,7 @@ public class GameplayHUDController : MonoBehaviour
             if (deathScreenPanel.activeSelf != shouldShow)
             {
                 deathScreenPanel.SetActive(shouldShow);
+                EnemyCombatTarget.HideAllHealthBars = shouldShow;
             }
 
             if (shouldShow && deathScreenCanvasGroup != null)

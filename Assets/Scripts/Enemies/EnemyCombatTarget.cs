@@ -47,6 +47,7 @@ namespace StealthGame
         public Animator enemyAnimator;
         public Collider enemyCollider;
 
+        public static bool HideAllHealthBars = false;
         private Renderer[] _renderers;
         private MaterialPropertyBlock _propBlock;
         private float _flashTimer;
@@ -519,10 +520,10 @@ namespace StealthGame
         {
             if (isBoss) return;
 
-            // Hide enemy bars when paused (Inventory, Pause Menu, Merchant Shop)
-            if (Time.timeScale == 0f) return;
+            // Hide enemy bars whenever any menu/overlay (Pause, Inventory, Shop) is open or time is paused
+            if (HideAllHealthBars || Time.timeScale <= 0.01f) return;
 
-            bool isEngaged = !IsDead && (currentHealth < maxHealth || Time.timeScale > 0f && (Time.time - _lastDamagedTime < 6f || _isWindingUpAttack || _staggerTimer > 0f));
+            bool isEngaged = !IsDead && (currentHealth < maxHealth || Time.time - _lastDamagedTime < 6f || _isWindingUpAttack || _staggerTimer > 0f);
             bool showBar = isEngaged || (IsDead && Time.time - _deathTime < 2.4f);
             if (!showBar) return;
 
@@ -560,7 +561,7 @@ namespace StealthGame
                 fontSize = Mathf.RoundToInt(16f * uiScale),
                 fontStyle = FontStyle.Bold,
                 wordWrap = false,
-                clipping = TextClipping.Overflow // Prevents left/right text clipping on long warning strings
+                clipping = TextClipping.Overflow
             };
 
             string statusText;
@@ -585,7 +586,6 @@ namespace StealthGame
                 statusText = $"{displayName} ({currentHealth}/{maxHealth})";
             }
 
-            // Measure actual rendered text width so the dark background plate always wraps both the text and bar
             float textWidth = labelStyle.CalcSize(new GUIContent(statusText)).x;
             float boxWidth = Mathf.Max(barWidth, textWidth + 16f * uiScale);
             float boxX = screenPos.x - boxWidth * 0.5f;
@@ -594,7 +594,7 @@ namespace StealthGame
             GUI.color = new Color(0f, 0f, 0f, 0.78f);
             GUI.DrawTexture(new Rect(boxX - pad, y - labelHeight - pad, boxWidth + pad * 2f, barHeight + labelHeight + pad * 2f), _barTex);
 
-            // Health bar background track (dark red/grey so empty portion is clearly visible)
+            // Health bar background track
             GUI.color = new Color(0.18f, 0.05f, 0.05f, 0.95f);
             GUI.DrawTexture(new Rect(x, y, barWidth, barHeight), _barTex);
 

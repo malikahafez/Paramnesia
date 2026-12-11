@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using StealthGame;
 
 public class PauseMenuManager : MonoBehaviour
 {
@@ -50,6 +51,7 @@ public class PauseMenuManager : MonoBehaviour
     public void ResumeGame()
     {
         if (pauseMenuCanvas != null) pauseMenuCanvas.SetActive(false);
+        EnemyCombatTarget.HideAllHealthBars = false;
         Time.timeScale = 1f;
         isPaused = false;
         Cursor.lockState = CursorLockMode.Locked;
@@ -60,6 +62,7 @@ public class PauseMenuManager : MonoBehaviour
     {
         if (pauseMenuCanvas != null) pauseMenuCanvas.SetActive(true);
         UpdateBackToHubButtonVisibility();
+        EnemyCombatTarget.HideAllHealthBars = true;
         Time.timeScale = 0f;
         isPaused = true;
         Cursor.lockState = CursorLockMode.None;
