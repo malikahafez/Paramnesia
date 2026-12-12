@@ -78,6 +78,7 @@ public class CutsceneManager : MonoBehaviour
     [SerializeField] private List<CutsceneSequence> cutscenes = new List<CutsceneSequence>();
 
     [Header("Letterbox & Dialogue Overlay UI")]
+    [SerializeField] private GameObject gameHudRoot;
     [SerializeField] private GameObject cutsceneCanvasRoot;
     [SerializeField] private GameObject subtitleContainer;
     [SerializeField] private CanvasGroup fadeOverlay;
@@ -248,7 +249,8 @@ public class CutsceneManager : MonoBehaviour
         _skipRequested = false;
         TutorialManager.IsCutscenePlaying = true;
         EnemyCombatTarget.HideAllHealthBars = true;
-
+        if (gameHudRoot != null) gameHudRoot.SetActive(false);
+        if (cutsceneCanvasRoot != null) cutsceneCanvasRoot.SetActive(true);
         SetPlayerControlLocked(true);
 
         if (cutsceneCanvasRoot != null) cutsceneCanvasRoot.SetActive(true);
@@ -344,6 +346,7 @@ public class CutsceneManager : MonoBehaviour
                 AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiTickClip, 0.5f);
                 yield return FadeScreen(0f, 1f, fadeDuration * 0.4f);
             }
+
         }
 
         // Cleanup cameras, timelines, videos, and UI
@@ -379,6 +382,8 @@ public class CutsceneManager : MonoBehaviour
         {
             SceneManager.LoadScene(seq.loadSceneOnComplete);
         }
+        if (cutsceneCanvasRoot != null) cutsceneCanvasRoot.SetActive(false);
+        if (gameHudRoot != null) gameHudRoot.SetActive(true);
     }
 
     private void ApplyBeatCamera(CutsceneBeat beat)
@@ -561,5 +566,61 @@ public class CutsceneManager : MonoBehaviour
             PlayerPrefs.DeleteKey($"Paramnesia_Cutscene_{id}");
         }
         PlayerPrefs.Save();
+    }
+    [ContextMenu("Populate Default Story Beats (Edit Mode)")]
+    public void PopulateDefaultBeatsInInspector()
+    {
+        if (cutscenes == null) cutscenes = new List<CutsceneSequence>();
+
+        AddBeatIfMissing(CutsceneID.HubAmnesiaIntro, null,
+            new CutsceneBeat { speakerName = "", subtitleText = "Darkness. Dust. The slow creak of an old house settling around you." },
+            new CutsceneBeat { speakerName = "You", subtitleText = "Where... am I? How did I get here? I can't remember anything. Not even my own name." },
+            new CutsceneBeat { speakerName = "", subtitleText = "Ahead stands the Grand Door, sealed by a shattered lock. Its missing pieces are scattered through the mansion's rooms." },
+            new CutsceneBeat { speakerName = "You", subtitleText = "Key Fragments... If I collect them, I can open the Grand Door and get out of this place." }
+        );
+
+        AddBeatIfMissing(CutsceneID.Level2GateIntro, null,
+            new CutsceneBeat { speakerName = "", subtitleText = "Cold night air. Beyond the mansion, a cemetery stretches into the fog, and the dead do not rest here." },
+            new CutsceneBeat { speakerName = "You", subtitleText = "The Main Gate is locked too. More Key Fragments... they must be hidden somewhere among these graves." },
+            new CutsceneBeat { speakerName = "You", subtitleText = "Every step away from that house, something comes back to me. I have to keep going." }
+        );
+
+        AddBeatIfMissing(CutsceneID.BossArenaIntro, null,
+            new CutsceneBeat { speakerName = "", subtitleText = "The ground shakes. Something huge stirs at the heart of the arena, and the dead gather around it." },
+            new CutsceneBeat { speakerName = "You", subtitleText = "The way out is on the other side of that thing." },
+            new CutsceneBeat { speakerName = "", subtitleText = "Defeat the Boss and every zombie in the arena to escape." }
+        );
+
+        AddBeatIfMissing(CutsceneID.BossVictoryEscape, null,
+            new CutsceneBeat { speakerName = "", subtitleText = "The beast falls. The last of the dead go still. For the first time, the estate is silent." },
+            new CutsceneBeat { speakerName = "You", subtitleText = "I may not remember everything yet... but I remember enough to leave this place behind." },
+            new CutsceneBeat { speakerName = "", subtitleText = "The final gate groans open, and you walk out of the cemetery into the first light of dawn." }
+        );
+
+        AddBeatIfMissing(CutsceneID.SideQuestMemory, null,
+            new CutsceneBeat { speakerName = "", subtitleText = "The ghost's words pull at something buried deep. The fog in your mind begins to lift..." },
+            new CutsceneBeat { speakerName = "Memory", subtitleText = "A night not long ago. Your friends laughing outside the old estate, daring you to spend one night inside the haunted mansion." },
+            new CutsceneBeat { speakerName = "Memory", subtitleText = "You slipped in through the door open just a crack with nothing but a flashlight, promising to come back with proof." },
+            new CutsceneBeat { speakerName = "Memory", subtitleText = "Then the doors slammed shut behind you. Cold hands. Whispers that were not your own... and the house swallowed everything you were." },
+            new CutsceneBeat { speakerName = "You", subtitleText = "So that's how I got here. A stupid dare... and this place took my memories to keep me inside." },
+            new CutsceneBeat { speakerName = "You", subtitleText = "Not anymore. I'll find every Key Fragment and walk out of here on my own." }
+        );
+
+#if UNITY_EDITOR
+        UnityEditor.EditorUtility.SetDirty(this);
+#endif
+    }
+
+    private void AddBeatIfMissing(CutsceneID id, string loadScene, params CutsceneBeat[] defaultBeats)
+    {
+        CutsceneSequence seq = cutscenes.Find(c => c.id == id);
+        if (seq != null && seq.beats != null && seq.beats.Count > 0) return;
+        if (seq == null)
+        {
+            seq = new CutsceneSequence { id = id };
+            cutscenes.Add(seq);
+        }
+        seq.beats = new List<CutsceneBeat>(defaultBeats);
+        if (!string.IsNullOrEmpty(loadScene)) seq.loadSceneOnComplete = loadScene;
     }
 }

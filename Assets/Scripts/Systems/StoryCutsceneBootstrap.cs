@@ -44,24 +44,19 @@ public static class StoryCutsceneBootstrap
 
         if (scene.name == MainMenuScene || scene.name == LoadingScene) return;
 
-        CutsceneManager manager = null;
-        foreach (CutsceneManager m in Object.FindObjectsByType<CutsceneManager>(FindObjectsSortMode.None))
-        {
-            if (m.gameObject.scene == scene)
-            {
-                manager = m;
-                break;
-            }
-        }
+        // Find CutsceneManager even if its GameObject is disabled in the scene
+        CutsceneManager manager = Object.FindFirstObjectByType<CutsceneManager>(FindObjectsInactive.Include);
 
         if (manager == null)
         {
             manager = CreateRuntimeManager(scene);
         }
 
-        if (manager.GetComponent<CutsceneTimeFreeze>() == null)
+        // Guard against missing prefab / missing component so it logs clearly instead of crashing
+        if (manager == null)
         {
-            manager.gameObject.AddComponent<CutsceneTimeFreeze>();
+            Debug.LogWarning($"[StoryCutsceneBootstrap] No CutsceneManager found or spawned in scene '{scene.name}'.");
+            return;
         }
 
         BindSceneCinemachineCamera(manager);
@@ -247,13 +242,17 @@ public static class StoryCutsceneBootstrap
 
     private static CutsceneManager CreateRuntimeManager(Scene scene)
     {
-        var go = new GameObject("CutsceneManager (Runtime)");
-        go.SetActive(false);
+        GameObject prefab = Resources.Load<GameObject>("CutsceneManagerPrefab");
+        if (prefab == null)
+        {
+            Debug.LogError("[StoryCutsceneBootstrap] Missing 'Assets/Resources/CutsceneManagerPrefab.prefab'! Place your custom CutsceneManager + UI prefab there.");
+            return null;
+        }
+
+        GameObject go = Object.Instantiate(prefab);
+        go.name = "CutsceneManager (Custom UI)";
         SceneManager.MoveGameObjectToScene(go, scene);
-        var manager = go.AddComponent<CutsceneManager>();
-        BuildUI(go.transform, manager);
-        go.SetActive(true);
-        return manager;
+        return go.GetComponentInChildren<CutsceneManager>(true);
     }
 
     private static void BuildUI(Transform parent, CutsceneManager manager)
