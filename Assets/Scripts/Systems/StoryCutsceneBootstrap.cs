@@ -160,7 +160,7 @@ public static class StoryCutsceneBootstrap
         AddIfMissing(list, CutsceneID.HubAmnesiaIntro, null,
             Beat("", "Darkness. Dust. The slow creak of an old house settling around you.", black),
             Beat("You", "Where... am I? How did I get here? I can't remember anything. Not even my own name.", null, null, FindShot("Shot_HubWakeUp")),
-            Beat("", "Ahead stands the Grand Door, sealed by a shattered lock. Its missing pieces are scattered through the mansion's rooms.", null, null, FindShot("Shot_GrandDoorStart"), FindShot("Shot_GrandDoorEnd"), 4.5f, FindTimeline("Timeline_GrandDoorIntro")),
+            Beat("", "Ahead stands the Grand Door, sealed by a shattered lock. Its missing key fragments are scattered through the mansion's rooms.", null, null, FindShot("Shot_GrandDoorStart"), FindShot("Shot_GrandDoorEnd"), 4.5f, FindTimeline("Timeline_GrandDoorIntro")),
             Beat("You", "Key Fragments... If I collect them, I can open the Grand Door and get out of this place."));
 
         // 3. Level 2 Cemetery Gate Intro
