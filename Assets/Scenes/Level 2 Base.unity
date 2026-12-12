@@ -723,6 +723,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 93316386}
   m_CullTransparentMesh: 1
+--- !u!1 &113693574
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 113693576}
+  - component: {fileID: 113693575}
+  m_Layer: 0
+  m_Name: cutsceneCam (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &113693575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 113693574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
+  Priority:
+    Enabled: 1
+    m_Value: 50
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 60.000004
+    OrthographicSize: 10
+    NearClipPlane: 0.03
+    FarClipPlane: 500
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
+--- !u!4 &113693576
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 113693574}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -24.87, y: 10.13, z: -4.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &113814720
 GameObject:
   m_ObjectHideFlags: 0
@@ -6689,6 +6764,7 @@ RectTransform:
   - {fileID: 1470674124}
   - {fileID: 874714309}
   - {fileID: 1944347102}
+  - {fileID: 1143648834}
   - {fileID: 1922625413}
   - {fileID: 693306795}
   - {fileID: 1517985115}
@@ -10319,6 +10395,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1062202462}
   m_CullTransparentMesh: 1
+--- !u!1 &1076707649
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1076707651}
+  - component: {fileID: 1076707650}
+  m_Layer: 0
+  m_Name: cutsceneCam (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &1076707650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076707649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
+  Priority:
+    Enabled: 1
+    m_Value: 50
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 60.000004
+    OrthographicSize: 10
+    NearClipPlane: 0.03
+    FarClipPlane: 500
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
+--- !u!4 &1076707651
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076707649}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.66460794, z: -0, w: 0.74719226}
+  m_LocalPosition: {x: -20.86, y: 9.02, z: -16.85}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -83.305, z: 0}
 --- !u!4 &1079744752 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d1726cac00af3b34db38259ac0b60211, type: 3}
@@ -10783,6 +10934,456 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1120821723}
   m_CullTransparentMesh: 1
+--- !u!1001 &1143648833
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 741212977}
+    m_Modifications:
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: gameHudRoot
+      value: 
+      objectReference: {fileID: 1548140903}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: playHubIntroOnStart
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutsceneVirtualCamera
+      value: 
+      objectReference: {fileID: 2048228032}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: playLevel2IntroOnStart
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: playerMovementController
+      value: 
+      objectReference: {fileID: 453084650374785177}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].id
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].id
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[2].id
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].id
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].id
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: playerCameraInputController
+      value: 
+      objectReference: {fileID: 453084650374785177}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].beats.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[2].speakerName
+      value: You
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[2].speakerName
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].beats.Array.data[1].speakerName
+      value: Memory
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].beats.Array.data[2].speakerName
+      value: Memory
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].beats.Array.data[3].speakerName
+      value: Memory
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].beats.Array.data[4].speakerName
+      value: You
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].beats.Array.data[5].speakerName
+      value: You
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.data[1].speakerName
+      value: You
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.data[2].speakerName
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.data[3].speakerName
+      value: You
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[0].subtitleText
+      value: '*Cold night air. Beyond the mansion, a cemetery stretches into the
+        fog, and the dead do not rest here.*'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[1].subtitleText
+      value: The Main Gate is locked too. More Key Fragments... they must be hidden
+        somewhere among these graves.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[2].subtitleText
+      value: Every step away from that house, something comes back to me. I have
+        to keep going.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[0].subtitleText
+      value: The ground shakes. Something huge stirs at the heart of the arena, and
+        the dead gather around it.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[1].subtitleText
+      value: The way out is on the other side of that thing.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[2].subtitleText
+      value: Defeat the Boss and every zombie in the arena to escape.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[2].beats.Array.data[0].subtitleText
+      value: The beast falls. The last of the dead go still. For the first time,
+        the estate is silent.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[2].beats.Array.data[1].subtitleText
+      value: I may not remember everything yet... but I remember enough to leave
+        this place behind.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[2].beats.Array.data[2].subtitleText
+      value: The final gate groans open, and you walk out of the cemetery into the
+        first light of dawn.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].beats.Array.data[0].subtitleText
+      value: The ghost's words pull at something buried deep. The fog in your mind
+        begins to lift...
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].beats.Array.data[1].subtitleText
+      value: A night not long ago. Your friends laughing outside the old estate,
+        daring you to spend one night inside the haunted mansion.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].beats.Array.data[2].subtitleText
+      value: You slipped in through the door open just a crack with nothing but a
+        flashlight, promising to come back with proof.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].beats.Array.data[3].subtitleText
+      value: Then the doors slammed shut behind you. Cold hands. Whispers that were
+        not your own... and the house swallowed everything you were.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].beats.Array.data[4].subtitleText
+      value: So that's how I got here. A stupid dare... and this place took my memories
+        to keep me inside.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].beats.Array.data[5].subtitleText
+      value: Not anymore. I'll find every Key Fragment and walk out of here on my
+        own.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.data[0].subtitleText
+      value: '*Darkness. Dust. The slow creak of an old house settling around you.*'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.data[1].subtitleText
+      value: Where... am I? How did I get here? I can't remember anything. Not even
+        my own name.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.data[2].subtitleText
+      value: Ahead stands the Grand Door, sealed by a shattered lock. Its missing
+        pieces are scattered through the mansion's rooms.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.data[3].subtitleText
+      value: Key Fragments... If I collect them, I can open the Grand Door and get
+        out of this place.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[0].cameraEndPoint
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[0].cgIllustration
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[1].cameraEndPoint
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[2].cameraEndPoint
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[3].cameraEndPoint
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.data[0].cgIllustration
+      value: 
+      objectReference: {fileID: -7110051030794648731, guid: 58190e5b10fe0c841b493b175a01a754, type: 3}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[0].beatVirtualCamera
+      value: 
+      objectReference: {fileID: 2048228032}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[0].cameraTargetPoint
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[1].beatVirtualCamera
+      value: 
+      objectReference: {fileID: 113693574}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[1].cameraPanDuration
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[1].cameraTargetPoint
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[2].beatVirtualCamera
+      value: 
+      objectReference: {fileID: 1076707649}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[2].cameraPanDuration
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[2].cameraTargetPoint
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[3].beatVirtualCamera
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[3].cameraPanDuration
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[0].beats.Array.data[3].cameraTargetPoint
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].beats.Array.data[3].cameraPanDuration
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].beats.Array.data[4].cameraPanDuration
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[3].beats.Array.data[5].cameraPanDuration
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.data[0].beatVirtualCamera
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.data[1].beatVirtualCamera
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.data[1].cameraPanDuration
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.data[2].beatVirtualCamera
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.data[2].cameraPanDuration
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.data[3].beatVirtualCamera
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[4].beats.Array.data[3].cameraPanDuration
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1670027037572316135, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1978719736779280757, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2662235844771643208, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.000061035156
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.000061035156
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3256744888055034008, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 3314.6292
+      objectReference: {fileID: 0}
+    - target: {fileID: 3256744888055034008, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 1818.3394
+      objectReference: {fileID: 0}
+    - target: {fileID: 3256744888055034008, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -2.8045
+      objectReference: {fileID: 0}
+    - target: {fileID: 3256744888055034008, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.972
+      objectReference: {fileID: 0}
+    - target: {fileID: 5898715618266244472, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_Name
+      value: CutsceneManagerPrefab
+      objectReference: {fileID: 0}
+    - target: {fileID: 6403035741066352099, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7217307260194173520, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+--- !u!224 &1143648834 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 2882616270091745667, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+  m_PrefabInstance: {fileID: 1143648833}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1151654423
 GameObject:
   m_ObjectHideFlags: 0
@@ -19304,6 +19905,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2038000878}
   m_CullTransparentMesh: 1
+--- !u!1 &2048228032
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2048228034}
+  - component: {fileID: 2048228033}
+  m_Layer: 0
+  m_Name: cutsceneCam
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &2048228033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2048228032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
+  Priority:
+    Enabled: 1
+    m_Value: 50
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 60.000004
+    OrthographicSize: 10
+    NearClipPlane: 0.03
+    FarClipPlane: 500
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
+--- !u!4 &2048228034
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2048228032}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.104931585, y: -0.62232184, z: 0.12897207, w: 0.7648995}
+  m_LocalPosition: {x: 2.29, y: 25.14, z: -2.94}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 18.726, y: -77.597, z: 4.039}
 --- !u!1 &2056095663
 GameObject:
   m_ObjectHideFlags: 0
@@ -27005,3 +27681,6 @@ SceneRoots:
   - {fileID: 878372422}
   - {fileID: 894205361}
   - {fileID: 2108557244}
+  - {fileID: 2048228034}
+  - {fileID: 113693576}
+  - {fileID: 1076707651}
