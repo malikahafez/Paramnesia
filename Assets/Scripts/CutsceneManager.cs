@@ -20,10 +20,21 @@ public enum CutsceneID
 [Serializable]
 public class CutsceneBeat
 {
-    [Tooltip("Optional camera transform to blend/snap to during this beat (e.g., looking at the Grand Door or Boss).")]
+    [Header("Camera Framing (Pick One or Leave Empty for Player Cam)")]
+    [Tooltip("Optional: Assign a dedicated Cinemachine Virtual Camera for this specific shot (overrides shared cutsceneVirtualCamera).")]
+    public GameObject beatVirtualCamera;
+
+    [Tooltip("Start position & rotation for the shared Cutscene Virtual Camera.")]
     public Transform cameraTargetPoint;
 
-    [Tooltip("Optional full-screen illustration / memory CG sprite (leave empty to show live 3D camera view).")]
+    [Tooltip("Optional: End position & rotation if you want the camera to slowly pan/dolly during this beat.")]
+    public Transform cameraEndPoint;
+
+    [Tooltip("Duration in seconds for the camera pan from cameraTargetPoint to cameraEndPoint.")]
+    public float cameraPanDuration = 4f;
+
+    [Header("Visuals & Dialogue")]
+    [Tooltip("Optional full-screen illustration / memory CG sprite (leave empty to show live 3D Cinemachine view).")]
     public Sprite cgIllustration;
 
     public string speakerName;
@@ -44,7 +55,7 @@ public class CutsceneSequence
     public CutsceneID id;
     public List<CutsceneBeat> beats = new List<CutsceneBeat>();
 
-    [Tooltip("Optional scene to load immediately after this cutscene ends (e.g., Credits or MainMenu after BossVictoryEscape).")]
+    [Tooltip("Optional scene to load immediately after this cutscene ends.")]
     public string loadSceneOnComplete;
 
     public UnityEvent onCutsceneFinished;
@@ -59,18 +70,20 @@ public class CutsceneManager : MonoBehaviour
 
     [Header("Letterbox & Dialogue Overlay UI")]
     [SerializeField] private GameObject cutsceneCanvasRoot;
-    [SerializeField] private CanvasGroup fadeOverlay;         // Black screen fade image
-    [SerializeField] private Image cgDisplayImage;            // Optional memory/escape artwork
+    [SerializeField] private GameObject subtitleContainer;
+    [SerializeField] private CanvasGroup fadeOverlay;
+    [SerializeField] private Image cgDisplayImage;
     [SerializeField] private TextMeshProUGUI speakerText;
     [SerializeField] private TextMeshProUGUI subtitleText;
-    [SerializeField] private GameObject subtitleContainer;
     [SerializeField] private TextMeshProUGUI continuePromptText;
     [SerializeField] private Button skipButton;
 
-    [Header("Player & Camera Lock References")]
+    [Header("Player & Cinemachine References")]
     [SerializeField] private MonoBehaviour playerMovementController;
-    [SerializeField] private MonoBehaviour playerCameraController;
-    [SerializeField] private Camera cutsceneCamera;           // Optional dedicated camera for sweeping angles
+    [Tooltip("Assign your Cinemachine Input Axis Controller or camera look script so mouse movement doesn't fight the cutscene.")]
+    [SerializeField] private MonoBehaviour playerCameraInputController;
+    [Tooltip("Assign a high-priority CinemachineCamera / CinemachineVirtualCamera GameObject (kept inactive until a cutscene starts).")]
+    [SerializeField] private GameObject cutsceneVirtualCamera;
 
     [Header("Auto-Trigger Settings")]
     [SerializeField] private bool playHubIntroOnStart = false;
@@ -86,6 +99,74 @@ public class CutsceneManager : MonoBehaviour
     private bool _advanceRequested;
     private bool _skipRequested;
 
+    private GameObject _activeBeatVirtualCamera;
+    private Coroutine _cameraPanRoutine;
+
+    private void ApplyBeatCamera(CutsceneBeat beat)
+    {
+        // Stop any running pan from the previous beat
+        if (_cameraPanRoutine != null)
+        {
+            StopCoroutine(_cameraPanRoutine);
+            _cameraPanRoutine = null;
+        }
+
+        // Deactivate previous beat's dedicated virtual camera if one was used
+        if (_activeBeatVirtualCamera != null)
+        {
+            _activeBeatVirtualCamera.SetActive(false);
+            _activeBeatVirtualCamera = null;
+        }
+
+        // Option 1: This beat has its own dedicated Cinemachine Virtual Camera
+        if (beat.beatVirtualCamera != null)
+        {
+            if (cutsceneVirtualCamera != null) cutsceneVirtualCamera.SetActive(false);
+            _activeBeatVirtualCamera = beat.beatVirtualCamera;
+            _activeBeatVirtualCamera.SetActive(true);
+            return;
+        }
+
+        // Option 2: Position the shared Cutscene Virtual Camera (and optionally pan to cameraEndPoint)
+        if (cutsceneVirtualCamera != null && beat.cameraTargetPoint != null)
+        {
+            cutsceneVirtualCamera.transform.SetPositionAndRotation(
+                beat.cameraTargetPoint.position,
+                beat.cameraTargetPoint.rotation);
+            cutsceneVirtualCamera.SetActive(true);
+
+            if (beat.cameraEndPoint != null && beat.cameraPanDuration > 0f)
+            {
+                _cameraPanRoutine = StartCoroutine(PanCameraRoutine(
+                    cutsceneVirtualCamera.transform,
+                    beat.cameraTargetPoint,
+                    beat.cameraEndPoint,
+                    beat.cameraPanDuration));
+            }
+            return;
+        }
+
+        // Option 3: No camera target set -> return to normal player camera
+        if (cutsceneVirtualCamera != null)
+        {
+            cutsceneVirtualCamera.SetActive(false);
+        }
+    }
+
+    private IEnumerator PanCameraRoutine(Transform camTransform, Transform startPoint, Transform endPoint, float duration)
+    {
+        float elapsed = 0f;
+        while (elapsed < duration && camTransform != null && startPoint != null && endPoint != null)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+            camTransform.SetPositionAndRotation(
+                Vector3.Lerp(startPoint.position, endPoint.position, t),
+                Quaternion.Slerp(startPoint.rotation, endPoint.rotation, t));
+            yield return null;
+        }
+    }
+
     private void Awake()
     {
         if (Instance == null)
@@ -99,7 +180,7 @@ public class CutsceneManager : MonoBehaviour
         }
 
         if (cutsceneCanvasRoot != null) cutsceneCanvasRoot.SetActive(false);
-        if (cutsceneCamera != null) cutsceneCamera.gameObject.SetActive(false);
+        if (cutsceneVirtualCamera != null) cutsceneVirtualCamera.SetActive(false);
 
         if (skipButton != null)
         {
@@ -110,13 +191,11 @@ public class CutsceneManager : MonoBehaviour
 
     private void Start()
     {
-        // Subscribe to Resident Quest completion for the memory flashback cutscene
         if (GameProgressManager.Instance != null)
         {
             GameProgressManager.Instance.OnProgressUpdated += CheckQuestCutsceneTrigger;
         }
 
-        // Auto-trigger Level 1 Hub or Level 2 arrival cutscenes once per playthrough
         if (playHubIntroOnStart && !HasSeenCutscene(CutsceneID.HubAmnesiaIntro))
         {
             PlayCutscene(CutsceneID.HubAmnesiaIntro);
@@ -146,13 +225,32 @@ public class CutsceneManager : MonoBehaviour
     {
         if (!IsPlaying) return;
 
-        // Advance beat on Space, Enter, E, or Left Click
         if (Input.GetKeyDown(KeyCode.Space) ||
             Input.GetKeyDown(KeyCode.Return) ||
             Input.GetKeyDown(KeyCode.E) ||
             Input.GetMouseButtonDown(0))
         {
             _advanceRequested = true;
+        }
+    }
+
+    public static bool AreSubtitlesEnabled()
+    {
+        return GameSettingsManager.Instance == null || GameSettingsManager.Instance.SubtitlesEnabled;
+    }
+
+    public void ApplySubtitleVisibility()
+    {
+        bool showSubs = AreSubtitlesEnabled();
+
+        if (subtitleContainer != null)
+        {
+            subtitleContainer.SetActive(showSubs);
+        }
+        else
+        {
+            if (speakerText != null) speakerText.gameObject.SetActive(showSubs && !string.IsNullOrEmpty(speakerText.text));
+            if (subtitleText != null) subtitleText.gameObject.SetActive(showSubs);
         }
     }
 
@@ -167,9 +265,6 @@ public class CutsceneManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Plays a cutscene once per playthrough (unless ignoreAlreadySeen is true).
-    /// </summary>
     public void PlayCutscene(CutsceneID id, bool ignoreAlreadySeen = false)
     {
         if (IsPlaying) return;
@@ -186,7 +281,6 @@ public class CutsceneManager : MonoBehaviour
         _activeRoutine = StartCoroutine(RunCutsceneRoutine(seq));
     }
 
-    // Convenience wrappers for UnityEvents (e.g., RoomController.onRoomCleared)
     public void PlayBossVictoryEscape() => PlayCutscene(CutsceneID.BossVictoryEscape);
     public void PlayBossArenaIntro() => PlayCutscene(CutsceneID.BossArenaIntro);
     public void PlaySideQuestMemory() => PlayCutscene(CutsceneID.SideQuestMemory);
@@ -210,21 +304,13 @@ public class CutsceneManager : MonoBehaviour
 
         yield return FadeScreen(0f, 1f, fadeDuration * 0.6f);
 
-        if (cutsceneCamera != null) cutsceneCamera.gameObject.SetActive(true);
-
         foreach (CutsceneBeat beat in seq.beats)
         {
             if (_skipRequested) break;
 
-            // Position cutscene camera if a target point is assigned
-            if (cutsceneCamera != null && beat.cameraTargetPoint != null)
-            {
-                cutsceneCamera.transform.SetPositionAndRotation(
-                    beat.cameraTargetPoint.position,
-                    beat.cameraTargetPoint.rotation);
-            }
+            // Activate and move the high-priority Cinemachine Virtual Camera to the beat's shot point
+            ApplyBeatCamera(beat);
 
-            // Show optional CG artwork (ideal for Memory Flashback or Final Escape)
             if (cgDisplayImage != null)
             {
                 if (beat.cgIllustration != null)
@@ -269,7 +355,6 @@ public class CutsceneManager : MonoBehaviour
             else
             {
                 if (subtitleText != null) subtitleText.gameObject.SetActive(false);
-                // If subtitles are off and an audio clip is playing, let the clip play unless skipped/advanced
                 if (beat.beatAudioClip != null && beat.autoAdvanceSeconds <= 0f)
                 {
                     float clipTimer = 0f;
@@ -283,7 +368,6 @@ public class CutsceneManager : MonoBehaviour
 
             if (continuePromptText != null) continuePromptText.gameObject.SetActive(true);
 
-            // Wait for player input or optional auto-advance timer
             _advanceRequested = false;
             float timer = 0f;
             while (!_advanceRequested && !_skipRequested)
@@ -303,8 +387,18 @@ public class CutsceneManager : MonoBehaviour
             }
         }
 
-        // Restore gameplay camera & controls
-        if (cutsceneCamera != null) cutsceneCamera.gameObject.SetActive(false);
+        // Deactivate Cutscene Virtual Camera so CinemachineBrain smoothly returns control to the player's camera
+        if (_cameraPanRoutine != null)
+        {
+            StopCoroutine(_cameraPanRoutine);
+            _cameraPanRoutine = null;
+        }
+        if (_activeBeatVirtualCamera != null)
+        {
+            _activeBeatVirtualCamera.SetActive(false);
+            _activeBeatVirtualCamera = null;
+        }
+        if (cutsceneVirtualCamera != null) cutsceneVirtualCamera.SetActive(false);
         if (cgDisplayImage != null) cgDisplayImage.gameObject.SetActive(false);
         if (cutsceneCanvasRoot != null) cutsceneCanvasRoot.SetActive(false);
 
@@ -368,15 +462,12 @@ public class CutsceneManager : MonoBehaviour
     private void SetPlayerControlLocked(bool locked)
     {
         if (playerMovementController != null) playerMovementController.enabled = !locked;
-        if (playerCameraController != null) playerCameraController.enabled = !locked;
+        if (playerCameraInputController != null) playerCameraInputController.enabled = !locked;
 
         Cursor.lockState = locked ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = locked;
     }
 
-    // -----------------------------------------------------------------
-    // Persistence helpers (clears automatically when New Game is started)
-    // -----------------------------------------------------------------
     public static bool HasSeenCutscene(CutsceneID id)
     {
         return PlayerPrefs.GetInt($"Paramnesia_Cutscene_{id}", 0) == 1;
@@ -395,25 +486,5 @@ public class CutsceneManager : MonoBehaviour
             PlayerPrefs.DeleteKey($"Paramnesia_Cutscene_{id}");
         }
         PlayerPrefs.Save();
-    }
-
-    public static bool AreSubtitlesEnabled()
-    {
-        return GameSettingsManager.Instance == null || GameSettingsManager.Instance.SubtitlesEnabled;
-    }
-
-    public void ApplySubtitleVisibility()
-    {
-        bool showSubs = AreSubtitlesEnabled();
-
-        if (subtitleContainer != null)
-        {
-            subtitleContainer.SetActive(showSubs);
-        }
-        else
-        {
-            if (speakerText != null) speakerText.gameObject.SetActive(showSubs && !string.IsNullOrEmpty(speakerText.text));
-            if (subtitleText != null) subtitleText.gameObject.SetActive(showSubs);
-        }
     }
 }
