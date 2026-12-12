@@ -5382,6 +5382,8 @@ MonoBehaviour:
   delayBeforeLoading: 1
   promptUI: {fileID: 368585445}
   promptText: {fileID: 368585447}
+  unlockLights: []
+  lightSearchRadius: 4
 --- !u!65 &522948021
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7141,6 +7143,8 @@ MonoBehaviour:
   delayBeforeLoading: 1
   promptUI: {fileID: 1328421817}
   promptText: {fileID: 1328421819}
+  unlockLights: []
+  lightSearchRadius: 4
 --- !u!65 &699318414
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10105,6 +10109,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 931716234}
   m_CullTransparentMesh: 1
+--- !u!1 &938170529
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 938170530}
+  - component: {fileID: 938170531}
+  m_Layer: 0
+  m_Name: Spawn_FromBedRoom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &938170530
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 938170529}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 6.397, y: 0.4, z: -8.4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1790130801}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &938170531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 938170529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69c165aacaa5d9d468f9cd75ad4064e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
+  fromScene: Bedroom_Scene
+  isDefault: 0
 --- !u!1 &938746314
 GameObject:
   m_ObjectHideFlags: 0
@@ -11598,6 +11648,8 @@ MonoBehaviour:
   delayBeforeLoading: 1
   promptUI: {fileID: 682230767}
   promptText: {fileID: 682230769}
+  unlockLights: []
+  lightSearchRadius: 4
 --- !u!1 &1108572205
 GameObject:
   m_ObjectHideFlags: 0
@@ -15974,6 +16026,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1550148576}
   m_CullTransparentMesh: 1
+--- !u!1 &1552510733
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1552510734}
+  - component: {fileID: 1552510735}
+  m_Layer: 0
+  m_Name: Spawn_FromBallRoom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1552510734
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1552510733}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -5.05, y: 0.4, z: 8.39}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1790130801}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1552510735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1552510733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69c165aacaa5d9d468f9cd75ad4064e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
+  fromScene: Ballroom_Scene
+  isDefault: 0
 --- !u!1 &1559486132
 GameObject:
   m_ObjectHideFlags: 0
@@ -17248,6 +17346,8 @@ MonoBehaviour:
   delayBeforeLoading: 1
   promptUI: {fileID: 1527712623}
   promptText: {fileID: 1527712625}
+  unlockLights: []
+  lightSearchRadius: 4
 --- !u!65 &1713921264
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18166,6 +18266,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1398364458}
+  - {fileID: 1552510734}
+  - {fileID: 938170530}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1791689499
