@@ -100,6 +100,8 @@ public class ResidentBehaviour : MonoBehaviour
         //     if (promptUI != null) promptUI.SetActive(false);
 
         // }
+        if (CutsceneManager.Instance != null && CutsceneManager.Instance.IsPlaying) return;
+
         // Flowchart: Once quest is completed, Resident Ghost becomes Inactive
         if (GameProgressManager.Instance.residentQuestStatus == ResidentQuestStatus.Completed && !isTalking)
         {
@@ -194,10 +196,18 @@ public class ResidentBehaviour : MonoBehaviour
         inv.AddCollectible(CollectibleType.HealthPotion, 2);
         inv.AddCollectible(CollectibleType.AttackPlusPotion, 1);
 
-        GameProgressManager.Instance.SetResidentQuestStatus( ResidentQuestStatus.Completed);
         anim.SetBool("celebrate", true);
 
-        DialogueManager.Instance.StartDialogue(questSuccessDialogue, onComplete: StopTalking);
+        // Mark the quest completed only once the success dialogue closes, so the
+        // memory flashback cutscene plays after the dialogue instead of on top of it.
+        DialogueManager.Instance.StartDialogue(questSuccessDialogue, onComplete: OnQuestSuccessDialogueClosed);
+    }
+
+    private void OnQuestSuccessDialogueClosed()
+    {
+        StopTalking();
+        GameProgressManager.Instance.SetResidentQuestStatus(ResidentQuestStatus.Completed);
+        StoryCutsceneBootstrap.Play(CutsceneID.SideQuestMemory);
     }
     // void Talk()
     // {
