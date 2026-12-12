@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6634234339442180969}
   - component: {fileID: 5007347396682967025}
   - component: {fileID: 1028486004239883576}
+  - component: {fileID: 3682286749881878586}
   m_Layer: 0
   m_Name: Enemy_Zombie_Daughter_Female_01
   m_TagString: Untagged
@@ -150,6 +151,7 @@ MonoBehaviour:
   enemyDetection: {fileID: 3782094633425207840}
   enemyAnimator: {fileID: 2186425458696339690}
   enemyCollider: {fileID: 2294711868112306995}
+  _isWindingUpAttack: 0
 --- !u!195 &5007347396682967025
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -194,6 +196,24 @@ MonoBehaviour:
   noticeState: 
   noticeOffset: 0
   noticeDuration: 2
+--- !u!114 &3682286749881878586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2251523576366923463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f5b4d889d8b45b4f82527eba0f2ad8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAudioEmitter
+  audioType: 0
+  sfxVolume: 0.85
+  idleGroanInterval: 9
+  overrideAlertClip: {fileID: 0}
+  overrideAttackClip: {fileID: 0}
+  overrideDeathClip: {fileID: 0}
 --- !u!1 &3563915568233755554
 GameObject:
   m_ObjectHideFlags: 0

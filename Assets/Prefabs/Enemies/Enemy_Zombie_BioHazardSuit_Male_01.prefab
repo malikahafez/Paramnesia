@@ -195,6 +195,7 @@ GameObject:
   - component: {fileID: 6721895014657236020}
   - component: {fileID: 3619385206662723833}
   - component: {fileID: 2397093077316060996}
+  - component: {fileID: 2160186026248918078}
   m_Layer: 0
   m_Name: Enemy_Zombie_BioHazardSuit_Male_01
   m_TagString: Untagged
@@ -330,6 +331,7 @@ MonoBehaviour:
   enemyDetection: {fileID: 7487074735431731813}
   enemyAnimator: {fileID: 3796610018903145243}
   enemyCollider: {fileID: 5888806560863750645}
+  _isWindingUpAttack: 0
 --- !u!195 &3619385206662723833
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -378,6 +380,24 @@ MonoBehaviour:
   retreatMargin: 1.5
   recheckTime: 1.5
   trackingMemory: 2.5
+--- !u!114 &2160186026248918078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027417701591699575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f5b4d889d8b45b4f82527eba0f2ad8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAudioEmitter
+  audioType: 0
+  sfxVolume: 0.85
+  idleGroanInterval: 9
+  overrideAlertClip: {fileID: 0}
+  overrideAttackClip: {fileID: 0}
+  overrideDeathClip: {fileID: 0}
 --- !u!1 &6136534439547079637
 GameObject:
   m_ObjectHideFlags: 0

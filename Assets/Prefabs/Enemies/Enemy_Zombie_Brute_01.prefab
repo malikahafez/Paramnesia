@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5131155850068545886}
   - component: {fileID: 1782395410574034697}
   - component: {fileID: 6623567896484615146}
+  - component: {fileID: 354003952836847980}
   m_Layer: 0
   m_Name: Enemy_Zombie_Brute_01
   m_TagString: Untagged
@@ -151,6 +152,7 @@ MonoBehaviour:
   enemyDetection: {fileID: 8909290254331562538}
   enemyAnimator: {fileID: 6527601935323759619}
   enemyCollider: {fileID: 8738889231062904854}
+  _isWindingUpAttack: 0
 --- !u!195 &1782395410574034697
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -195,6 +197,24 @@ MonoBehaviour:
   noticeState: Brute Roar
   noticeOffset: 0.45
   noticeDuration: 2.3181818
+--- !u!114 &354003952836847980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 484084431688742030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f5b4d889d8b45b4f82527eba0f2ad8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAudioEmitter
+  audioType: 2
+  sfxVolume: 0.85
+  idleGroanInterval: 9
+  overrideAlertClip: {fileID: 0}
+  overrideAttackClip: {fileID: 0}
+  overrideDeathClip: {fileID: 0}
 --- !u!1 &1504780358921983307
 GameObject:
   m_ObjectHideFlags: 0

@@ -164,6 +164,12 @@ namespace StealthGame.Editor
                 detection.detectionIndicatorAnchor = animator.GetBoneTransform(HumanBodyBones.Head);
                 indicator.SetActive(false);
                 if (controller.layers[0].stateMachine.defaultState.motion is BlendTree) ZombieAISetup.Configure(root);
+                if (controller.layers[0].stateMachine.defaultState.motion is BlendTree)
+                    ZombieAISetup.Configure(root);
+
+                ConfigureAudio(root);
+
+                PrefabUtility.SaveAsPrefabAsset(root, Output + "/" + root.name + ".prefab");
                 PrefabUtility.SaveAsPrefabAsset(root, Output + "/" + root.name + ".prefab");
             }
             finally { UnityEngine.Object.DestroyImmediate(root); }
@@ -314,6 +320,69 @@ namespace StealthGame.Editor
                 SceneManager.SetActiveScene(previous);
                 UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
             }
+        }
+        /// <summary>
+        /// Attaches ZombieAudioEmitter to the enemy root and auto-selects its EnemyAudioType
+        /// (Brute, ToxicZombie, or StandardZombie) from the prefab's name.
+        /// </summary>
+        public static void ConfigureAudio(GameObject root)
+        {
+            if (root == null) return;
+
+            var emitter = root.GetComponent<ZombieAudioEmitter>();
+            if (emitter == null)
+            {
+                emitter = root.AddComponent<ZombieAudioEmitter>();
+            }
+
+            string lowerName = root.name.ToLowerInvariant();
+            EnemyAudioType detectedType = EnemyAudioType.StandardZombie;
+
+            if (lowerName.Contains("brute") || lowerName.Contains("boss") || lowerName.Contains("tank") || lowerName.Contains("heavy"))
+            {
+                detectedType = EnemyAudioType.Brute;
+            }
+            else if (lowerName.Contains("toxic") || lowerName.Contains("poison") || lowerName.Contains("slime") || lowerName.Contains("acid"))
+            {
+                detectedType = EnemyAudioType.ToxicZombie;
+            }
+
+            SerializedObject so = new SerializedObject(emitter);
+            SerializedProperty audioTypeProp = so.FindProperty("audioType");
+            if (audioTypeProp != null)
+            {
+                audioTypeProp.enumValueIndex = (int)detectedType;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
+        [MenuItem("Tools/Paramnesia/Attach Audio to Existing Enemy Prefabs")]
+        public static void AttachAudioToExistingPrefabs()
+        {
+            if (!Directory.Exists(Output))
+            {
+                Debug.LogWarning("[ZombieEnemySetup] Output folder not found: " + Output);
+                return;
+            }
+
+            int updated = 0;
+            foreach (string path in Directory.GetFiles(Output, "Enemy_*.prefab"))
+            {
+                GameObject prefabRoot = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    ConfigureAudio(prefabRoot);
+                    PrefabUtility.SaveAsPrefabAsset(prefabRoot, path);
+                    updated++;
+                }
+                finally
+                {
+                    PrefabUtility.UnloadPrefabContents(prefabRoot);
+                }
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[ZombieEnemySetup] Attached ZombieAudioEmitter to {updated} existing enemy prefabs in {Output}.");
         }
     }
 }

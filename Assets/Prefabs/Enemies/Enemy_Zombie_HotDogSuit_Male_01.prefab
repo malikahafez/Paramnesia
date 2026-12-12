@@ -48,6 +48,7 @@ GameObject:
   - component: {fileID: 1910377150213848503}
   - component: {fileID: 7414967352076810439}
   - component: {fileID: 4865771311785936312}
+  - component: {fileID: 5369731036783611277}
   m_Layer: 0
   m_Name: Enemy_Zombie_HotDogSuit_Male_01
   m_TagString: Untagged
@@ -183,6 +184,7 @@ MonoBehaviour:
   enemyDetection: {fileID: 7466622273523931488}
   enemyAnimator: {fileID: 1547384992036122091}
   enemyCollider: {fileID: 1345571764895487291}
+  _isWindingUpAttack: 0
 --- !u!195 &7414967352076810439
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -227,6 +229,24 @@ MonoBehaviour:
   noticeState: 
   noticeOffset: 0
   noticeDuration: 2
+--- !u!114 &5369731036783611277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2509420064248770851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f5b4d889d8b45b4f82527eba0f2ad8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAudioEmitter
+  audioType: 0
+  sfxVolume: 0.85
+  idleGroanInterval: 9
+  overrideAlertClip: {fileID: 0}
+  overrideAttackClip: {fileID: 0}
+  overrideDeathClip: {fileID: 0}
 --- !u!1 &2800974788113418381
 GameObject:
   m_ObjectHideFlags: 0

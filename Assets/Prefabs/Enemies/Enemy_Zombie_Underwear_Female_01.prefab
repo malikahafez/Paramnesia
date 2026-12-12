@@ -138,6 +138,7 @@ GameObject:
   - component: {fileID: 7897798904508348567}
   - component: {fileID: 423741284580012856}
   - component: {fileID: 3557514907904337545}
+  - component: {fileID: 8458827016832573938}
   m_Layer: 0
   m_Name: Enemy_Zombie_Underwear_Female_01
   m_TagString: Untagged
@@ -273,6 +274,7 @@ MonoBehaviour:
   enemyDetection: {fileID: 3685617850898620269}
   enemyAnimator: {fileID: 2369854723247071370}
   enemyCollider: {fileID: 8660499273587002437}
+  _isWindingUpAttack: 0
 --- !u!195 &423741284580012856
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -317,6 +319,24 @@ MonoBehaviour:
   noticeState: 
   noticeOffset: 0
   noticeDuration: 2
+--- !u!114 &8458827016832573938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7969990343923753071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f5b4d889d8b45b4f82527eba0f2ad8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAudioEmitter
+  audioType: 0
+  sfxVolume: 0.85
+  idleGroanInterval: 9
+  overrideAlertClip: {fileID: 0}
+  overrideAttackClip: {fileID: 0}
+  overrideDeathClip: {fileID: 0}
 --- !u!1 &9029906348954219949
 GameObject:
   m_ObjectHideFlags: 0

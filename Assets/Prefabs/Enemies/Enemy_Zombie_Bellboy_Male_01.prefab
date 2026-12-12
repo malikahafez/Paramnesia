@@ -228,6 +228,7 @@ GameObject:
   - component: {fileID: 7494949824737137217}
   - component: {fileID: 6844277602002381289}
   - component: {fileID: 1781947637584339427}
+  - component: {fileID: 704027390648728179}
   m_Layer: 0
   m_Name: Enemy_Zombie_Bellboy_Male_01
   m_TagString: Untagged
@@ -363,6 +364,7 @@ MonoBehaviour:
   enemyDetection: {fileID: 5471669309818957541}
   enemyAnimator: {fileID: 2280956886292759936}
   enemyCollider: {fileID: 6302653702026337244}
+  _isWindingUpAttack: 0
 --- !u!195 &6844277602002381289
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -407,6 +409,24 @@ MonoBehaviour:
   noticeState: 
   noticeOffset: 0
   noticeDuration: 2
+--- !u!114 &704027390648728179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2799540854251812876}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f5b4d889d8b45b4f82527eba0f2ad8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAudioEmitter
+  audioType: 0
+  sfxVolume: 0.85
+  idleGroanInterval: 9
+  overrideAlertClip: {fileID: 0}
+  overrideAttackClip: {fileID: 0}
+  overrideDeathClip: {fileID: 0}
 --- !u!1001 &2230229616574781320
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 7097095551566962076}
   - component: {fileID: 6921407731252512287}
   - component: {fileID: 258031837807235269}
+  - component: {fileID: 5517953187089590233}
   m_Layer: 0
   m_Name: Enemy_Zombie_FastfoodWorker_Male_01
   m_TagString: Untagged
@@ -240,6 +241,7 @@ MonoBehaviour:
   enemyDetection: {fileID: 8278469498381364591}
   enemyAnimator: {fileID: 6629641589742455934}
   enemyCollider: {fileID: 2286583674502707543}
+  _isWindingUpAttack: 0
 --- !u!195 &6921407731252512287
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -284,6 +286,24 @@ MonoBehaviour:
   noticeState: 
   noticeOffset: 0
   noticeDuration: 2
+--- !u!114 &5517953187089590233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698838056857443986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f5b4d889d8b45b4f82527eba0f2ad8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAudioEmitter
+  audioType: 0
+  sfxVolume: 0.85
+  idleGroanInterval: 9
+  overrideAlertClip: {fileID: 0}
+  overrideAttackClip: {fileID: 0}
+  overrideDeathClip: {fileID: 0}
 --- !u!1 &8150266293120112800
 GameObject:
   m_ObjectHideFlags: 0

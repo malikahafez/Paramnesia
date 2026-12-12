@@ -138,6 +138,7 @@ GameObject:
   - component: {fileID: 2725065449174145234}
   - component: {fileID: 757479818307763057}
   - component: {fileID: 592763141272044210}
+  - component: {fileID: 5989210336081397466}
   m_Layer: 0
   m_Name: Enemy_Zombie_Jock_Male_01
   m_TagString: Untagged
@@ -273,6 +274,7 @@ MonoBehaviour:
   enemyDetection: {fileID: 263121557603684349}
   enemyAnimator: {fileID: 3254156086500923284}
   enemyCollider: {fileID: 9031084247520383851}
+  _isWindingUpAttack: 0
 --- !u!195 &757479818307763057
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -317,6 +319,24 @@ MonoBehaviour:
   noticeState: 
   noticeOffset: 0
   noticeDuration: 2
+--- !u!114 &5989210336081397466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4415505129267125315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f5b4d889d8b45b4f82527eba0f2ad8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAudioEmitter
+  audioType: 0
+  sfxVolume: 0.85
+  idleGroanInterval: 9
+  overrideAlertClip: {fileID: 0}
+  overrideAttackClip: {fileID: 0}
+  overrideDeathClip: {fileID: 0}
 --- !u!1 &5233733543755974439
 GameObject:
   m_ObjectHideFlags: 0

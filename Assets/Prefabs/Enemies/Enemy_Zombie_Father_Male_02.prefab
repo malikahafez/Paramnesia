@@ -228,6 +228,7 @@ GameObject:
   - component: {fileID: 3259531620860551479}
   - component: {fileID: 8484014375154587371}
   - component: {fileID: 8097487647275404158}
+  - component: {fileID: 1314349875907915085}
   m_Layer: 0
   m_Name: Enemy_Zombie_Father_Male_02
   m_TagString: Untagged
@@ -363,6 +364,7 @@ MonoBehaviour:
   enemyDetection: {fileID: 3619395064761621514}
   enemyAnimator: {fileID: 3770656459665255126}
   enemyCollider: {fileID: 557607537401038266}
+  _isWindingUpAttack: 0
 --- !u!195 &8484014375154587371
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -407,6 +409,24 @@ MonoBehaviour:
   noticeState: 
   noticeOffset: 0
   noticeDuration: 2
+--- !u!114 &1314349875907915085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8420401012118196982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f5b4d889d8b45b4f82527eba0f2ad8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAudioEmitter
+  audioType: 0
+  sfxVolume: 0.85
+  idleGroanInterval: 9
+  overrideAlertClip: {fileID: 0}
+  overrideAttackClip: {fileID: 0}
+  overrideDeathClip: {fileID: 0}
 --- !u!1001 &3820720978674398124
 PrefabInstance:
   m_ObjectHideFlags: 0

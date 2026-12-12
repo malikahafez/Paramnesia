@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 3405420303470973264}
   - component: {fileID: 7568960589522052953}
   - component: {fileID: 7297960596798868822}
+  - component: {fileID: 1270740894572663054}
   m_Layer: 0
   m_Name: Enemy_Zombie_Roadworker_Male_01
   m_TagString: Untagged
@@ -240,6 +241,7 @@ MonoBehaviour:
   enemyDetection: {fileID: 4627764724937013812}
   enemyAnimator: {fileID: 3640439055788038983}
   enemyCollider: {fileID: 2210061108011859321}
+  _isWindingUpAttack: 0
 --- !u!195 &7568960589522052953
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -284,6 +286,24 @@ MonoBehaviour:
   noticeState: 
   noticeOffset: 0
   noticeDuration: 2
+--- !u!114 &1270740894572663054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2191053854541214774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f5b4d889d8b45b4f82527eba0f2ad8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAudioEmitter
+  audioType: 0
+  sfxVolume: 0.85
+  idleGroanInterval: 9
+  overrideAlertClip: {fileID: 0}
+  overrideAttackClip: {fileID: 0}
+  overrideDeathClip: {fileID: 0}
 --- !u!1 &4370468934820620661
 GameObject:
   m_ObjectHideFlags: 0

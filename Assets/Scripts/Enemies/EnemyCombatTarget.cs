@@ -57,7 +57,7 @@ namespace StealthGame
         private float _aggroTimer;
         private float _attackCooldownTimer;
         private float _attackWindupTimer;
-        private bool _isWindingUpAttack;
+        public bool _isWindingUpAttack;
         private float _attackWindupDuration = 0.48f;
         private EnemyProjectile _heldProjectile;
         private float _deathTime = -999f;

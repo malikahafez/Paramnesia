@@ -228,6 +228,7 @@ GameObject:
   - component: {fileID: 2243071359182507408}
   - component: {fileID: 225292142441176870}
   - component: {fileID: 1202636348746928488}
+  - component: {fileID: 8699411229340750656}
   m_Layer: 0
   m_Name: Enemy_Zombie_Cheerleader_Female_01
   m_TagString: Untagged
@@ -363,6 +364,7 @@ MonoBehaviour:
   enemyDetection: {fileID: 2609407300671072644}
   enemyAnimator: {fileID: 3751329575266284859}
   enemyCollider: {fileID: 3775943103847320715}
+  _isWindingUpAttack: 0
 --- !u!195 &225292142441176870
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -407,6 +409,24 @@ MonoBehaviour:
   noticeState: 
   noticeOffset: 0
   noticeDuration: 2
+--- !u!114 &8699411229340750656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8643781254274038747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f5b4d889d8b45b4f82527eba0f2ad8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAudioEmitter
+  audioType: 0
+  sfxVolume: 0.85
+  idleGroanInterval: 9
+  overrideAlertClip: {fileID: 0}
+  overrideAttackClip: {fileID: 0}
+  overrideDeathClip: {fileID: 0}
 --- !u!1001 &3844899524656247429
 PrefabInstance:
   m_ObjectHideFlags: 0
