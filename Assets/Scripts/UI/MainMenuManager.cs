@@ -8,7 +8,9 @@ using StealthGame.Player;
 public class MainMenuManager : MonoBehaviour
 {
     [Header("Scene Transition")]
-    [SerializeField] private string firstGameSceneName = "Level 1 Base";
+    [SerializeField] private string loadingSceneName = "LoadingScene";
+    [SerializeField] private string firstLevelSceneName = "Level 1 Hub";
+    [SerializeField] private string firstGameSceneName = "Level 1 Hub";
 
     [Header("Inspector-Assigned UI Elements")]
     [SerializeField] private Button continueGameButton;
@@ -106,26 +108,33 @@ public class MainMenuManager : MonoBehaviour
             GameProgressManager.Instance.SetDifficulty(syncedMode);
         }
 
-        SceneManager.LoadScene(firstGameSceneName);
+        // Use firstLevelSceneName ("Level 1 Hub") — or swap to firstGameSceneName if your hub is named "Level 1 Base"
+        string startScene = !string.IsNullOrEmpty(firstLevelSceneName) ? firstLevelSceneName : firstGameSceneName;
+        RoomDoorTransition.SceneToLoad = startScene;
+        SceneManager.LoadScene(loadingSceneName);
     }
 
     public void ContinueGame()
     {
         AudioManager.Instance?.PlaySFX(AudioManager.Instance.uiClickClip);
 
-        string targetScene = firstGameSceneName;
+        string fallbackScene = !string.IsNullOrEmpty(firstLevelSceneName) ? firstLevelSceneName : firstGameSceneName;
+        string targetScene = fallbackScene;
+
         if (GameProgressManager.Instance != null)
         {
             DifficultyMode syncedMode = PlayerCharacterController.CurrentDifficulty == PlayerCharacterController.DifficultyMode.Hard
                 ? DifficultyMode.Hard
                 : DifficultyMode.Easy;
             GameProgressManager.Instance.SetDifficulty(syncedMode);
+            targetScene = GameProgressManager.Instance.GetSavedSceneOrDefault(fallbackScene);
             GameProgressManager.Instance.RestoreSavedInventoryIfNeeded();
-            targetScene = GameProgressManager.Instance.GetSavedSceneOrDefault(firstGameSceneName);
         }
+
         PlayerInventory.Instance?.LoadFromDisk();
 
-        SceneManager.LoadScene(targetScene);
+        RoomDoorTransition.SceneToLoad = targetScene;
+        SceneManager.LoadScene(loadingSceneName);
     }
 
     public void OpenOptions()

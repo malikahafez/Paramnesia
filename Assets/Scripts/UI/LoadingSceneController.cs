@@ -15,10 +15,12 @@ public class LoadingSceneController : MonoBehaviour
 
     private void Start()
     {
+        Time.timeScale = 1f;
+
         string sceneToLoad = RoomDoorTransition.SceneToLoad;
         if (string.IsNullOrEmpty(sceneToLoad))
         {
-            sceneToLoad = "DiningRoom_Scene";
+            sceneToLoad = "Level 1 Hub";
         }
 
         StartCoroutine(LoadYourGameAsync(sceneToLoad));
