@@ -6,14 +6,12 @@ public class PlayerInventory : MonoBehaviour
 {
     public static PlayerInventory Instance { get; private set; }
 
-    // Dictionary to keep track of counts: CollectibleType -> Amount Owned
+    public const string InventorySaveKey = "Paramnesia_SavedInventory";
+
     private Dictionary<CollectibleType, int> collectibleCounts = new Dictionary<CollectibleType, int>();
 
-    // Events so UI updates automatically when counts change
     public delegate void OnCollectibleChanged(CollectibleType type, int newAmount);
     public event OnCollectibleChanged OnCollectibleChangedEvent;
-
-    // Subscribe PlayerHealth / PlayerCombat scripts to this event to apply healing & 10s buffs
     public event Action<CollectibleType> OnPotionUsedEvent;
 
     private void Awake()
@@ -21,21 +19,20 @@ public class PlayerInventory : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            // DontDestroyOnLoad fails silently if this object is nested under a parent (e.g., "Managers")
             if (transform.parent != null) transform.SetParent(null, true);
             DontDestroyOnLoad(gameObject);
-            // ResetInventory();
+
+            // Restore saved inventory on startup (or initialize all keys to 0 if none)
+            LoadFromDisk();
         }
         else if (Instance != this)
         {
-            // Only destroy this duplicate component if it lives on the live singleton GameObject
             if (Instance.gameObject == gameObject) Destroy(this);
             else Destroy(gameObject);
         }
     }
 
-    // Reset all inventory counts to 0 (all enum keys stay initialized) and notify UI
-    public void ResetInventory()
+    private void ClearInMemoryOnly()
     {
         collectibleCounts.Clear();
         foreach (CollectibleType type in Enum.GetValues(typeof(CollectibleType)))
@@ -43,10 +40,59 @@ public class PlayerInventory : MonoBehaviour
             collectibleCounts[type] = 0;
             OnCollectibleChangedEvent?.Invoke(type, 0);
         }
+    }
+
+    /// <summary>
+    /// Resets all counts to 0 and saves empty state to disk (used by New Game / ResetAllProgress).
+    /// </summary>
+    public void ResetInventory()
+    {
+        ClearInMemoryOnly();
+        PlayerPrefs.DeleteKey(InventorySaveKey);
+        PlayerPrefs.Save();
         Debug.Log("[PlayerInventory] Inventory has been reset.");
     }
 
-    // Add collectibles when picked up
+    public void SaveToDisk()
+    {
+        List<string> entries = new List<string>();
+        foreach (var kvp in collectibleCounts)
+        {
+            if (kvp.Value > 0)
+            {
+                entries.Add($"{kvp.Key}:{kvp.Value}");
+            }
+        }
+
+        string serialized = string.Join("|", entries);
+        PlayerPrefs.SetString(InventorySaveKey, serialized);
+        PlayerPrefs.Save();
+    }
+
+    public void LoadFromDisk()
+    {
+        // Clear RAM only—do NOT delete or overwrite PlayerPrefs before reading it!
+        ClearInMemoryOnly();
+
+        string raw = PlayerPrefs.GetString(InventorySaveKey, "");
+        if (string.IsNullOrEmpty(raw)) return;
+
+        foreach (string token in raw.Split('|'))
+        {
+            string[] parts = token.Split(':');
+            if (parts.Length == 2 &&
+                Enum.TryParse(parts[0], out CollectibleType parsedType) &&
+                int.TryParse(parts[1], out int count) &&
+                count > 0)
+            {
+                collectibleCounts[parsedType] = count;
+                OnCollectibleChangedEvent?.Invoke(parsedType, count);
+            }
+        }
+
+        Debug.Log($"[PlayerInventory] Loaded inventory from disk: '{raw}'");
+    }
+
     public void AddCollectible(CollectibleType type, int amount = 1)
     {
         if (amount <= 0) return;
@@ -56,7 +102,7 @@ public class PlayerInventory : MonoBehaviour
 
         Debug.Log($"Collected {amount} of {type}. Total: {updated}");
         OnCollectibleChangedEvent?.Invoke(type, updated);
-        // Trigger relevant tutorials the first time the player obtains drops or a potion
+
         if (TutorialManager.Instance != null)
         {
             if (type == CollectibleType.Bone || type == CollectibleType.Slime || type == CollectibleType.Heart)
@@ -69,18 +115,18 @@ public class PlayerInventory : MonoBehaviour
                 TutorialManager.Instance.TriggerTutorial(TutorialID.PotionsUsage);
             }
         }
+
+        SaveToDisk();
     }
 
-    // Check how many the player owns
     public int GetCollectibleCount(CollectibleType type)
     {
         return collectibleCounts.TryGetValue(type, out int count) ? count : 0;
     }
 
-    // Spend collectibles (for the store)
     public bool ConsumeCollectible(CollectibleType type, int amount)
     {
-        if (amount <= 0) return true; // Nothing to consume
+        if (amount <= 0) return true;
 
         if (type == CollectibleType.Key)
         {
@@ -95,6 +141,9 @@ public class PlayerInventory : MonoBehaviour
             collectibleCounts[type] = remaining;
             Debug.Log($"Used/Spent {amount} of {type}. Remaining: {remaining}");
             OnCollectibleChangedEvent?.Invoke(type, remaining);
+
+            // Save AFTER spending so merchant purchases persist immediately!
+            SaveToDisk();
             return true;
         }
 
@@ -102,7 +151,6 @@ public class PlayerInventory : MonoBehaviour
         return false;
     }
 
-    // Check if the player has enough key fragments to open a door/gate
     public bool CheckKeyCount(CollectibleType type, int amount, int reqAmount)
     {
         return type == CollectibleType.Key && amount >= reqAmount;

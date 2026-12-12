@@ -123,6 +123,7 @@ public class MainMenuManager : MonoBehaviour
             GameProgressManager.Instance.RestoreSavedInventoryIfNeeded();
             targetScene = GameProgressManager.Instance.GetSavedSceneOrDefault(firstGameSceneName);
         }
+        PlayerInventory.Instance?.LoadFromDisk();
 
         SceneManager.LoadScene(targetScene);
     }

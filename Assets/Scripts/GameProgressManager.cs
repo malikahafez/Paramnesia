@@ -97,6 +97,7 @@ public class GameProgressManager : MonoBehaviour
 
         if (PlayerInventory.Instance != null)
         {
+            PlayerPrefs.DeleteKey("Paramnesia_SavedInventory");
             PlayerInventory.Instance.ResetInventory();
         }
         TutorialManager.Instance?.ResetAllTutorials();
@@ -243,10 +244,7 @@ public class GameProgressManager : MonoBehaviour
         // Save collectibles & potions if PlayerInventory is present
         if (PlayerInventory.Instance != null)
         {
-            foreach (CollectibleType cType in System.Enum.GetValues(typeof(CollectibleType)))
-            {
-                PlayerPrefs.SetInt($"Paramnesia_Inv_{cType}", PlayerInventory.Instance.GetCollectibleCount(cType));
-            }
+            PlayerInventory.Instance.SaveToDisk();
         }
 
         PlayerPrefs.Save();
@@ -292,16 +290,7 @@ public class GameProgressManager : MonoBehaviour
     public void RestoreSavedInventoryIfNeeded()
     {
         if (PlayerPrefs.GetInt(SaveKey_HasSave, 0) != 1 || PlayerInventory.Instance == null) return;
-
-        // PlayerInventory.Instance.ResetInventory();
-        foreach (CollectibleType cType in System.Enum.GetValues(typeof(CollectibleType)))
-        {
-            int savedCount = PlayerPrefs.GetInt($"Paramnesia_Inv_{cType}", 0);
-            if (savedCount > 0)
-            {
-                PlayerInventory.Instance.AddCollectible(cType, savedCount);
-            }
-        }
+        PlayerInventory.Instance.LoadFromDisk();
     }
 
     private void ClearDiskSave()
@@ -318,11 +307,11 @@ public class GameProgressManager : MonoBehaviour
         PlayerPrefs.DeleteKey(SaveKey_PlayerHealth);
         PlayerPrefs.DeleteKey(SaveKey_EquippedWeapon);
         PlayerPrefs.DeleteKey(SaveKey_UnlockedWeapons);
-
         foreach (CollectibleType cType in System.Enum.GetValues(typeof(CollectibleType)))
         {
             PlayerPrefs.DeleteKey($"Paramnesia_Inv_{cType}");
         }
+        PlayerPrefs.DeleteKey(PlayerInventory.InventorySaveKey);
 
         PlayerPrefs.Save();
     }
