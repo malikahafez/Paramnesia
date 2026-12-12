@@ -5,6 +5,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
+using UnityEngine.Playables;
+using UnityEngine.Video;
 using TMPro;
 using StealthGame;
 
@@ -21,22 +23,29 @@ public enum CutsceneID
 public class CutsceneBeat
 {
     [Header("Camera Framing (Pick One or Leave Empty for Player Cam)")]
-    [Tooltip("Optional: Assign a dedicated Cinemachine Virtual Camera for this specific shot (overrides shared cutsceneVirtualCamera).")]
+    [Tooltip("Optional: Dedicated Cinemachine Virtual Camera for this shot.")]
     public GameObject beatVirtualCamera;
 
     [Tooltip("Start position & rotation for the shared Cutscene Virtual Camera.")]
     public Transform cameraTargetPoint;
 
-    [Tooltip("Optional: End position & rotation if you want the camera to slowly pan/dolly during this beat.")]
+    [Tooltip("Optional: End position & rotation for a slow cinematic pan/dolly during this beat.")]
     public Transform cameraEndPoint;
 
     [Tooltip("Duration in seconds for the camera pan from cameraTargetPoint to cameraEndPoint.")]
     public float cameraPanDuration = 4f;
 
-    [Header("Visuals & Dialogue")]
-    [Tooltip("Optional full-screen illustration / memory CG sprite (leave empty to show live 3D Cinemachine view).")]
+    [Header("Rich Visuals: Timeline, Video, or Illustrated CG")]
+    [Tooltip("Optional: Unity Timeline PlayableDirector to play during this beat (e.g. door opening, ghost appearing, boss roar).")]
+    public PlayableDirector beatTimeline;
+
+    [Tooltip("Optional: VideoClip (MP4/WebM) to play full-screen during this beat (e.g. animated memory flashback or intro).")]
+    public VideoClip beatVideoClip;
+
+    [Tooltip("Optional: Full-screen illustration / memory CG sprite (used if no VideoClip is assigned).")]
     public Sprite cgIllustration;
 
+    [Header("Dialogue & Audio")]
     public string speakerName;
 
     [TextArea(2, 5)]
@@ -45,7 +54,7 @@ public class CutsceneBeat
     [Tooltip("Optional voiceover or stinger clip played on this beat.")]
     public AudioClip beatAudioClip;
 
-    [Tooltip("Minimum auto-advance duration if player doesn't press Space/Click (0 = wait for input only).")]
+    [Tooltip("Minimum auto-advance duration if player doesn't press Space/Click (0 = wait for input or video/timeline end).")]
     public float autoAdvanceSeconds = 0f;
 }
 
@@ -55,7 +64,7 @@ public class CutsceneSequence
     public CutsceneID id;
     public List<CutsceneBeat> beats = new List<CutsceneBeat>();
 
-    [Tooltip("Optional scene to load immediately after this cutscene ends.")]
+    [Tooltip("Optional scene to load immediately after this cutscene ends (leave empty if showing GameVictoryUI).")]
     public string loadSceneOnComplete;
 
     public UnityEvent onCutsceneFinished;
@@ -73,6 +82,8 @@ public class CutsceneManager : MonoBehaviour
     [SerializeField] private GameObject subtitleContainer;
     [SerializeField] private CanvasGroup fadeOverlay;
     [SerializeField] private Image cgDisplayImage;
+    [SerializeField] private RawImage videoDisplayImage;
+    [SerializeField] private VideoPlayer videoPlayer;
     [SerializeField] private TextMeshProUGUI speakerText;
     [SerializeField] private TextMeshProUGUI subtitleText;
     [SerializeField] private TextMeshProUGUI continuePromptText;
@@ -80,9 +91,7 @@ public class CutsceneManager : MonoBehaviour
 
     [Header("Player & Cinemachine References")]
     [SerializeField] private MonoBehaviour playerMovementController;
-    [Tooltip("Assign your Cinemachine Input Axis Controller or camera look script so mouse movement doesn't fight the cutscene.")]
     [SerializeField] private MonoBehaviour playerCameraInputController;
-    [Tooltip("Assign a high-priority CinemachineCamera / CinemachineVirtualCamera GameObject (kept inactive until a cutscene starts).")]
     [SerializeField] private GameObject cutsceneVirtualCamera;
 
     [Header("Auto-Trigger Settings")]
@@ -98,74 +107,10 @@ public class CutsceneManager : MonoBehaviour
     private Coroutine _activeRoutine;
     private bool _advanceRequested;
     private bool _skipRequested;
-
     private GameObject _activeBeatVirtualCamera;
+    private PlayableDirector _activeTimeline;
     private Coroutine _cameraPanRoutine;
-
-    private void ApplyBeatCamera(CutsceneBeat beat)
-    {
-        // Stop any running pan from the previous beat
-        if (_cameraPanRoutine != null)
-        {
-            StopCoroutine(_cameraPanRoutine);
-            _cameraPanRoutine = null;
-        }
-
-        // Deactivate previous beat's dedicated virtual camera if one was used
-        if (_activeBeatVirtualCamera != null)
-        {
-            _activeBeatVirtualCamera.SetActive(false);
-            _activeBeatVirtualCamera = null;
-        }
-
-        // Option 1: This beat has its own dedicated Cinemachine Virtual Camera
-        if (beat.beatVirtualCamera != null)
-        {
-            if (cutsceneVirtualCamera != null) cutsceneVirtualCamera.SetActive(false);
-            _activeBeatVirtualCamera = beat.beatVirtualCamera;
-            _activeBeatVirtualCamera.SetActive(true);
-            return;
-        }
-
-        // Option 2: Position the shared Cutscene Virtual Camera (and optionally pan to cameraEndPoint)
-        if (cutsceneVirtualCamera != null && beat.cameraTargetPoint != null)
-        {
-            cutsceneVirtualCamera.transform.SetPositionAndRotation(
-                beat.cameraTargetPoint.position,
-                beat.cameraTargetPoint.rotation);
-            cutsceneVirtualCamera.SetActive(true);
-
-            if (beat.cameraEndPoint != null && beat.cameraPanDuration > 0f)
-            {
-                _cameraPanRoutine = StartCoroutine(PanCameraRoutine(
-                    cutsceneVirtualCamera.transform,
-                    beat.cameraTargetPoint,
-                    beat.cameraEndPoint,
-                    beat.cameraPanDuration));
-            }
-            return;
-        }
-
-        // Option 3: No camera target set -> return to normal player camera
-        if (cutsceneVirtualCamera != null)
-        {
-            cutsceneVirtualCamera.SetActive(false);
-        }
-    }
-
-    private IEnumerator PanCameraRoutine(Transform camTransform, Transform startPoint, Transform endPoint, float duration)
-    {
-        float elapsed = 0f;
-        while (elapsed < duration && camTransform != null && startPoint != null && endPoint != null)
-        {
-            elapsed += Time.unscaledDeltaTime;
-            float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
-            camTransform.SetPositionAndRotation(
-                Vector3.Lerp(startPoint.position, endPoint.position, t),
-                Quaternion.Slerp(startPoint.rotation, endPoint.rotation, t));
-            yield return null;
-        }
-    }
+    private RenderTexture _videoRenderTexture;
 
     private void Awake()
     {
@@ -181,6 +126,7 @@ public class CutsceneManager : MonoBehaviour
 
         if (cutsceneCanvasRoot != null) cutsceneCanvasRoot.SetActive(false);
         if (cutsceneVirtualCamera != null) cutsceneVirtualCamera.SetActive(false);
+        if (videoDisplayImage != null) videoDisplayImage.gameObject.SetActive(false);
 
         if (skipButton != null)
         {
@@ -211,6 +157,12 @@ public class CutsceneManager : MonoBehaviour
         if (GameProgressManager.Instance != null)
         {
             GameProgressManager.Instance.OnProgressUpdated -= CheckQuestCutsceneTrigger;
+        }
+
+        if (_videoRenderTexture != null)
+        {
+            _videoRenderTexture.Release();
+            Destroy(_videoRenderTexture);
         }
 
         if (Instance == this)
@@ -273,7 +225,7 @@ public class CutsceneManager : MonoBehaviour
         CutsceneSequence seq = cutscenes.Find(c => c.id == id);
         if (seq == null || seq.beats.Count == 0)
         {
-            Debug.LogWarning($"[CutsceneManager] No beats configured in Inspector for cutscene: {id}");
+            Debug.LogWarning($"[CutsceneManager] No beats configured for cutscene: {id}");
             return;
         }
 
@@ -301,6 +253,7 @@ public class CutsceneManager : MonoBehaviour
 
         if (cutsceneCanvasRoot != null) cutsceneCanvasRoot.SetActive(true);
         if (cgDisplayImage != null) cgDisplayImage.gameObject.SetActive(false);
+        if (videoDisplayImage != null) videoDisplayImage.gameObject.SetActive(false);
 
         yield return FadeScreen(0f, 1f, fadeDuration * 0.6f);
 
@@ -308,10 +261,27 @@ public class CutsceneManager : MonoBehaviour
         {
             if (_skipRequested) break;
 
-            // Activate and move the high-priority Cinemachine Virtual Camera to the beat's shot point
+            // 1. Camera framing (Cinemachine Virtual Camera or shot pan)
             ApplyBeatCamera(beat);
 
-            if (cgDisplayImage != null)
+            // 2. Unity Timeline (runs in UnscaledGameTime so CutsceneTimeFreeze doesn't stall animations)
+            StopActiveTimeline();
+            if (beat.beatTimeline != null)
+            {
+                _activeTimeline = beat.beatTimeline;
+                _activeTimeline.timeUpdateMode = DirectorUpdateMode.UnscaledGameTime;
+                _activeTimeline.time = 0;
+                _activeTimeline.Play();
+            }
+
+            // 3. Video Clip OR Illustrated CG Backdrop
+            StopActiveVideo();
+            if (beat.beatVideoClip != null)
+            {
+                if (cgDisplayImage != null) cgDisplayImage.gameObject.SetActive(false);
+                yield return PrepareAndPlayVideo(beat.beatVideoClip);
+            }
+            else if (cgDisplayImage != null)
             {
                 if (beat.cgIllustration != null)
                 {
@@ -324,18 +294,14 @@ public class CutsceneManager : MonoBehaviour
                 }
             }
 
+            // 4. Subtitles & Beat Audio
             bool showSubs = AreSubtitlesEnabled();
-
             if (speakerText != null)
             {
                 speakerText.text = beat.speakerName;
                 speakerText.gameObject.SetActive(showSubs && !string.IsNullOrEmpty(beat.speakerName));
             }
-
-            if (subtitleContainer != null)
-            {
-                subtitleContainer.SetActive(showSubs);
-            }
+            if (subtitleContainer != null) subtitleContainer.SetActive(showSubs);
 
             if (beat.beatAudioClip != null && AudioManager.Instance != null)
             {
@@ -344,6 +310,7 @@ public class CutsceneManager : MonoBehaviour
 
             yield return FadeScreen(1f, 0f, fadeDuration * 0.6f);
 
+            // 5. Typewriter text
             _advanceRequested = false;
             if (continuePromptText != null) continuePromptText.gameObject.SetActive(false);
 
@@ -352,22 +319,14 @@ public class CutsceneManager : MonoBehaviour
                 if (subtitleText != null) subtitleText.gameObject.SetActive(true);
                 yield return TypeText(beat.subtitleText);
             }
-            else
+            else if (subtitleText != null)
             {
-                if (subtitleText != null) subtitleText.gameObject.SetActive(false);
-                if (beat.beatAudioClip != null && beat.autoAdvanceSeconds <= 0f)
-                {
-                    float clipTimer = 0f;
-                    while (clipTimer < beat.beatAudioClip.length && !_advanceRequested && !_skipRequested)
-                    {
-                        clipTimer += Time.unscaledDeltaTime;
-                        yield return null;
-                    }
-                }
+                subtitleText.gameObject.SetActive(false);
             }
 
             if (continuePromptText != null) continuePromptText.gameObject.SetActive(true);
 
+            // 6. Wait for Space/Click, or auto-advance if configured
             _advanceRequested = false;
             float timer = 0f;
             while (!_advanceRequested && !_skipRequested)
@@ -387,7 +346,10 @@ public class CutsceneManager : MonoBehaviour
             }
         }
 
-        // Deactivate Cutscene Virtual Camera so CinemachineBrain smoothly returns control to the player's camera
+        // Cleanup cameras, timelines, videos, and UI
+        StopActiveTimeline();
+        StopActiveVideo();
+
         if (_cameraPanRoutine != null)
         {
             StopCoroutine(_cameraPanRoutine);
@@ -419,11 +381,124 @@ public class CutsceneManager : MonoBehaviour
         }
     }
 
+    private void ApplyBeatCamera(CutsceneBeat beat)
+    {
+        if (_cameraPanRoutine != null)
+        {
+            StopCoroutine(_cameraPanRoutine);
+            _cameraPanRoutine = null;
+        }
+        if (_activeBeatVirtualCamera != null)
+        {
+            _activeBeatVirtualCamera.SetActive(false);
+            _activeBeatVirtualCamera = null;
+        }
+
+        if (beat.beatVirtualCamera != null)
+        {
+            if (cutsceneVirtualCamera != null) cutsceneVirtualCamera.SetActive(false);
+            _activeBeatVirtualCamera = beat.beatVirtualCamera;
+            _activeBeatVirtualCamera.SetActive(true);
+            return;
+        }
+
+        if (cutsceneVirtualCamera != null && beat.cameraTargetPoint != null)
+        {
+            cutsceneVirtualCamera.transform.SetPositionAndRotation(
+                beat.cameraTargetPoint.position,
+                beat.cameraTargetPoint.rotation);
+            cutsceneVirtualCamera.SetActive(true);
+
+            if (beat.cameraEndPoint != null && beat.cameraPanDuration > 0f)
+            {
+                _cameraPanRoutine = StartCoroutine(PanCameraRoutine(
+                    cutsceneVirtualCamera.transform,
+                    beat.cameraTargetPoint,
+                    beat.cameraEndPoint,
+                    beat.cameraPanDuration));
+            }
+            return;
+        }
+
+        if (cutsceneVirtualCamera != null)
+        {
+            cutsceneVirtualCamera.SetActive(false);
+        }
+    }
+
+    private IEnumerator PanCameraRoutine(Transform camTransform, Transform startPoint, Transform endPoint, float duration)
+    {
+        float elapsed = 0f;
+        while (elapsed < duration && camTransform != null && startPoint != null && endPoint != null)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+            camTransform.SetPositionAndRotation(
+                Vector3.Lerp(startPoint.position, endPoint.position, t),
+                Quaternion.Slerp(startPoint.rotation, endPoint.rotation, t));
+            yield return null;
+        }
+    }
+
+    private void StopActiveTimeline()
+    {
+        if (_activeTimeline != null)
+        {
+            _activeTimeline.Stop();
+            _activeTimeline = null;
+        }
+    }
+
+    private IEnumerator PrepareAndPlayVideo(VideoClip clip)
+    {
+        if (videoPlayer == null)
+        {
+            videoPlayer = gameObject.AddComponent<VideoPlayer>();
+        }
+
+        if (_videoRenderTexture == null || _videoRenderTexture.width != (int)clip.width)
+        {
+            if (_videoRenderTexture != null) _videoRenderTexture.Release();
+            _videoRenderTexture = new RenderTexture(Mathf.Max(256, (int)clip.width), Mathf.Max(256, (int)clip.height), 0);
+        }
+
+        videoPlayer.playOnAwake = false;
+        videoPlayer.renderMode = VideoRenderMode.RenderTexture;
+        videoPlayer.targetTexture = _videoRenderTexture;
+        videoPlayer.clip = clip;
+        videoPlayer.isLooping = true;
+        videoPlayer.Prepare();
+
+        while (!videoPlayer.isPrepared && !_skipRequested)
+        {
+            yield return null;
+        }
+
+        if (videoDisplayImage != null)
+        {
+            videoDisplayImage.texture = _videoRenderTexture;
+            videoDisplayImage.gameObject.SetActive(true);
+        }
+
+        videoPlayer.Play();
+    }
+
+    private void StopActiveVideo()
+    {
+        if (videoPlayer != null && videoPlayer.isPlaying)
+        {
+            videoPlayer.Stop();
+        }
+        if (videoDisplayImage != null)
+        {
+            videoDisplayImage.gameObject.SetActive(false);
+        }
+    }
+
     private IEnumerator TypeText(string fullText)
     {
         if (subtitleText == null) yield break;
         subtitleText.text = "";
-
         if (string.IsNullOrEmpty(fullText)) yield break;
 
         for (int i = 0; i < fullText.Length; i++)
