@@ -139,8 +139,9 @@ public static class StoryCutsceneBootstrap
             Beat("Memory", "A night not long ago. Your friends laughing outside the old estate, daring you to spend one night inside the haunted mansion.", memory),
             Beat("Memory", "You slipped in through a broken window with nothing but a flashlight, promising to come back with proof.", memory),
             Beat("Memory", "Then the doors slammed shut behind you. Cold hands. Whispers that were not your own... and the house swallowed everything you were.", memory),
-            Beat("You", "So that's how I got here. A stupid dare... and this place took my memories to keep me inside."),
-            Beat("You", "Not anymore. I'll find every Key Fragment and walk out of here on my own."));
+            // Backdrop on every line: the game freezes while the Resident camera is still blending back.
+            Beat("You", "So that's how I got here. A stupid dare... and this place took my memories to keep me inside.", black),
+            Beat("You", "Not anymore. I'll find every Key Fragment and walk out of here on my own.", black));
 
         AddIfMissing(list, CutsceneID.HubAmnesiaIntro, null,
             Beat("", "Darkness. Dust. The slow creak of an old house settling around you.", black),
