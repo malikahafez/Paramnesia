@@ -349,7 +349,7 @@ public class CutsceneManager : MonoBehaviour
 
         }
 
-       // Cleanup cameras, timelines, videos, and UI
+        // Cleanup cameras, timelines, videos, and UI
         StopActiveTimeline();
         StopActiveVideo();
 
@@ -652,4 +652,16 @@ public class CutsceneManager : MonoBehaviour
         }
         PlayCutscene(CutsceneID.BossVictoryEscape, ignoreAlreadySeen: true);
     }
+#if UNITY_EDITOR
+    [ContextMenu("Test Side Quest Memory (Play Mode)")]
+    public void DebugPlaySideQuestMemory()
+    {
+        if (!Application.isPlaying)
+        {
+            Debug.LogWarning("[CutsceneManager] Enter Play Mode first to test the cutscene.");
+            return;
+        }
+        PlayCutscene(CutsceneID.SideQuestMemory, ignoreAlreadySeen: true);
+    }
+#endif
 }
