@@ -320,7 +320,7 @@ Transform:
   m_GameObject: {fileID: 38664770}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.9999635, z: -0, w: 0.008549273}
-  m_LocalPosition: {x: -7.71, y: 1.535, z: 0.37}
+  m_LocalPosition: {x: -7.44, y: 1.535, z: 0.06}
   m_LocalScale: {x: 1, y: 3.4427423, z: 2.6513}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15819,7 +15819,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 50, y: 100}
+  m_SizeDelta: {x: 120, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1576845061
 MonoBehaviour:
@@ -15841,7 +15841,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3245532158557515949, guid: c9a123fbf1354184992fadc593590a51, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 53132bf4cf30c54438ea28b2702c28c4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -27080,6 +27080,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OptionsContainer
       objectReference: {fileID: 0}
+    - target: {fileID: 2516586249992018351, guid: 071f2b8e5e7834c46bd10c78743c9ad0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5533533586043719998, guid: 071f2b8e5e7834c46bd10c78743c9ad0, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -27158,6 +27162,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5533533586043719998, guid: 071f2b8e5e7834c46bd10c78743c9ad0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5910172874981182713, guid: 071f2b8e5e7834c46bd10c78743c9ad0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8947376001909311064, guid: 071f2b8e5e7834c46bd10c78743c9ad0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8979523685629728593, guid: 071f2b8e5e7834c46bd10c78743c9ad0, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
