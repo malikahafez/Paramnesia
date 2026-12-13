@@ -10952,7 +10952,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
       propertyPath: cutscenes.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
       propertyPath: cutsceneVirtualCamera
@@ -10972,7 +10972,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
       propertyPath: cutscenes.Array.data[1].id
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
       propertyPath: cutscenes.Array.data[2].id
@@ -10995,6 +10995,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
       propertyPath: cutscenes.Array.data[3].beats.Array.size
       value: 6
       objectReference: {fileID: 0}
@@ -11007,8 +11011,28 @@ PrefabInstance:
       value: You
       objectReference: {fileID: 0}
     - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[0].speakerName
+      value: Resident Ghost
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[1].speakerName
+      value: Friends
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
       propertyPath: cutscenes.Array.data[1].beats.Array.data[2].speakerName
-      value: 
+      value: You
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[3].speakerName
+      value: You
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[4].speakerName
+      value: You
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[5].speakerName
+      value: You
       objectReference: {fileID: 0}
     - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
       propertyPath: cutscenes.Array.data[3].beats.Array.data[1].speakerName
@@ -11059,16 +11083,28 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
       propertyPath: cutscenes.Array.data[1].beats.Array.data[0].subtitleText
-      value: The ground shakes. Something huge stirs at the heart of the arena, and
-        the dead gather around it.
+      value: It all started when you and a bunch of teenagers came by...
       objectReference: {fileID: 0}
     - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
       propertyPath: cutscenes.Array.data[1].beats.Array.data[1].subtitleText
-      value: The way out is on the other side of that thing.
+      value: '*laughing* We dare you to spend a night in that mansion! '
       objectReference: {fileID: 0}
     - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
       propertyPath: cutscenes.Array.data[1].beats.Array.data[2].subtitleText
-      value: Defeat the Boss and every zombie in the arena to escape.
+      value: Ah ha! the door is open. I can get in from there
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[3].subtitleText
+      value: What a spooky place. Maybe I shouldn't have come here!
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[4].subtitleText
+      value: Oh no! How am I supposed to leave now?
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[5].subtitleText
+      value: So that's how I got here. A stupid dare... and this place took my memories
+        to keep me inside.
       objectReference: {fileID: 0}
     - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
       propertyPath: cutscenes.Array.data[2].beats.Array.data[0].subtitleText
@@ -11155,6 +11191,26 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[0].cgIllustration
+      value: 
+      objectReference: {fileID: -7110051030794648731, guid: 58190e5b10fe0c841b493b175a01a754, type: 3}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[1].cgIllustration
+      value: 
+      objectReference: {fileID: 21300000, guid: 016a77e818101eb4c822cdca3aaf89b5, type: 3}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[3].cgIllustration
+      value: 
+      objectReference: {fileID: 21300000, guid: 867303485b2254c4fa43ed04a1b2650e, type: 3}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[4].cgIllustration
+      value: 
+      objectReference: {fileID: 21300000, guid: b37a4bc923d7b214a82615b75d31e977, type: 3}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[5].cgIllustration
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
       propertyPath: cutscenes.Array.data[4].beats.Array.data[0].cgIllustration
       value: 
       objectReference: {fileID: -7110051030794648731, guid: 58190e5b10fe0c841b493b175a01a754, type: 3}
@@ -11201,6 +11257,30 @@ PrefabInstance:
     - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
       propertyPath: cutscenes.Array.data[0].beats.Array.data[3].cameraTargetPoint
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[0].beatVirtualCamera
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[1].beatVirtualCamera
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[2].beatVirtualCamera
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[3].cameraPanDuration
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[4].cameraPanDuration
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
+      propertyPath: cutscenes.Array.data[1].beats.Array.data[5].cameraPanDuration
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1237654590559298291, guid: 92fe2a0eea4a1314691e4705e65f9364, type: 3}
       propertyPath: cutscenes.Array.data[3].beats.Array.data[3].cameraPanDuration
