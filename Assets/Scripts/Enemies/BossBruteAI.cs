@@ -919,9 +919,13 @@ namespace StealthGame
         void OnGUI()
         {
             if (!IsAlerted || combat.IsDead) return;
+            // Hide enemy bars whenever any menu/overlay (Pause, Inventory, Shop) is open or time is paused
+            if (EnemyCombatTarget.HideAllHealthBars || Time.timeScale <= 0.01f) return;
             if (barLabel == null) barLabel = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 14, fontStyle = FontStyle.Bold };
             var white = Texture2D.whiteTexture;
-            float width = Mathf.Min(Screen.width * 0.6f, 720f), x = (Screen.width - width) * 0.5f, y = 40f;
+            float width = Mathf.Min(Screen.width * 0.6f, 720f);
+            float x = (Screen.width - width) * 0.5f + 220f; // Adjust 180f to shift more or less right
+            float y = 40f;
             string status = stunned ? "STAGGERED"
                 : bellowing ? "BELLOWING - hit it " + Mathf.Max(0, bellowHitsToInterrupt - bellowHits) + "x!"
                 : flexing ? "ENRAGED"
