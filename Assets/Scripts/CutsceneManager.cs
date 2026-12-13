@@ -349,7 +349,7 @@ public class CutsceneManager : MonoBehaviour
 
         }
 
-        // Cleanup cameras, timelines, videos, and UI
+       // Cleanup cameras, timelines, videos, and UI
         StopActiveTimeline();
         StopActiveVideo();
 
@@ -365,25 +365,44 @@ public class CutsceneManager : MonoBehaviour
         }
         if (cutsceneVirtualCamera != null) cutsceneVirtualCamera.SetActive(false);
         if (cgDisplayImage != null) cgDisplayImage.gameObject.SetActive(false);
-        if (cutsceneCanvasRoot != null) cutsceneCanvasRoot.SetActive(false);
 
-        yield return FadeScreen(1f, 0f, fadeDuration * 0.6f);
+        bool goingToVictoryUI = (seq.id == CutsceneID.BossVictoryEscape);
 
-        SetPlayerControlLocked(false);
+        if (goingToVictoryUI)
+        {
+            // Open the Victory UI while the screen is still black so the arena never flashes
+            seq.onCutsceneFinished?.Invoke();
 
-        IsPlaying = false;
-        TutorialManager.IsCutscenePlaying = false;
-        EnemyCombatTarget.HideAllHealthBars = false;
-        _activeRoutine = null;
+            if (cutsceneCanvasRoot != null) cutsceneCanvasRoot.SetActive(false);
+            yield return FadeScreen(1f, 0f, fadeDuration * 0.6f);
 
-        seq.onCutsceneFinished?.Invoke();
+            // Keep gameplay HUD hidden and cursor unlocked for the Victory screen
+            IsPlaying = false;
+            TutorialManager.IsCutscenePlaying = false;
+            EnemyCombatTarget.HideAllHealthBars = false;
+            _activeRoutine = null;
+        }
+        else
+        {
+            if (cutsceneCanvasRoot != null) cutsceneCanvasRoot.SetActive(false);
+            yield return FadeScreen(1f, 0f, fadeDuration * 0.6f);
+
+            SetPlayerControlLocked(false);
+            Time.timeScale = 1f;
+            IsPlaying = false;
+            TutorialManager.IsCutscenePlaying = false;
+            EnemyCombatTarget.HideAllHealthBars = false;
+            _activeRoutine = null;
+
+            if (gameHudRoot != null) gameHudRoot.SetActive(true);
+            seq.onCutsceneFinished?.Invoke();
+        }
 
         if (!string.IsNullOrEmpty(seq.loadSceneOnComplete))
         {
+            Time.timeScale = 1f;
             SceneManager.LoadScene(seq.loadSceneOnComplete);
         }
-        if (cutsceneCanvasRoot != null) cutsceneCanvasRoot.SetActive(false);
-        if (gameHudRoot != null) gameHudRoot.SetActive(true);
     }
 
     private void ApplyBeatCamera(CutsceneBeat beat)
@@ -622,5 +641,15 @@ public class CutsceneManager : MonoBehaviour
         }
         seq.beats = new List<CutsceneBeat>(defaultBeats);
         if (!string.IsNullOrEmpty(loadScene)) seq.loadSceneOnComplete = loadScene;
+    }
+    [ContextMenu("Test Boss Victory Escape (Play Mode)")]
+    public void DebugPlayBossVictoryEscape()
+    {
+        if (!Application.isPlaying)
+        {
+            Debug.LogWarning("[CutsceneManager] Enter Play Mode first to test the cutscene.");
+            return;
+        }
+        PlayCutscene(CutsceneID.BossVictoryEscape, ignoreAlreadySeen: true);
     }
 }
