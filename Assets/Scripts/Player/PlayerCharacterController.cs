@@ -341,8 +341,12 @@ namespace StealthGame.Player
             _checkpointRot = transform.rotation;
             _lastPlanarPosition = transform.position;
             _hasLastPlanarPosition = true;
-            if (characterAnimator != null) characterAnimator.applyRootMotion = false;
-
+            // Inside Start(), right after: if (characterAnimator != null) characterAnimator.applyRootMotion = false;
+            if (characterAnimator != null)
+            {
+                characterAnimator.applyRootMotion = false;
+                characterAnimator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            }
             AssignAnimatorHashes();
 
             if (mainCamera != null && mainCamera.nearClipPlane > 0.05f)
@@ -2163,32 +2167,20 @@ namespace StealthGame.Player
             bool isGrounded = firstPersonController.Grounded;
             float dt = Mathf.Max(0.0001f, Time.deltaTime);
 
-            Vector3 displacementVel = _hasLastPlanarPosition
-                ? (transform.position - _lastPlanarPosition) / dt
-                : Vector3.zero;
-            displacementVel.y = 0f;
-            _lastPlanarPosition = transform.position;
-            _hasLastPlanarPosition = true;
-
+            // Use CharacterController velocity directly instead of frame-delta position subtraction
+            // (prevents high-FPS build jitter when Update order differs from FirstPersonController)
             Vector3 ccVel = characterController != null ? characterController.velocity : Vector3.zero;
             ccVel.y = 0f;
 
-            Vector3 actualPlanarVel;
-            if (characterController != null)
-            {
-                if (displacementVel.magnitude > normalSprintSpeed * 2.5f)
-                {
-                    actualPlanarVel = ccVel;
-                }
-                else
-                {
-                    actualPlanarVel = displacementVel.sqrMagnitude <= ccVel.sqrMagnitude ? displacementVel : ccVel;
-                }
-            }
-            else
-            {
-                actualPlanarVel = displacementVel;
-            }
+            // Fallback to input-derived planar velocity if CharacterController velocity hasn't updated yet this frame
+            Vector3 inputWorldDir = (transform.right * moveInput.x + transform.forward * moveInput.y);
+            if (inputWorldDir.sqrMagnitude > 1f) inputWorldDir.Normalize();
+            float expectedMaxSpeed = IsCrouching ? crouchMoveSpeed : (starterInputs.sprint ? normalSprintSpeed : normalWalkSpeed);
+            Vector3 expectedVel = inputWorldDir * expectedMaxSpeed;
+
+            Vector3 actualPlanarVel = (moveInput.sqrMagnitude > 0.01f && ccVel.sqrMagnitude < 0.01f)
+                ? expectedVel
+                : ccVel;
 
             Vector3 localVel = transform.InverseTransformDirection(actualPlanarVel);
             float actualSpeed = actualPlanarVel.magnitude;
@@ -2196,7 +2188,8 @@ namespace StealthGame.Player
             float targetSpeed = 0f;
             float targetMoveX = 0f;
             float targetMoveZ = 0f;
-            if (actualSpeed >= 0.08f && (moveInput.sqrMagnitude >= 0.0001f || actualSpeed >= 0.15f))
+
+            if (moveInput.sqrMagnitude >= 0.01f || actualSpeed >= 0.12f)
             {
                 targetSpeed = actualSpeed;
                 targetMoveX = localVel.x;
@@ -2205,14 +2198,14 @@ namespace StealthGame.Player
 
             if (targetSpeed > 0.05f)
             {
-                float lerpStep = dt * 16f;
+                float lerpStep = Mathf.Clamp01(dt * 14f);
                 _animationBlend = Mathf.Lerp(_animationBlend, targetSpeed, lerpStep);
                 _moveXBlend = Mathf.Lerp(_moveXBlend, targetMoveX, lerpStep);
                 _moveZBlend = Mathf.Lerp(_moveZBlend, targetMoveZ, lerpStep);
             }
             else
             {
-                float stopStep = dt * 32f;
+                float stopStep = dt * 14f;
                 _animationBlend = Mathf.MoveTowards(_animationBlend, 0f, stopStep);
                 _moveXBlend = Mathf.MoveTowards(_moveXBlend, 0f, stopStep);
                 _moveZBlend = Mathf.MoveTowards(_moveZBlend, 0f, stopStep);
